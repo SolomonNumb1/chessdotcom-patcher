@@ -1,0 +1,17 @@
+The adaptive dialogue feature includes the following open-source runtime libraries.
+
+Google's smali-dexlib2 and smali-util, including work by Ben Gruver and other contributors:
+https://github.com/google/smali
+See smali-NOTICE.txt for the copyright and license notices.
+
+Google Guava, Error Prone annotations, J2ObjC annotations and related runtime
+support are included from JADX's pinned upstream release. See Apache-2.0.txt
+and the upstream projects for individual copyright notices:
+https://github.com/google/guava
+https://github.com/google/error-prone
+https://github.com/google/j2objc
+https://github.com/jspecify/jspecify
+https://checkerframework.org/
+
+The development-time JADX distribution is used only to obtain these exact
+dependency bytes. The JADX application is not included.

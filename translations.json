@@ -1,0 +1,736 @@
+{
+  "schema": 1,
+  "kind": "translations",
+  "items": [
+    {
+      "id": "Abdusattorov-Bot",
+      "name": {
+        "en": "Abdusattorov",
+        "ru": "Нодирбек Абдусатторов"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "Aerial-Powers-BOT",
+      "name": {
+        "en": "Aerial Powers",
+        "ru": "Aerial Powers"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "Anarchy-BOT",
+      "name": {
+        "en": "Anarchy Bot",
+        "ru": "Anarchy Bot"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "Cramling-Bot",
+      "name": {
+        "en": "Anna Cramling",
+        "ru": "Anna Cramling"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "BartoszBot",
+      "name": {
+        "en": "BartoszBot",
+        "ru": "Бартош"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "BenFinegoldBot",
+      "name": {
+        "en": "Ben Finegold",
+        "ru": "Ben Finegold"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "CDawgVABot",
+      "name": {
+        "en": "CDawgVA",
+        "ru": "CDawgVA"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "christian-pulisic-bot",
+      "name": {
+        "en": "christian-pulisic-bot",
+        "ru": "Кристиан Пулишич"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "DawidBot",
+      "name": {
+        "en": "DawidBot",
+        "ru": "Давид Черв"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "dejan-joveljic-BOT",
+      "name": {
+        "en": "Dejan Joveljic",
+        "ru": "Dejan Joveljic"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "Dr-Nakamura-BOT",
+      "name": {
+        "en": "Dr. Nakamura",
+        "ru": "Dr. Nakamura"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "Drue-Tranquill-BOT",
+      "name": {
+        "en": "Drue Tranquill",
+        "ru": "Drue Tranquill"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "ElDeplorableBot",
+      "name": {
+        "en": "El Deplorable",
+        "ru": "El Deplorable"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "Elsa-BOT",
+      "name": {
+        "en": "Elsa",
+        "ru": "Elsa"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "Faye-Webster-BOT",
+      "name": {
+        "en": "Faye Webster",
+        "ru": "Faye Webster"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "GoofyGen-BOT",
+      "name": {
+        "en": "GoofyGen",
+        "ru": "GoofyGen"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "GoogleEnPassant-BOT",
+      "name": {
+        "en": "Google En Passant Bot",
+        "ru": "Google En Passant Bot"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "iamcristininibot",
+      "name": {
+        "en": "IamCristinini",
+        "ru": "IamCristinini"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "jaime-jaquez-jr-BOT",
+      "name": {
+        "en": "Jaime Jaquez Jr.",
+        "ru": "Jaime Jaquez Jr."
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "jaylen-brown",
+      "name": {
+        "en": "jaylen-brown",
+        "ru": "Джейлен Браун"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "JosephVottoBot",
+      "name": {
+        "en": "Joey Votto",
+        "ru": "Joey Votto"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "julien-song-BOT",
+      "name": {
+        "en": "Julien Song",
+        "ru": "Julien Song"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "June-BOT",
+      "name": {
+        "en": "June",
+        "ru": "Июнь"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "Justin-Reid-BOT",
+      "name": {
+        "en": "Justin Reid",
+        "ru": "Justin Reid"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "Kevin-Bot",
+      "name": {
+        "en": "Kevin",
+        "ru": "Кевин Борди"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "Krikor-BOT",
+      "name": {
+        "en": "Krikor",
+        "ru": "Крикор Мхитарян"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "logic-BOT",
+      "name": {
+        "en": "Logic",
+        "ru": "Logic"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "Ludwig-Bot",
+      "name": {
+        "en": "Ludwig",
+        "ru": "Ludwig"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "Mack-Hollins-BOT",
+      "name": {
+        "en": "Mack Hollins",
+        "ru": "Mack Hollins"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "mark-rober-bot",
+      "name": {
+        "en": "Mark Rober",
+        "ru": "Mark Rober"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "MrBeast-Bot",
+      "name": {
+        "en": "MrBeast",
+        "ru": "MrBeast"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "Neeko-Bot",
+      "name": {
+        "en": "Neeko",
+        "ru": "Neeko"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "paulmorphy-BOT",
+      "name": {
+        "en": "paulmorphy",
+        "ru": "Пол Морфи"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "Pepe-BOT",
+      "name": {
+        "en": "Pepe",
+        "ru": "Pepe"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "Pepe-Cuenca-BOT",
+      "name": {
+        "en": "Pepe Cuenca",
+        "ru": "Pepe Cuenca"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "pia-cramling-BOT",
+      "name": {
+        "en": "Pia Cramling",
+        "ru": "Pia Cramling"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "raffa-BOT",
+      "name": {
+        "en": "Raffa Chess",
+        "ru": "Raffa Chess"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "ReyEnigmaBot",
+      "name": {
+        "en": "Rey Enigma",
+        "ru": "Rey Enigma"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "Robin-BOT",
+      "name": {
+        "en": "Robin",
+        "ru": "Robin"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "sabo-BOT",
+      "name": {
+        "en": "Sabo",
+        "ru": "Sabo"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "sapnapBOT",
+      "name": {
+        "en": "Sapnap",
+        "ru": "Sapnap"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "SonicFoxBot",
+      "name": {
+        "en": "SonicFox",
+        "ru": "SonicFox"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "steve-aoki-BOT",
+      "name": {
+        "en": "Steve Aoki",
+        "ru": "Steve Aoki"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "Steven-Adams-BOT",
+      "name": {
+        "en": "Steven Adams",
+        "ru": "Steven Adams"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "ThomasMarsBot",
+      "name": {
+        "en": "Thomas Mars",
+        "ru": "Thomas Mars"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-1",
+      "name": {
+        "en": "Visualization 1",
+        "ru": "Визуализация 1"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-10",
+      "name": {
+        "en": "Visualization 10",
+        "ru": "Визуализация 10"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-11",
+      "name": {
+        "en": "Visualization 11",
+        "ru": "Визуализация 11"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-12",
+      "name": {
+        "en": "Visualization 12",
+        "ru": "Визуализация 12"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-13",
+      "name": {
+        "en": "Visualization 13",
+        "ru": "Визуализация 13"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-14",
+      "name": {
+        "en": "Visualization 14",
+        "ru": "Визуализация 14"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-15",
+      "name": {
+        "en": "Visualization 15",
+        "ru": "Визуализация 15"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-16",
+      "name": {
+        "en": "Visualization 16",
+        "ru": "Визуализация 16"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-17",
+      "name": {
+        "en": "Visualization 17",
+        "ru": "Визуализация 17"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-18",
+      "name": {
+        "en": "Visualization 18",
+        "ru": "Визуализация 18"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-2",
+      "name": {
+        "en": "Visualization 2",
+        "ru": "Визуализация 2"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-20",
+      "name": {
+        "en": "Visualization 20",
+        "ru": "Визуализация 20"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-21",
+      "name": {
+        "en": "Visualization 21",
+        "ru": "Визуализация 21"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-22",
+      "name": {
+        "en": "Visualization 22",
+        "ru": "Визуализация 22"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-23",
+      "name": {
+        "en": "Visualization 23",
+        "ru": "Визуализация 23"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-24",
+      "name": {
+        "en": "Visualization 24",
+        "ru": "Визуализация 24"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-25",
+      "name": {
+        "en": "Visualization 25",
+        "ru": "Визуализация 25"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-3",
+      "name": {
+        "en": "Visualization 3",
+        "ru": "Визуализация 3"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-4",
+      "name": {
+        "en": "Visualization 4",
+        "ru": "Визуализация 4"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-5",
+      "name": {
+        "en": "Visualization 5",
+        "ru": "Визуализация 5"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-6",
+      "name": {
+        "en": "Visualization 6",
+        "ru": "Визуализация 6"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-7",
+      "name": {
+        "en": "Visualization 7",
+        "ru": "Визуализация 7"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-8",
+      "name": {
+        "en": "Visualization 8",
+        "ru": "Визуализация 8"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "visualization-9",
+      "name": {
+        "en": "Visualization 9",
+        "ru": "Визуализация 9"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "wallows-BOT",
+      "name": {
+        "en": "Wallows",
+        "ru": "Wallows"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "wirtualBOT",
+      "name": {
+        "en": "Wirtual",
+        "ru": "Wirtual"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "yoko-ono-BOT",
+      "name": {
+        "en": "Yoko Ono",
+        "ru": "Yoko Ono"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "Zach-BOT",
+      "name": {
+        "en": "Zach",
+        "ru": "Zach"
+      },
+      "builds": [
+        280171
+      ]
+    }
+  ]
+}

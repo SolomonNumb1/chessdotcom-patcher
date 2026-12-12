@@ -1,0 +1,306 @@
+{
+  "schema": 1,
+  "kind": "local",
+  "items": [
+    {
+      "id": "benjichess-dog",
+      "name": {
+        "en": "Benji",
+        "ru": "Бенджи"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "buddybuckets-dog",
+      "name": {
+        "en": "Buddy Buckets",
+        "ru": "Бадди Бакетс"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "chef-magnus",
+      "name": {
+        "en": "Chef Magnus",
+        "ru": "Шеф Магнус"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "ChessGPTbot",
+      "name": {
+        "en": "ChessGPT",
+        "ru": "ChessGPT"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "DeadlostBot",
+      "name": {
+        "en": "Deadlost",
+        "ru": "Deadlost"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "Duo",
+      "name": {
+        "en": "Duo",
+        "ru": "Дуо"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "frankenisla",
+      "name": {
+        "en": "FrankenIsla",
+        "ru": "ФранкенАйла"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "gingerbread-man-BOT",
+      "name": {
+        "en": "Gingerbread Man",
+        "ru": "Пряничный человечек"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "GrandpaGambitBot",
+      "name": {
+        "en": "Grandpa Gambit",
+        "ru": "Дедушка Гамбит"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "holly-BOT",
+      "name": {
+        "en": "Holly",
+        "ru": "Холли"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "Jamie-BOT",
+      "name": {
+        "en": "Jamie",
+        "ru": "Джейми"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "duolingo-junior",
+      "name": {
+        "en": "Junior",
+        "ru": "Джуниор"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "duolingo-lily",
+      "name": {
+        "en": "Lily",
+        "ru": "Лили"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "Luna-BOT",
+      "name": {
+        "en": "Luna",
+        "ru": "Луна"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "Marko-BOT",
+      "name": {
+        "en": "Marko",
+        "ru": "Марко"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "MittensBot",
+      "name": {
+        "en": "Mittens",
+        "ru": "Миттенс"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "duolingo-oscar",
+      "name": {
+        "en": "Oscar",
+        "ru": "Оскар"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "penguin-BOT",
+      "name": {
+        "en": "Penguin",
+        "ru": "Пингвин"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "pinky-dog",
+      "name": {
+        "en": "Pinky",
+        "ru": "Пинки"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "ponchik-dog",
+      "name": {
+        "en": "Ponchik",
+        "ru": "Пончик"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "santa-BOT",
+      "name": {
+        "en": "Santa",
+        "ru": "Санта"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "sinta-BOT",
+      "name": {
+        "en": "Sinta",
+        "ru": "Синта"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "ski-magnus",
+      "name": {
+        "en": "Skiing Magnus",
+        "ru": "Магнус на лыжах"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "sleeping-magnus",
+      "name": {
+        "en": "Sleeping Magnus",
+        "ru": "Спящий Магнус"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "soccer-magnus",
+      "name": {
+        "en": "Soccer Magnus",
+        "ru": "Магнус-футболист"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "TJ-BOT",
+      "name": {
+        "en": "TJ",
+        "ru": "Ти-Джей"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "Troy-BOT",
+      "name": {
+        "en": "Troy",
+        "ru": "Трой"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "wishboy-dog",
+      "name": {
+        "en": "Wishboy",
+        "ru": "Уишбой"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "yeti-BOT",
+      "name": {
+        "en": "Yeti",
+        "ru": "Йети"
+      },
+      "builds": [
+        280171
+      ]
+    },
+    {
+      "id": "duolingo-zari",
+      "name": {
+        "en": "Zari",
+        "ru": "Зари"
+      },
+      "builds": [
+        280171
+      ]
+    }
+  ]
+}

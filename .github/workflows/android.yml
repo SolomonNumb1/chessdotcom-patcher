@@ -1,0 +1,86 @@
+name: Build full Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Fetch pinned DEX library
+        run: |
+          curl -fsSL --retry 3 https://github.com/skylot/jadx/releases/download/v1.5.3/jadx-1.5.3.zip -o "$RUNNER_TEMP/jadx.zip"
+          unzip -p "$RUNNER_TEMP/jadx.zip" lib/jadx-1.5.3-all.jar > "$RUNNER_TEMP/patcher-jadx.jar"
+          echo "JADX_JAR=$RUNNER_TEMP/patcher-jadx.jar" >> "$GITHUB_ENV"
+      - name: Test linked bot selections
+        run: |
+          javac -encoding UTF-8 -d "$RUNNER_TEMP/bot-test" src/local/botpatcher/{BotChoices,SpeechAssets}.java tests/{BotChoicesTest,SpeechAssetsTest}.java
+          java -cp "$RUNNER_TEMP/bot-test" local.botpatcher.BotChoicesTest
+          java -cp "$RUNNER_TEMP/bot-test" local.botpatcher.SpeechAssetsTest
+      - name: Build full APK with test signature
+        if: github.ref_type != 'tag'
+        run: SELECTOR_TEST_ONLY=1 bash build_full.sh
+      - name: Build signed release APK
+        if: github.ref_type == 'tag'
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+        run: |
+          version="$(python3 -c 'import xml.etree.ElementTree as ET; print(ET.parse("AndroidManifest.xml").getroot().attrib["{http://schemas.android.com/apk/res/android}versionName"])')"
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Release tag must match AndroidManifest.xml (expected v$version)."
+            exit 1
+          fi
+          if [[ -z "$RELEASE_KEYSTORE_BASE64" || -z "$RELEASE_STORE_PASSWORD" ]]; then
+            echo "::error::Configure RELEASE_KEYSTORE_BASE64 and RELEASE_STORE_PASSWORD to sign the release."
+            exit 1
+          fi
+          signing_dir="$(mktemp -d)"
+          trap 'rm -rf "$signing_dir"' EXIT
+          umask 077
+          printf '%s' "$RELEASE_KEYSTORE_BASE64" | base64 --decode > "$signing_dir/release.p12"
+          printf '%s\n' "$RELEASE_STORE_PASSWORD" > "$signing_dir/password"
+          unset RELEASE_KEYSTORE_BASE64 RELEASE_STORE_PASSWORD
+          SELECTOR_KEYSTORE="$signing_dir/release.p12" SELECTOR_STOREPASS_FILE="$signing_dir/password" bash build_full.sh
+      - name: Write APK checksum
+        working-directory: out-full
+        run: sha256sum ChessCom-Bot-Patcher.apk > ChessCom-Bot-Patcher.apk.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chesscom-bot-patcher-full
+          path: |
+            out-full/ChessCom-Bot-Patcher.apk
+            out-full/ChessCom-Bot-Patcher.apk.sha256
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: chesscom-bot-patcher-full
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum --check ChessCom-Bot-Patcher.apk.sha256
+          gh release create "$GITHUB_REF_NAME" ChessCom-Bot-Patcher.apk ChessCom-Bot-Patcher.apk.sha256 \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes

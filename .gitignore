@@ -1,0 +1,14 @@
+/out/
+/out-full/
+/assets/avatars/
+/assets/patch-payload.zip
+*.apk
+*.apks
+*.zip
+*.p12
+*.jks
+*.keystore
+*.idsig
+
+/inputs/*
+!/inputs/resource-pack.zip
