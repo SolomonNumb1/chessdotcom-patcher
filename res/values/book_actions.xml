@@ -1,0 +1,9 @@
+<resources>
+    <string name="book_remove_unused">Remove an unused book</string>
+    <string name="book_none_unused">All books are assigned. Switch a bot to a built-in book first.</string>
+    <string name="book_remove_confirm">Delete “%1$s” and its saved PGN from the library? This cannot be undone. Your original files will not change.</string>
+    <string name="book_remove">Delete</string>
+    <string name="book_removed">Book removed from the library</string>
+    <string name="book_remove_failed">Could not remove the book. Check the saved bots and whether the book is still unused.</string>
+    <string name="book_library_full">Library full (32 books). Open book management and select “Remove an unused book”.</string>
+</resources>

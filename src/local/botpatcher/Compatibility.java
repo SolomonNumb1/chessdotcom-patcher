@@ -11,12 +11,16 @@ final class Compatibility {
         NEW_VERSION,
         CHECK_CONTENTS,
         DIFFERENT_SIGNER,
-        READY
+        CLEAN_READY,
+        READY;
+
+        boolean canStartPatch() {
+            return this == CLEAN_READY || this == READY || this == CHECK_CONTENTS;
+        }
     }
 
     static final String PKG = "com.chess";
     static final long VERSION = 280171;
-    static final String SIGNER = "625370a3b6affdefd7649f686008dac5898767d9ab695a07c590fd7f3eacfc39";
     final long version;
     final Status status;
 
@@ -31,13 +35,12 @@ final class Compatibility {
 
     static Status classify(long version, String signer) {
         if (version <= 0) return Status.NOT_INSTALLED;
-        if (version != VERSION) {
-            if (canCheckSpeech(version) && (OnDeviceBuilder.VENDOR.equals(signer)
-                    || signer != null && signer.equals(OnDeviceBuilder.knownSigner())))
-                return Status.CHECK_CONTENTS;
-            return Status.NEW_VERSION;
-        }
-        return SIGNER.equals(signer) ? Status.READY : Status.DIFFERENT_SIGNER;
+        if (version != VERSION && !canCheckSpeech(version)) return Status.NEW_VERSION;
+        boolean official = OnDeviceBuilder.VENDOR.equals(signer);
+        if (!official && (signer == null || !signer.equals(OnDeviceBuilder.knownSigner())))
+            return Status.DIFFERENT_SIGNER;
+        if (version != VERSION) return Status.CHECK_CONTENTS;
+        return official ? Status.CLEAN_READY : Status.READY;
     }
 
     static Compatibility read(PackageManager pm) {

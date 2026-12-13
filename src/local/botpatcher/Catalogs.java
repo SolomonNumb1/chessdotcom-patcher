@@ -3,7 +3,6 @@ package local.botpatcher;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -11,19 +10,13 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.regex.Pattern;
-import javax.net.ssl.HttpsURLConnection;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 final class Catalogs {
     static final int CAP = 512 * 1024;
-    private static final Pattern REPO =
-            Pattern.compile("[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}");
     private static final Pattern ID = Pattern.compile("[A-Za-z0-9][A-Za-z0-9._-]{0,80}");
-    private static final Pattern SAFE_RAW =
-            Pattern.compile(
-                    "/[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+[.]json");
 
     static final class Item {
         final String id, en, ru;
@@ -45,26 +38,6 @@ final class Catalogs {
         }
     }
 
-    static URI source(String input, String kind) {
-        String t = input.trim();
-        if (t.startsWith("https://github.com/")) t = t.substring(19);
-        if (t.endsWith(".git") && !t.startsWith("https://")) t = t.substring(0, t.length() - 4);
-        if (t.endsWith("/") && !t.startsWith("https://")) t = t.substring(0, t.length() - 1);
-        if (REPO.matcher(t).matches())
-            t = "https://raw.githubusercontent.com/" + t + "/HEAD/" + kind + ".json";
-        URI u = URI.create(t);
-        if (!"https".equals(u.getScheme())
-                || !"raw.githubusercontent.com".equals(u.getHost())
-                || u.getPort() != -1
-                || u.getUserInfo() != null
-                || u.getRawQuery() != null
-                || u.getRawFragment() != null
-                || !SAFE_RAW.matcher(u.getRawPath()).matches()
-                || u.getRawPath().contains("/../")
-                || u.getRawPath().contains("/./")) throw new IllegalArgumentException("source");
-        return u;
-    }
-
     static String read(InputStream is) throws IOException {
         try (InputStream input = is;
                 ByteArrayOutputStream bytes = new ByteArrayOutputStream()) {
@@ -75,21 +48,6 @@ final class Catalogs {
                 bytes.write(buf, 0, n);
             }
             return new String(bytes.toByteArray(), StandardCharsets.UTF_8);
-        }
-    }
-
-    static String fetch(URI source) throws IOException {
-        HttpsURLConnection c = (HttpsURLConnection) source.toURL().openConnection();
-        c.setConnectTimeout(6000);
-        c.setReadTimeout(6000);
-        c.setInstanceFollowRedirects(false);
-        c.setRequestProperty("Accept", "application/json, text/plain");
-        try {
-            if (c.getResponseCode() != 200 || c.getContentLengthLong() > CAP)
-                throw new IOException("response");
-            return read(c.getInputStream());
-        } finally {
-            c.disconnect();
         }
     }
 

@@ -1,0 +1,15 @@
+<resources>
+    <item type="id" name="bot_input_name"/>
+    <item type="id" name="bot_input_name_ru"/>
+    <item type="id" name="bot_input_rating"/>
+    <item type="id" name="bot_input_skill"/>
+    <item type="id" name="bot_input_description_en"/>
+    <item type="id" name="bot_input_description_ru"/>
+    <item type="id" name="bot_input_adapt"/>
+    <item type="id" name="bot_input_style"/>
+    <item type="id" name="bot_input_book"/>
+    <item type="id" name="bot_input_fen_white"/>
+    <item type="id" name="bot_input_fen_black"/>
+    <item type="id" name="bot_input_rating_text"/>
+    <item type="id" name="bot_input_country_code"/>
+</resources>

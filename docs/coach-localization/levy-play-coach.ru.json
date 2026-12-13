@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "surface": "play-coach",
+  "coach_text_id": "Levy_coach",
+  "source_locale": "en-US",
+  "target_locale": "ru-RU",
+  "coverage": "visible-phrases-only",
+  "confirmed_source": "owner-provided screenshot of Play Coach",
+  "entries": [
+    {
+      "source": "Hello there! This game’s just for fun, so let’s learn something.",
+      "translation": "Привет! Играем для удовольствия, так что давай заодно чему-нибудь научимся.",
+      "key": "botchat-player_starts-5"
+    }
+  ],
+  "asset_source": {
+    "url": "https://text-and-audio.chess.com/text_prod/released/Levy_coach/en-US/cee_asset_v2.json.bzp",
+    "cache_key": "c50b19d33cd5b63e513d956ccfded32076d4bfa6f5a2c82a1f3a76e0a3e342b8",
+    "cache_size_bytes": 785124,
+    "verification": "client resolver, selected coach metadata, and exact URL-to-cache-key match",
+    "readable_corpus_confirmed": true,
+    "decoded_sha256": "0c81e907980c46a277264441e9c4ff4117ef36a15627944350e5fd8307384a0f",
+    "speech_map_count": 37435,
+    "unique_source_text_count": 27205,
+    "botchat_count": 817,
+    "botchat_unique_text_count": 817,
+    "play_coach_greeting_key": "botchat-player_starts-5"
+  }
+}

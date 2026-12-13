@@ -1,11 +1,11 @@
 package local.botpatcher;
 
 import android.content.Context;
-import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.Signature;
 import android.os.Build;
+import android.net.Uri;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
 import java.io.*;
@@ -17,6 +17,7 @@ import java.util.*;
 import java.util.regex.Pattern;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
+import local.botpatcher.core.EventCatalog;
 import org.json.JSONObject;
 
 final class OnDeviceBuilder {
@@ -46,20 +47,24 @@ final class OnDeviceBuilder {
     }
 
     static final class Prepared {
-        final long version, installedStamp;
+        final long version;
+        final String versionName;
         final File dir;
         final File[] files;
         final String signer;
         final String[] hashes;
-        final boolean speechOnly, beta;
+        final boolean speechOnly, beta, coaches;
         final int translated;
+        final Set<Omitted> omitted;
 
         Prepared(File dir, File[] files, String signer, String[] hashes, long version,
-                long installedStamp, boolean speechOnly, boolean beta, int translated) {
+                String versionName, boolean speechOnly, boolean beta, boolean coaches, int translated, Set<Omitted> omitted) {
+            this.omitted = Collections.unmodifiableSet(omitted);
             this.version = version;
-            this.installedStamp = installedStamp;
+            this.versionName = versionName;
             this.speechOnly = speechOnly;
             this.beta = beta;
+            this.coaches = coaches;
             this.translated = translated;
             this.dir = dir;
             this.files = files;
@@ -68,6 +73,8 @@ final class OnDeviceBuilder {
         }
     }
 
+    enum Omitted { LOCAL, CUSTOM, COACHES, SETUP, GALLERY }
+    private final EnumSet<Omitted> omitted = EnumSet.noneOf(Omitted.class);
     private final Context app;
 
     OnDeviceBuilder(Context c) {
@@ -77,15 +84,6 @@ final class OnDeviceBuilder {
     static String installedSigner(PackageInfo x) throws Exception {
         Signature[] cert = x.signingInfo == null ? null : x.signingInfo.getApkContentsSigners();
         return cert != null && cert.length == 1 ? ApkRepacker.digest(cert[0].toByteArray()) : null;
-    }
-
-    static PackageInfo installed(Context c) throws Exception {
-        try {
-            return c.getPackageManager()
-                    .getPackageInfo(TARGET, PackageManager.GET_SIGNING_CERTIFICATES);
-        } catch (PackageManager.NameNotFoundException ex) {
-            return null;
-        }
     }
 
     private static KeyStore localKeys() throws Exception {
@@ -118,12 +116,6 @@ final class OnDeviceBuilder {
         }
     }
 
-    static boolean hasBackup(Context c) {
-        File[] f = filesIn(new File(c.getFilesDir(), "stock-280171"));
-        for (File d : f) if (!d.isFile()) return false;
-        return true;
-    }
-
     private static File[] filesIn(File folder) {
         File[] files = new File[SPLITS.length];
         for (int i = 0; i < files.length; i++) files[i] = new File(folder, SPLITS[i]);
@@ -136,40 +128,6 @@ final class OnDeviceBuilder {
                     || files[i].length() > LIMIT
                     || !STOCK[i].equals(ApkRepacker.digest(files[i]))) return false;
         return true;
-    }
-
-    private static File identifySplit(PackageInfo pkg, String name) throws IOException {
-        ApplicationInfo app = pkg.applicationInfo;
-        if (pkg.splitNames != null
-                && app.splitSourceDirs != null
-                && pkg.splitNames.length == app.splitSourceDirs.length)
-            for (int i = 0; i < pkg.splitNames.length; i++)
-                if (name.equals(pkg.splitNames[i])) return new File(app.splitSourceDirs[i]);
-        throw new IOException("stock split unavailable");
-    }
-
-    private static void copyExact(File from, File to, String hash) throws Exception {
-        if (!from.isFile() || from.length() <= 0 || from.length() > LIMIT)
-            throw new IOException("stock size");
-        File temp = File.createTempFile("captured-", ".apk", to.getParentFile());
-        try {
-            try (InputStream s = new FileInputStream(from);
-                    OutputStream d = new FileOutputStream(temp)) {
-                byte[] b = new byte[65536];
-                long bytes = 0;
-                for (int n; (n = s.read(b)) != -1; ) {
-                    if (n == 0 || bytes > LIMIT - n) throw new IOException("stock size");
-                    d.write(b, 0, n);
-                    bytes += n;
-                }
-            }
-            if (!hash.equals(ApkRepacker.digest(temp)))
-                throw new IOException("unknown stock package fingerprint");
-            if (to.exists() && !to.delete()) throw new IOException("cache update");
-            if (!temp.renameTo(to)) throw new IOException("cache move");
-        } finally {
-            if (temp.exists()) temp.delete();
-        }
     }
 
     static void verifyVendor(File[] files) throws Exception {
@@ -200,39 +158,6 @@ final class OnDeviceBuilder {
         return true;
     }
 
-    private static void writeReceipt(File where, File[] files) throws Exception {
-        File tmp = File.createTempFile("verified-", ".tmp", where.getParentFile());
-        try {
-            StringBuilder rows = new StringBuilder("STOCK1\n");
-            for (File f : files) rows.append(ApkRepacker.digest(f)).append('\n');
-            java.nio.file.Files.write(tmp.toPath(), rows.toString().getBytes(StandardCharsets.US_ASCII));
-            java.nio.file.Files.move(tmp.toPath(), where.toPath(),
-                    java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-        } finally {
-            if (tmp.exists()) tmp.delete();
-        }
-    }
-
-    private static boolean matchesReceipt(File where, File[] files) throws Exception {
-        if (!where.isFile() || where.length() > 256) return false;
-        String content = new String(java.nio.file.Files.readAllBytes(where.toPath()),
-                StandardCharsets.US_ASCII);
-        String[] rows = content.split("\n", -1);
-        if (rows.length != files.length + 2 || !rows[0].equals("STOCK1")
-                || !rows[rows.length - 1].isEmpty()) return false;
-        for (int i = 0; i < files.length; i++)
-            if (!HEX.matcher(rows[i + 1]).matches()
-                    || !rows[i + 1].equals(ApkRepacker.digest(files[i]))) return false;
-        return true;
-    }
-
-    private static File[] sources(PackageInfo pi) throws IOException {
-        if (pi.applicationInfo == null || pi.splitNames == null || pi.splitNames.length != 2)
-            throw new IOException("stock split layout changed");
-        return new File[]{ new File(pi.applicationInfo.sourceDir),
-                identifySplit(pi, "config.arm64_v8a"), identifySplit(pi, "config.xxhdpi") };
-    }
-
     private static final class Baseline {
         final File[] files;
         final boolean speechOnly, beta;
@@ -261,59 +186,22 @@ final class OnDeviceBuilder {
         return new Baseline(files, !sameProfile(files, version), false);
     }
 
-    private Baseline baseline(String signer, PackageInfo pi, long version) throws Exception {
+    private long loadSource(Uri source, File directory, File[] split) throws Exception {
+        long namedVersion = XapkInput.extract(app.getContentResolver().openInputStream(source), directory, split);
+        verifyVendor(split);
+        PackageInfo archive = app.getPackageManager().getPackageArchiveInfo(
+                split[0].getAbsolutePath(), PackageManager.GET_SIGNING_CERTIFICATES);
+        if (archive == null || !TARGET.equals(archive.packageName)
+                || !VENDOR.equals(installedSigner(archive)))
+            throw new IOException("stock split identity");
+        long version = archive.getLongVersionCode();
+        if (namedVersion >= 0 && namedVersion != version)
+            throw new IOException("xapk filename/version mismatch");
         if (version != VERSION && !Compatibility.canCheckSpeech(version))
             throw new IOException("unsupported build");
-        if (pi == null || pi.getLongVersionCode() != version)
-            throw new IOException("stock split unavailable");
-        String current = installedSigner(pi);
-        if (!VENDOR.equals(current) && !signer.equals(current))
-            throw new IOException("unexpected signature");
-        File root = new File(app.getFilesDir(), "stock-" + version);
-        File[] dst = filesIn(root);
-        File receipt = new File(root, "verified-stock.tsv");
-        if (signer.equals(current)) {
-            if (version == VERSION) {
-                if (!verifiedStock(dst)) throw new IOException("clean 280171 needed");
-                return new Baseline(dst, false, false);
-            }
-            verifyVendor(dst);
-            Baseline selectedProfile = selectProfile(dst, version);
-            if (selectedProfile.speechOnly && !matchesReceipt(receipt, dst))
-                throw new IOException("stock split receipt unavailable");
-            return selectedProfile;
-        }
-
-        File[] src = sources(pi);
-        if (version == VERSION) {
-            if (!verifiedStock(src)) throw new IOException("unknown stock package fingerprint");
-            if (verifiedStock(dst)) return new Baseline(dst, false, false);
-        } else {
-            verifyVendor(src);
-        }
-
-        if (!root.isDirectory() && !root.mkdirs()) throw new IOException("cache");
-        for (int i = 0; i < dst.length; i++) {
-            String digest = version == VERSION ? STOCK[i] : ApkRepacker.digest(src[i]);
-            if (!dst[i].isFile() || !digest.equals(ApkRepacker.digest(dst[i])))
-                copyExact(src[i], dst[i], digest);
-        }
-        if (version == VERSION) {
-            if (!verifiedStock(dst)) throw new IOException("stock cache incomplete");
-            return new Baseline(dst, false, false);
-        }
-        verifyVendor(dst);
-        PackageInfo archive = app.getPackageManager()
-                .getPackageArchiveInfo(dst[0].getAbsolutePath(), PackageManager.GET_SIGNING_CERTIFICATES);
-        if (archive == null || !TARGET.equals(archive.packageName)
-                || archive.getLongVersionCode() != version || !VENDOR.equals(installedSigner(archive)))
-            throw new IOException("stock split identity");
-        PackageInfo still = installed(app);
-        if (still == null || still.getLongVersionCode() != version
-                || still.lastUpdateTime != pi.lastUpdateTime || !VENDOR.equals(installedSigner(still)))
-            throw new IOException("stock split changed");
-        writeReceipt(receipt, dst);
-        return selectProfile(dst, version);
+        if (version == VERSION && !verifiedStock(split))
+            throw new IOException("unknown stock package fingerprint");
+        return version;
     }
 
     private static byte[] read(InputStream is, int max) throws IOException {
@@ -380,6 +268,11 @@ final class OnDeviceBuilder {
         }
         JSONObject uuids = new JSONObject(Catalogs.read(app.getAssets().open("local-id-map.json")));
         if (uuids.length() != 30) throw new IOException("local inventory");
+        EventCatalog catalog;
+        try (InputStream catalogStream = app.getAssets().open("events.tsv")) {
+            catalog = EventCatalog.parse(catalogStream);
+        }
+        List<CustomBots.Bot> custom = CustomBots.listEnabled(app);
         Set<String> enabled = new TreeSet<>(local);
         Set<String> translatedLocal = new TreeSet<>();
         StringBuilder sel = new StringBuilder("BOTRU1\t280171\n");
@@ -394,6 +287,12 @@ final class OnDeviceBuilder {
             sel.append(x).append('\n');
         }
         if (baseline.speechOnly) {
+            boolean stockRequested=false;
+            for(String id:translations) if(stock.containsKey(id)) stockRequested=true;
+            // This path installs the speech overlay only, not the bot registry.
+            if(!enabled.isEmpty()) omitted.add(Omitted.LOCAL);
+            if(!custom.isEmpty()) omitted.add(Omitted.CUSTOM);
+            if(!stockRequested) return new LinkedHashMap<>();
             Map<String, byte[]> selected = SpeechAssets.select(data, stock, translations);
             byte[] helper = data.get("classes12.dex");
             if (helper == null) throw new IOException("adaptive speech helper unavailable");
@@ -416,7 +315,12 @@ final class OnDeviceBuilder {
             }
             return selected;
         }
+        CustomBots.Build customBuild = CustomBots.assets(app, custom, catalog);
+        Map<String, byte[]> customFiles = customBuild.files;
         if (baseline.beta) data.putAll(BetaProfile.replacements(app.getAssets().open(BetaProfile.ASSET)));
+        for (Map.Entry<String, byte[]> e : customFiles.entrySet())
+            if (data.put(e.getKey(), e.getValue()) != null)
+                throw new IOException("custom bot conflict");
         data.put(SPEECH, sel.toString().getBytes(StandardCharsets.US_ASCII));
         StringBuilder languageMask = new StringBuilder("BOTSEL1\t280171\n");
         StringBuilder mask = new StringBuilder("BOTSEL1\t280171\n");
@@ -428,15 +332,76 @@ final class OnDeviceBuilder {
             mask.append(uid).append('\n');
             if (translatedLocal.contains(id)) languageMask.append(uid).append('\n');
         }
+        for (CustomBots.Bot bot : custom) {
+            if (!UUID.matcher(bot.uuid).matches() || !seen.add(bot.uuid))
+                throw new IOException("unsupported local bot");
+            mask.append(bot.uuid).append('\n');
+            languageMask.append(bot.uuid).append('\n');
+        }
+        if (!custom.isEmpty())
+            data.put("assets/patcher-selection/v1/custom-slots.tsv", customBuild.slots);
         data.put(MASK, mask.toString().getBytes(StandardCharsets.US_ASCII));
         data.put("assets/patcher-selection/v1/retired-ru.tsv",
                 languageMask.toString().getBytes(StandardCharsets.US_ASCII));
         return data;
     }
 
-    Prepared build(Set<String> local, Set<String> translations, Progress callback)
+    static boolean sameCoachEngine(File split) throws Exception {
+        String known = "d10be331117f03f9ceb0ecb8913ea942a3350b1620604501a10df796ddee275d";
+        try(java.util.zip.ZipFile z = new java.util.zip.ZipFile(split)) {
+            ZipEntry lib = z.getEntry("lib/arm64-v8a/libcee.so");
+            return lib!=null && lib.getSize()>0&&lib.getSize()<80_000_000L
+                    && known.equals(ApkRepacker.digest(z.getInputStream(lib)));
+        }
+    }
+
+    private boolean coaches(File[] source,long version,Map<String,byte[]> data) throws Exception {
+        String[] installedAssets = app.getAssets().list("");
+        if(installedAssets==null || !Arrays.asList(installedAssets).contains(CoachPreviewBundle.FILE)) return false;
+        Map<String,byte[]> profiles = MyCoaches.packageFiles(app);
+        Map<String,byte[]> bases = MyCoaches.baseFiles(app);
+        boolean russian = MyCoaches.russian(app);
+        try (InputStream pack=app.getAssets().open(CoachPreviewBundle.FILE)) {
+            if(version==VERSION) CoachPreviewBundle.apply(pack,source[0],data);
+            else {
+                if(!sameCoachEngine(source[1])) return false;
+                CoachPreviewBundle.applyAdaptive(pack,source[0],data);
+            }
+        } catch(OutOfMemoryError | Exception | LinkageError incompatible) {
+            if(version==VERSION) throw new IOException("coach profile verification failed",incompatible);
+            android.util.Log.w("CoachCompatibility","Skipping unverified coach hooks",incompatible);
+            return false;
+        }
+        boolean voices=false;
+        for(String path : profiles.keySet()) if(path.startsWith(MyCoaches.DIRECTORY + "voice/")) voices=true;
+        if(voices) try {
+            CoachAudioTransform.apply(source[0],data);
+        } catch(Exception | LinkageError | OutOfMemoryError mismatch) {
+            throw new IOException("coach audio incompatible",mismatch);
+        }
+        boolean customCoach = !MyCoaches.list(app).isEmpty();
+        if(!profiles.isEmpty()) try {
+            if(!CoachSetupTransform.install(source[0],data) && customCoach) omitted.add(Omitted.SETUP);
+        } catch(Exception | LinkageError | OutOfMemoryError mismatch) {
+            if(customCoach) omitted.add(Omitted.SETUP);
+            android.util.Log.w("CoachCompatibility","Keeping the stock setup greeting",mismatch);
+        }
+        if(!profiles.isEmpty()) try {
+            if(!CoachGalleryTransform.install(source[0],data) && customCoach) omitted.add(Omitted.GALLERY);
+        } catch(Exception | LinkageError | OutOfMemoryError mismatch) {
+            if(customCoach) omitted.add(Omitted.GALLERY);
+            android.util.Log.w("CoachCompatibility","Keeping the stock gallery",mismatch);
+        }
+        data.putAll(bases);
+        data.putAll(profiles);
+        if(!russian) data.keySet().removeIf(k -> k.startsWith(MyCoaches.DIRECTORY + "stock-ru/"));
+        return true;
+    }
+
+    Prepared build(Uri source, Set<String> local, Set<String> translations, Progress callback)
             throws Exception {
         if (Build.VERSION.SDK_INT < 28) throw new IOException("old Android");
+        omitted.clear();
         callback.step(1);
         KeyStore ks = localKeys();
         PrivateKey key = (PrivateKey) ks.getKey(ALIAS, null);
@@ -451,19 +416,21 @@ final class OnDeviceBuilder {
         jca.update(probe);
         if (!jca.verify(result)) throw new IOException("signer self-test");
         String signer = ApkRepacker.digest(cert.getEncoded());
-        PackageInfo initial = installed(app);
-        if (initial == null) throw new IOException("stock split unavailable");
-        long version = initial.getLongVersionCode();
-        if (app.getFilesDir().getUsableSpace() < 650_000_000L)
+        if (app.getFilesDir().getUsableSpace() < 850_000_000L)
             throw new IOException("insufficient free space");
-        Baseline stock = baseline(signer, initial, version);
-        File tmp =
-                java.nio.file.Files.createTempDirectory(app.getFilesDir().toPath(), "own-build-")
-                        .toFile();
+        File tmp = java.nio.file.Files.createTempDirectory(app.getFilesDir().toPath(), "own-build-").toFile();
+        File input = null;
         boolean ok = false;
         try {
+            input = java.nio.file.Files.createTempDirectory(app.getFilesDir().toPath(), "own-build-").toFile();
+            File[] files = filesIn(input);
+            long version = loadSource(source,input,files);
+            Baseline stock = version == VERSION ? new Baseline(files,false,false) : selectProfile(files,version);
             Map<String, byte[]> assets = assets(local, translations, stock, tmp);
-            int translated = new String(assets.get(SPEECH), StandardCharsets.US_ASCII).split("\n").length - 1;
+            boolean coachesApplied = coaches(files,version,assets);
+            if(!coachesApplied && (MyCoaches.russian(app) || !MyCoaches.list(app).isEmpty())) omitted.add(Omitted.COACHES);
+            if(assets.isEmpty()) throw new IOException("no compatible coach or bot patch");
+            int translated = assets.containsKey(SPEECH) ? new String(assets.get(SPEECH), StandardCharsets.US_ASCII).split("\n").length - 1 : 0;
             File[] signed = filesIn(tmp);
             String[] hashes = new String[signed.length];
             for (int i = 0; i < signed.length; i++) {
@@ -488,9 +455,10 @@ final class OnDeviceBuilder {
                     || !signer.equals(installedSigner(base)))
                 throw new IOException("archive identity");
             ok = true;
-            return new Prepared(tmp, signed, signer, hashes, version, initial.lastUpdateTime,
-                    stock.speechOnly, stock.beta, translated);
+            return new Prepared(tmp, signed, signer, hashes, version, base.versionName,
+                    stock.speechOnly, stock.beta, coachesApplied, translated, EnumSet.copyOf(omitted));
         } finally {
+            if (input != null) eraseBuild(input);
             if (!ok) eraseBuild(tmp);
         }
     }

@@ -1,0 +1,16 @@
+<resources>
+    <string name="patch_installed_partial">Chess.com установлен с согласованными ограничениями.</string>
+    <string name="patch_export_partial">XAPK сохранён с согласованными ограничениями.</string>
+    <string name="patch_ready">Сборка готова. Подтверди следующий шаг.</string>
+    <string name="patch_partial_title">Доступны не все функции</string>
+    <string name="patch_partial_details">В патч для Chess.com %1$d не войдут:</string>
+    <string name="patch_missing_local">Выбранные офлайн-боты и их переводы</string>
+    <string name="patch_missing_custom">Твои боты</string>
+    <string name="patch_missing_setup">Свое приветствие перед партией</string>
+    <string name="patch_missing_gallery">Предпросмотр своего тренера в списке</string>
+    <string name="patch_missing_coaches">Переводы тренеров и свои тренеры</string>
+    <string name="patch_export_cancelled">Сохранение отменено.</string>
+    <string name="patch_export_incomplete">Сохранение прервано. В выбранной папке мог остаться неполный файл.</string>
+    <string name="patch_bad_signer">У установленного Chess.com другая подпись. Обновить поверх него нельзя. Ничего не изменилось.</string>
+    <string name="patch_newer">На телефоне более новая версия Chess.com. Выбери XAPK той же версии или новее.</string>
+</resources>

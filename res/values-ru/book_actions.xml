@@ -1,0 +1,9 @@
+<resources>
+    <string name="book_remove_unused">Удалить свободную книгу</string>
+    <string name="book_none_unused">Все книги выбраны у ботов. Сначала переключи одного из них на встроенную книгу.</string>
+    <string name="book_remove_confirm">Удалить «%1$s» и её сохранённый PGN из библиотеки? Отменить удаление нельзя. Исходные файлы останутся на месте.</string>
+    <string name="book_remove">Удалить</string>
+    <string name="book_removed">Книга удалена из библиотеки</string>
+    <string name="book_remove_failed">Не удалось удалить книгу. Проверь сохранённые профили и не выбрал ли кто-то из ботов эту книгу.</string>
+    <string name="book_library_full">В библиотеке уже 32 книги. Открой управление книгами и выбери «Удалить свободную книгу».</string>
+</resources>

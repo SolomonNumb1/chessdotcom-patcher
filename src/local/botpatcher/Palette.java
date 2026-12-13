@@ -119,6 +119,18 @@ final class Palette {
         view.setPadding(dp(10), dp(7), dp(10), dp(7));
     }
 
+    void panel(View view) {
+        view.setBackground(shape(surfaceVariant, 18, false));
+    }
+
+    void tile(View view) {
+        view.setBackground(touch(surfaceVariant, 16, false, primary));
+    }
+
+    Drawable listTouch() {
+        return touch(Color.TRANSPARENT, 12, false, primary);
+    }
+
     void field(EditText view) {
         view.setBackground(shape(surface, 12, true));
         view.setTextColor(text);

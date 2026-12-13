@@ -1,14 +1,40 @@
+# Local builds, scratch work and generated assets
 /out/
 /out-full/
+/work/
+/legacy-install/
 /assets/avatars/
 /assets/patch-payload.zip
+/assets/coach-card-preview/
+__pycache__/
+*.py[cod]
+*.class
+*.dex
 *.apk
 *.apks
+*.xapk
+*.aab
+*.idsig
 *.zip
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+local.properties
+.env
+.env.*
 *.p12
+*.pfx
 *.jks
 *.keystore
-*.idsig
+*.pass
+*.pem
+*.key
 
+# Only reviewed, checksum-pinned inputs are versioned.
+# Keep these exceptions after *.zip and the inputs wildcard.
 /inputs/*
 !/inputs/resource-pack.zip
+!/inputs/coach-card-preview.zip
+!/inputs/coach-custom-bases.zip
+!/inputs/coach-speech-index.zip

@@ -1,0 +1,300 @@
+package local.retired;
+
+import android.content.Context;
+import android.content.res.AssetManager;
+import chesscom.bots.v1.BotGroup;
+import chesscom.bots.v1.BotPersonality;
+import chesscom.bots.v1.ListBotGroupsResponse;
+import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import local.botpatch.Selection;
+import okio.ByteString;
+
+/**
+ * Overlay registry: the stock 25 retired bots plus rows loaded from
+ * patcher-selection/v1/custom-slots.tsv at runtime.
+ *
+ * Row layout: {match name, username, uuid, folder, en.pb, ru.pb, en.bzp, ru.bzp}
+ */
+public final class Registry {
+    private static final String GROUP = "c30b541a-4a80-4c43-a6fe-814a37ceb80b";
+    private static final String ROOT = "retired-bots/v1/";
+    private static final String SLOTS = "patcher-selection/v1/custom-slots.tsv";
+    private static final String HEADER = "BOTSLOT1\t280171";
+    private static final String[][] IDS = {%IDS%};
+    private static final List<String[]> all = new ArrayList<String[]>();
+    private static volatile AssetManager mgr;
+
+    static {
+        all.addAll(Arrays.asList(IDS));
+    }
+
+    private Registry() {
+    }
+
+    public static void attach(Context context) {
+        try {
+            if (mgr != null || context == null) {
+                return;
+            }
+            Context applicationContext = context.getApplicationContext();
+            if (applicationContext != null) {
+                context = applicationContext;
+            }
+            mgr = context.getAssets();
+            load();
+        } catch (RuntimeException e) {
+        }
+    }
+
+    private static void load() {
+        AssetManager assetManager = mgr;
+        if (assetManager == null) {
+            return;
+        }
+        InputStream stream = null;
+        try {
+            stream = assetManager.open(SLOTS);
+            BufferedReader reader = new BufferedReader(
+                    new InputStreamReader(stream, StandardCharsets.UTF_8));
+            String header = reader.readLine();
+            if (header == null || !HEADER.equals(header)) {
+                return;
+            }
+            String line;
+            while ((line = reader.readLine()) != null) {
+                if (line.length() == 0) {
+                    continue;
+                }
+                String[] row = line.split("\t", -1);
+                if (row.length != 8) {
+                    continue;
+                }
+                if (!uuid(row[2]) || !hash(row[4]) || !hash(row[5])
+                        || !hash(row[6]) || !hash(row[7])) {
+                    continue;
+                }
+                if (find(row[1], row[2]) != null) {
+                    continue;
+                }
+                all.add(row);
+            }
+        } catch (Exception e) {
+        } finally {
+            if (stream != null) {
+                try {
+                    stream.close();
+                } catch (IOException e) {
+                }
+            }
+        }
+    }
+
+    private static boolean uuid(String value) {
+        if (value == null || value.length() != 36) {
+            return false;
+        }
+        for (int i = 0; i < 36; i++) {
+            char c = value.charAt(i);
+            boolean dash = i == 8 || i == 13 || i == 18 || i == 23;
+            if (dash) {
+                if (c != '-') {
+                    return false;
+                }
+            } else if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static boolean hash(String value) {
+        if (value == null || value.length() != 64) {
+            return false;
+        }
+        for (int i = 0; i < 64; i++) {
+            char c = value.charAt(i);
+            if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static boolean knownUuid(Object id) {
+        for (int i = 0; i < all.size(); i++) {
+            if (all.get(i)[2].equals(id)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static String[] find(String username, String id) {
+        for (int i = 0; i < all.size(); i++) {
+            String[] row = all.get(i);
+            if (row[1].equals(username) && row[2].equals(id)) {
+                return row;
+            }
+        }
+        return null;
+    }
+
+    public static boolean pair(String username, String id) {
+        return find(username, id) != null;
+    }
+
+    private static boolean ru() {
+        return "ru".equals(Locale.getDefault().getLanguage());
+    }
+
+    private static String sha(byte[] body) throws Exception {
+        byte[] digest = MessageDigest.getInstance("SHA-256").digest(body);
+        char[] text = new char[digest.length * 2];
+        for (int i = 0; i < digest.length; i++) {
+            int value = digest[i] & 255;
+            int at = i * 2;
+            text[at] = "0123456789abcdef".charAt(value >>> 4);
+            text[at + 1] = "0123456789abcdef".charAt(value & 15);
+        }
+        return new String(text);
+    }
+
+    private static byte[] read(String[] row, boolean russian, boolean profile) throws Exception {
+        AssetManager assetManager = mgr;
+        if (assetManager == null) {
+            throw new IOException();
+        }
+        int limit = profile ? 8192 : 2097152;
+        InputStream stream = null;
+        try {
+            stream = assetManager.open(ROOT + row[3] + "/" + (russian ? "ru" : "en")
+                    + (profile ? ".pb" : ".bzp"));
+            ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+            byte[] chunk = new byte[4096];
+            while (true) {
+                int count = stream.read(chunk);
+                if (count == -1) {
+                    byte[] body = buffer.toByteArray();
+                    if (body.length == 0
+                            || !row[(profile ? 4 : 6) + (russian ? 1 : 0)].equals(sha(body))) {
+                        throw new IOException();
+                    }
+                    return body;
+                }
+                if (count <= 0 || buffer.size() > limit - count) {
+                    throw new IOException();
+                }
+                buffer.write(chunk, 0, count);
+            }
+        } finally {
+            if (stream != null) {
+                stream.close();
+            }
+        }
+    }
+
+    public static String encoded(String username, String id) {
+        String[] row = find(username, id);
+        if (row == null) {
+            return null;
+        }
+        try {
+            return new String(read(row, Selection.russian(row[2]), false),
+                    StandardCharsets.US_ASCII);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static void varint(ByteArrayOutputStream stream, int value) {
+        while (value >= 128) {
+            stream.write(128 | (value & 127));
+            value >>>= 7;
+        }
+        stream.write(value);
+    }
+
+    public static ListBotGroupsResponse append(ListBotGroupsResponse response) {
+        if (response == null || mgr == null) {
+            return response;
+        }
+        try {
+            List groups = response.getBot_groups();
+            HashSet names = new HashSet();
+            HashSet ids = new HashSet();
+            int existing = -1;
+            for (int i = 0; i < groups.size(); i++) {
+                BotGroup group = (BotGroup) groups.get(i);
+                if (GROUP.equals(group.getUuid())) {
+                    if (existing >= 0) {
+                        return response;
+                    }
+                    existing = i;
+                }
+                List<BotPersonality> personalities = group.getBot_personalities();
+                for (int j = 0; j < personalities.size(); j++) {
+                    BotPersonality bot = personalities.get(j);
+                    String username = bot.getUsername();
+                    if (username != null) {
+                        names.add(username.toLowerCase(Locale.ROOT));
+                    }
+                    ids.add(bot.getId());
+                }
+            }
+            if (existing < 0) {
+                return response;
+            }
+            BotGroup current = (BotGroup) groups.get(existing);
+            ByteArrayOutputStream output = new ByteArrayOutputStream();
+            output.write(BotGroup.ADAPTER.encode(current));
+            boolean russian = ru();
+            int added = 0;
+            for (int i = 0; i < all.size(); i++) {
+                String[] row = all.get(i);
+                if (!names.contains(row[0].toLowerCase(Locale.ROOT))
+                        && !names.contains(row[1])
+                        && !ids.contains(row[2])) {
+                    try {
+                        byte[] body = read(row, russian, true);
+                        varint(output, 98);
+                        varint(output, body.length);
+                        output.write(body);
+                        added++;
+                        ids.add(row[2]);
+                        names.add(row[1]);
+                    } catch (IOException e) {
+                    }
+                }
+            }
+            if (added == 0) {
+                return response;
+            }
+            BotGroup built = (BotGroup) BotGroup.ADAPTER.decode(output.toByteArray());
+            if (GROUP.equals(built.getUuid())
+                    && built.getBot_personalities().size()
+                            == current.getBot_personalities().size() + added
+                    && built.getBot_personalities().subList(0,
+                            current.getBot_personalities().size())
+                            .equals(current.getBot_personalities())) {
+                ArrayList copy = new ArrayList(groups);
+                copy.set(existing, built);
+                return ListBotGroupsResponse.copy$default(response, copy,
+                        (String) null, (ByteString) null, 6, (Object) null);
+            }
+            return response;
+        } catch (Exception | LinkageError e) {
+            return response;
+        }
+    }
+}

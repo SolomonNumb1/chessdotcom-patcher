@@ -1,0 +1,594 @@
+event	side	kind	source	ply_limit	tier	variants	unhinged
+accepts_trade	computer	event	overlay			1	
+activates_king	computer	event	overlay		0	1	
+advantage_down_material	computer	event	stock			2	
+advantage_equal_material	computer	event	stock			1	
+bad_f_pawn_move_in_opening	computer	event	stock		0	2	
+bishop_on_long_diagonal	computer	event	stock	10		2	2
+blocks_checker	computer	event	stock			2	2
+blunder_punish	computer	event	stock			3	
+capture_threat_to_bishop	computer	event	stock			1	
+capture_threat_to_knight	computer	event	stock			1	
+capture_threat_to_pawn	computer	event	stock			2	
+capture_threat_to_queen	computer	event	overlay			1	
+capture_threat_to_rook	computer	event	overlay			1	
+captures	computer	event	stock	8		11	8
+captures_bishop	computer	event	stock			5	2
+captures_checker	computer	event	stock			3	3
+captures_knight	computer	event	stock			4	2
+captures_passed_pawn	computer	event	stock			1	
+captures_pawn	computer	event	stock			8	1
+captures_queen	computer	event	stock		0	7	4
+captures_rook	computer	event	stock			4	1
+captures_with_bishop	computer	event	stock			1	
+captures_with_knight	computer	event	overlay			1	
+captures_with_pawn	computer	event	overlay			3	
+captures_with_queen	computer	event	stock			2	
+captures_with_rook	computer	event	overlay			1	
+castles	computer	event	stock		0	3	3
+castles_opposite_side	computer	event	stock			3	2
+classification_best	computer	event	stock	12		10	6
+classification_blunder	computer	event	stock	12		4	
+classification_book	computer	event	stock	4		8	
+classification_brilliant	computer	event	stock	4		6	2
+classification_excellent	computer	event	stock	4		6	
+classification_good	computer	event	stock	10		4	
+classification_great_find	computer	event	stock	10		4	
+classification_inaccuracy	computer	event	stock	10		3	
+classification_missed	computer	event	stock	10		3	
+classification_mistake	computer	event	stock	10		6	
+complex_not_obvious	computer	event	overlay			1	
+creates_critical_position	computer	event	stock		0	4	1
+creates_king_flight_square	computer	event	overlay			1	
+defends_piece	computer	event	stock			3	1
+destroys_king_flight_square	computer	event	overlay			1	
+develop_with_threat	computer	event	stock			3	
+development_advantage	computer	event	stock			3	
+development_complete	computer	event	stock			1	
+develops_bishop	computer	event	stock			5	1
+develops_knight	computer	event	stock			4	2
+develops_rook	computer	event	stock	8		5	2
+doubles_rooks	computer	event	stock			1	
+draw_by_stalemate_blunder_mating	computer	event	stock			1	
+draw_by_stalemate_blunder_winning	computer	event	stock			1	
+draws	computer	event	stock			2	
+en_passant_bad	computer	event	stock			1	
+en_passant_ok	computer	event	stock			1	
+equal_trade	computer	event	stock			3	
+evades_check	computer	event	stock			3	1
+fifteen_ply_no_capture	computer	event	stock			4	1
+fifty_plus_moves	computer	event	stock		0	1	1
+first_capture	computer	event	stock			6	2
+first_move	computer	event	stock	0	0	4	
+first_queen_move	computer	event	stock			1	1
+game_reached_move_100	computer	event	overlay			1	
+game_reached_move_40	computer	event	overlay			1	
+gameover_draw	computer	event	stock			4	
+gives_check	computer	event	stock	5		12	4
+gives_check_three_times	computer	event	stock			2	1
+has_mate_in_x	computer	event	stock	12		3	
+hint_castle	computer	event	overlay	10		1	
+hint_defender_moved_bishop	computer	event	overlay	10		2	
+hint_defender_moved_king	computer	event	overlay	10		2	
+hint_defender_moved_knight	computer	event	overlay	10		2	
+hint_defender_moved_pawn	computer	event	overlay	10		2	
+hint_defender_moved_queen	computer	event	overlay	10		2	
+hint_defender_moved_rook	computer	event	overlay	10		2	
+hint_develop	computer	event	overlay	10		3	
+idle_banter	computer	event	stock	10		27	3
+idle_banter-nilson	computer	event	overlay			5	
+is_endgame	computer	event	stock			2	
+is_forced	computer	event	stock			6	3
+king_pawn_threatened	computer	event	stock			2	1
+knight_makes_third_capture	computer	event	overlay			1	
+late_development	computer	event	stock			1	
+losing_wide_open_board	computer	event	stock			3	3
+makes_passed_pawn	computer	event	overlay			1	
+midgame_advantage	computer	event	stock			2	
+midgame_equal	computer	event	stock	5		1	
+mild_advantage	computer	event	overlay			1	
+moves_bishop	computer	event	stock	10		8	1
+moves_king	computer	event	stock	10		8	
+moves_knight	computer	event	stock	10		9	3
+moves_pawn	computer	event	stock	8		11	
+moves_queen	computer	event	stock	10		9	4
+moves_rook	computer	event	stock	10		8	2
+multiple_threats_addressed	computer	event	overlay			1	
+multiple_threats_made	computer	event	overlay			1	
+next_move_obvious_recapture	computer	event	stock	1		1	1
+obvious	computer	event	stock	2		3	3
+obvious_recapture	computer	event	stock	1		3	
+obvious_retreat	computer	event	stock	1		2	1
+opening_book	computer	event	overlay			1	
+opening_c4_english	computer	event	stock			1	
+opening_d4	computer	event	stock			3	
+opening_d4_d5_queens_gambit	computer	event	stock			2	
+opening_d4_nf6_indian	computer	event	stock			2	
+opening_e4	computer	event	stock			2	
+opening_e4_c5_sicilian	computer	event	stock			2	
+opening_e4_c6_caro_kann	computer	event	stock			1	
+opening_e4_e5_kings_pawn	computer	event	stock			2	
+opening_e4_e6_french	computer	event	stock	11		2	
+opening_nf3	computer	event	stock			1	
+opponent_resignation	computer	event	stock			3	
+pawn_endgame	computer	event	overlay			1	
+pin	computer	event	overlay			1	
+promotes	computer	event	stock	12		3	
+repeat_capture_threat_from_knight	computer	event	stock			2	
+repeat_capture_threat_to_pawn	computer	event	stock			1	
+repeat_capture_threat_to_queen	computer	event	stock			1	
+retreat	computer	event	stock			3	
+retreat_forward	computer	event	stock			2	
+rook_endgame	computer	event	stock			1	
+rook_makes_third_capture	computer	event	overlay			1	
+second_move	computer	event	stock	0	0	3	
+starts	computer	event	stock		0	5	
+strikes_at_center	computer	event	overlay			1	
+strong_advantage	computer	event	stock	4		5	
+third_move	computer	event	stock	0	0	5	
+threat	computer	event	stock	12	1	6	6
+threat_parried	computer	event	stock			2	
+timeout	computer	event	stock			3	
+too_many_opening_pawn_moves	computer	event	overlay			1	
+trade_offer_accepted	computer	event	stock			3	
+trade_offer_declined	computer	event	stock	10		1	
+undefined	computer	event	stock	10		1	1
+unpins_bishop	computer	event	overlay			1	
+unpins_pawn	computer	event	overlay			1	
+unpins_rook	computer	event	overlay			1	
+win_by_checkmate	computer	event	stock		0	6	2
+winning_the_exchange	computer	event	stock	10		1	
+advantage_down_material	player	event	stock			2	
+advantage_equal_material	player	event	stock			2	
+bad_f_pawn_move_in_opening	player	event	stock		0	3	
+bishop_on_long_diagonal	player	event	stock	10		2	
+blocks_checker	player	event	stock			2	2
+blunder_but	player	event	stock			1	
+blunder_punish	player	event	stock			3	
+capture_threat_to_bishop	player	event	stock			1	
+capture_threat_to_knight	player	event	overlay			1	
+capture_threat_to_pawn	player	event	stock			1	
+capture_threat_to_queen	player	event	overlay			1	
+capture_threat_to_rook	player	event	overlay			1	
+captures	player	event	stock	8		6	5
+captures_bishop	player	event	stock			5	5
+captures_checker	player	event	stock			2	1
+captures_knight	player	event	stock			5	5
+captures_passed_pawn	player	event	stock			1	
+captures_pawn	player	event	stock			8	6
+captures_queen	player	event	stock		0	6	5
+captures_rook	player	event	stock			4	4
+captures_with_bishop	player	event	stock			1	
+captures_with_knight	player	event	overlay			1	
+captures_with_pawn	player	event	overlay			1	
+captures_with_queen	player	event	overlay			1	
+castles	player	event	stock		0	3	2
+castles_opposite_side	player	event	stock			3	1
+classification_best	player	event	stock	12		10	4
+classification_blunder	player	event	stock	12		7	
+classification_book	player	event	stock	4		2	
+classification_brilliant	player	event	stock	4		3	
+classification_excellent	player	event	stock	4		5	
+classification_good	player	event	stock	10		4	1
+classification_great_find	player	event	stock	10		3	
+classification_inaccuracy	player	event	stock	10		5	1
+classification_missed	player	event	stock	10		3	1
+classification_mistake	player	event	stock	10		5	1
+complex_not_obvious	player	event	overlay			1	
+creates_critical_position	player	event	stock		0	6	
+defends_piece	player	event	stock			2	
+develop_with_threat	player	event	stock			2	
+development_advantage	player	event	stock			2	
+development_complete	player	event	stock			1	
+develops_bishop	player	event	stock			4	2
+develops_knight	player	event	stock			3	2
+develops_rook	player	event	stock	8		3	2
+doubles_rooks	player	event	overlay			1	
+draw_by_stalemate_blunder_mating	player	event	stock			1	
+draw_by_stalemate_blunder_winning	player	event	stock			1	
+draws	player	event	stock			2	
+en_passant_bad	player	event	stock			1	
+en_passant_ok	player	event	stock			1	
+equal_trade	player	event	stock			1	
+evades_check	player	event	stock			2	1
+fifteen_ply_no_capture	player	event	stock			2	1
+fifty_plus_moves	player	event	stock		0	1	
+first_capture	player	event	stock			4	4
+first_move	player	event	stock	0	0	3	
+first_queen_move	player	event	stock			2	1
+game_reached_move_100	player	event	overlay			1	
+game_reached_move_40	player	event	overlay			1	
+gameover_draw	player	event	stock			4	
+gives_check	player	event	stock	5		6	6
+gives_check_three_times	player	event	stock			1	1
+has_mate_in_x	player	event	stock	12		2	
+Idle_banter	player	event	overlay	14		6	
+idle_banter	player	event	stock	10		20	3
+is_endgame	player	event	stock			1	
+is_forced	player	event	stock			3	1
+knight_on_rim_bad	player	event	overlay			1	
+knight_on_rim_not_bad	player	event	overlay			1	
+late_development	player	event	stock			1	
+losing_wide_open_board	player	event	stock			2	1
+lost_castling_bad	player	event	stock			1	
+midgame_advantage	player	event	stock			2	
+midgame_equal	player	event	overlay	5		1	
+mild_advantage	player	event	stock			1	
+moves_bishop	player	event	stock	10		3	2
+moves_knight	player	event	stock	10		5	
+moves_pawn	player	event	stock	8		4	
+moves_queen	player	event	stock	10		5	2
+moves_rook	player	event	stock	10		2	2
+multiple_threats_made	player	event	overlay			1	
+next_move_obvious_recapture	player	event	stock	1		2	2
+obvious	player	event	stock	2		3	2
+obvious_recapture	player	event	stock	1		2	2
+obvious_retreat	player	event	stock	1		1	1
+opening_book	player	event	overlay			2	
+opening_c4_english	player	event	stock			2	
+opening_d4	player	event	stock			3	
+opening_d4_d5_queens_gambit	player	event	stock			2	
+opening_d4_nf6_indian	player	event	stock			2	
+opening_e4	player	event	stock			2	
+opening_e4_c5_sicilian	player	event	stock			2	
+opening_e4_c6_caro_kann	player	event	stock			2	
+opening_e4_e5_kings_pawn	player	event	stock			1	
+opening_e4_e6_french	player	event	stock	11		2	
+opening_moved_piece_twice	player	event	stock			1	
+opening_nf3	player	event	stock			1	
+opponent_resignation	player	event	stock			3	
+pawn_endgame	player	event	stock			1	
+pawn_shield_broken	player	event	overlay			1	
+pin	player	event	stock			2	
+promotes	player	event	stock	12		3	1
+repeat_capture_threat_from_king	player	event	overlay			1	
+repeat_capture_threat_to_bishop	player	event	overlay			1	
+repeat_capture_threat_to_pawn	player	event	stock			2	
+repeat_capture_threat_to_queen	player	event	stock			2	
+retreat	player	event	stock			2	
+retreat_tradable	player	event	stock			1	
+rook_developed_too_early	player	event	overlay			1	
+rook_endgame	player	event	overlay			1	
+same_piece_moved_three_times	player	event	overlay			3	
+second_move	player	event	stock	0	0	3	
+starts	player	event	stock		0	4	
+strikes_at_center	player	event	stock			1	
+strong_advantage	player	event	stock	4		5	
+third_move	player	event	stock	0	0	4	
+threat	player	event	stock	12	1	5	4
+threat_parried	player	event	stock			2	
+timeout	player	event	stock			4	2
+too_many_opening_pawn_moves	player	event	stock			2	
+trade_offer_accepted	player	event	stock			1	
+trade_offer_declined	player	event	stock	10		2	
+unpins_knight	player	event	overlay			1	
+win_by_checkmate	player	event	stock		0	6	6
+winning_the_exchange	player	event	overlay	10		1	
+r1b1kb1r/ppppqppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq -	computer	position	stock			1	1
+r1b1kb1r/ppppqppp/2n2n2/4p3/2BPP3/5N2/PPP2PPP/RNBQK2R w KQkq -	computer	position	stock			1	1
+r1b1kbnr/pppp1ppp/2n5/1B2p1q1/4P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq -	computer	position	stock			1	1
+r1b1kbnr/pppp1ppp/2n5/1B2p1q1/4P3/6P1/PPPP1P1P/RNBQK1NR w KQkq -	computer	position	stock			1	1
+r1b1kbnr/ppqp1ppp/2n1p3/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq -	computer	position	overlay		0	1	
+r1bqk1nr/pp1p1pbp/2n1p1p1/2p5/4P3/3P1NP1/PPP2PBP/RNBQK2R w KQkq -	computer	position	overlay		0	1	
+r1bqk1nr/pppnppbp/3p2p1/8/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq -	computer	position	overlay		0	1	
+r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq -	computer	position	stock			1	1
+r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPPQPPP/RNB1K2R w KQkq -	computer	position	stock			1	1
+r1bqk2r/pppp1ppp/2n2n2/4p3/1bB1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq -	computer	position	stock			1	1
+r1bqkb1r/1ppp1ppp/p1n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq -	computer	position	stock			1	1
+r1bqkb1r/1ppp1ppp/p1n2n2/4p3/2B1P3/5N2/PPPPQPPP/RNB1K2R w KQkq -	computer	position	stock			1	1
+r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq -	computer	position	stock			1	1
+r1bqkb1r/2pp1ppp/p1n2n2/1p2p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq b6	computer	position	stock			1	1
+r1bqkb1r/ppp2ppp/2n2n2/3pp1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq d6	computer	position	stock			1	1
+r1bqkb1r/ppp2ppp/2n2n2/3pp3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq d6	computer	position	stock			1	1
+r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq -	computer	position	stock			2	2
+r1bqkb1r/pppp1ppp/2n2n2/8/2BpP3/5N2/PPP2PPP/RNBQK2R w KQkq -	computer	position	stock			1	1
+r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq -	computer	position	stock			1	1
+r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq -	computer	position	stock			1	1
+r1bqkbnr/1ppp1ppp/p1n5/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq -	computer	position	stock			1	1
+r1bqkbnr/1ppp1ppp/p1n5/4p3/4P3/8/PPPPBPPP/RNBQK1NR w KQkq -	computer	position	stock			1	1
+r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/8/PPPP1PPP/RNBQK1NR w KQkq -	computer	position	stock			1	1
+r1bqkbnr/pp1p1ppp/2n1p3/2p5/4P3/3P1NP1/PPP2P1P/RNBQKB1R b KQkq -	computer	position	overlay		0	1	
+r1bqkbnr/pp1ppppp/2n5/2p5/2P5/4P3/PP1P1PPP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+r1bqkbnr/ppp1pppp/2n5/3p4/5P2/5N2/PPPPP1PP/RNBQKB1R w KQkq d6	computer	position	stock			1	1
+r1bqkbnr/ppp1pppp/2np4/8/5P2/5N2/PPPPP1PP/RNBQKB1R w KQkq -	computer	position	stock			1	1
+r1bqkbnr/pppp1ppp/2n1p3/8/2P5/4P3/PP1P1PPP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/8/PPPP1PPP/RNBQK1NR w KQkq -	computer	position	stock			1	1
+r1bqkbnr/pppp1ppp/2n5/4p3/1P1P4/8/P1P1PPPP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+r1bqkbnr/pppp1ppp/2n5/4p3/1P2P3/8/P1PP1PPP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+r1bqkbnr/pppp1ppp/2n5/4p3/5P2/5N2/PPPPP1PP/RNBQKB1R w KQkq e6	computer	position	stock			1	1
+r1bqkbnr/pppppppp/2n5/8/5P2/8/PPPPP1PP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+rnb1kb1r/ppppqppp/5n2/8/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -	computer	position	stock			2	2
+rnb1kbnr/1ppp1ppp/p7/4p1q1/B3P3/8/PPPP1PPP/RNBQK1NR w KQkq -	computer	position	stock			1	1
+rnb1kbnr/1pppqppp/p7/4p3/B3P3/8/PPPP1PPP/RNBQK1NR w KQkq -	computer	position	stock			1	1
+rnb1kbnr/pp1p1ppp/2p2q2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq -	computer	position	stock			1	1
+rnb1kbnr/ppp1pppp/3q4/3p4/1P6/8/PBPPPPPP/RN1QKBNR w KQkq -	computer	position	stock			1	1
+rnb1kbnr/pppp1ppp/4pq2/8/2P5/4P3/PP1P1PPP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+rnb1kbnr/pppp1ppp/5q2/1B2p3/4P3/8/PPPP1PPP/RNBQK1NR w KQkq -	computer	position	stock			1	1
+rnb1kbnr/pppp1ppp/5q2/4p3/1P1P4/8/P1P1PPPP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+rnb1kbnr/pppp1ppp/5q2/4p3/1P2P3/8/P1PP1PPP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+rnb1kbnr/pppp1ppp/5q2/4p3/1P6/8/PBPPPPPP/RN1QKBNR w KQkq -	computer	position	stock			1	1
+rnb1kbnr/pppp1ppp/5q2/4p3/2P5/4P3/PP1P1PPP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+rnb1kbnr/pppp1ppp/8/1B2p1q1/4P3/8/PPPP1PPP/RNBQK1NR w KQkq -	computer	position	stock			1	1
+rnb1kbnr/pppp1ppp/8/1B2p3/4P3/5N2/PPPP1PqP/RNBQK2R w KQkq -	computer	position	stock			1	1
+rnb1kbnr/pppp1ppp/8/4p3/1P2P2q/8/P1PP1PPP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+rnb1kbnr/ppppqppp/8/4p3/2P5/4P3/PP1P1PPP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+rnbqk1nr/ppp1bppp/4p3/3p4/3PP1Q1/8/PPPN1PPP/R1B1KBNR b KQkq -	computer	position	stock			1	1
+rnbqk1nr/ppp2ppp/4p3/3p4/1b1PP3/2NB4/PPP2PPP/R1BQK1NR b KQkq -	computer	position	stock			1	1
+rnbqk1nr/ppp2ppp/4p3/3pP3/1b1P4/2N5/PPP2PPP/R1BQKBNR b KQkq -	computer	position	stock			1	1
+rnbqk1nr/pppp1ppp/8/4p3/1b6/8/PBPPPPPP/RN1QKBNR w KQkq -	computer	position	stock			1	1
+rnbqk1nr/ppppbppp/4p3/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq -	computer	position	stock			1	1
+rnbqk1nr/ppppbppp/4p3/8/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq -	computer	position	stock			1	1
+rnbqk1nr/ppppppbp/6p1/8/2P5/5N2/PP1PPPPP/RNBQKB1R w KQkq -	computer	position	stock			1	1
+rnbqk1nr/ppppppbp/6p1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+rnbqk2r/1p2bppp/p2ppn2/8/2B1P3/2N2N2/PP2QPPP/R1B2RK1 w kq -	computer	position	overlay			1	
+rnbqk2r/ppppbppp/5n2/4N3/4P3/2N5/PPPP1PPP/R1BQKB1R b KQkq -	computer	position	stock			1	1
+rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq -	computer	position	overlay			1	
+rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq -	computer	position	overlay			1	
+rnbqkb1r/1ppp1ppp/p4n2/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq -	computer	position	stock			1	1
+rnbqkb1r/1ppp1ppp/p4n2/4p3/4P3/8/PPPPBPPP/RNBQK1NR w KQkq -	computer	position	stock			1	1
+rnbqkb1r/p2ppppp/5n2/1ppP2B1/8/5N2/PPP1PPPP/RN1QKB1R b KQkq -	computer	position	overlay		0	1	
+rnbqkb1r/p2ppppp/5n2/1ppP4/2P5/8/PP2PPPP/RNBQKBNR w KQkq b6	computer	position	overlay		0	1	
+rnbqkb1r/pp1p1ppp/2p2n2/1B2p3/3PP3/8/PPP2PPP/RNBQK1NR w KQkq -	computer	position	stock			1	1
+rnbqkb1r/pp1p1ppp/2p2n2/1B2p3/4P3/2N5/PPPP1PPP/R1BQK1NR w KQkq -	computer	position	stock			1	1
+rnbqkb1r/pp1p1ppp/2p2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq -	computer	position	stock			1	1
+rnbqkb1r/pp1p1ppp/2p2n2/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq -	computer	position	stock			1	1
+rnbqkb1r/pp1p1ppp/2p2n2/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+rnbqkb1r/pp1p1ppp/2p2n2/4p3/4P3/8/PPPPBPPP/RNBQK1NR w KQkq -	computer	position	stock			1	1
+rnbqkb1r/pp1ppppp/5n2/2p5/2P5/5N2/PP1PPPPP/RNBQKB1R w KQkq -	computer	position	stock			1	1
+rnbqkb1r/pp1ppppp/5n2/2p5/2PP4/8/PP2PPPP/RNBQKBNR w KQkq c6	computer	position	stock			1	1
+rnbqkb1r/ppp1pppp/3p1n2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+rnbqkb1r/ppp2ppp/3p1n2/4p3/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq e6	computer	position	overlay		0	2	
+rnbqkb1r/ppp2ppp/3p1n2/8/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -	computer	position	stock			1	1
+rnbqkb1r/ppp2ppp/4pn2/3p2B1/3PP3/2N5/PPP2PPP/R2QKBNR b KQkq -	computer	position	stock			1	1
+rnbqkb1r/ppp2ppp/4pn2/3p4/3PP3/3B4/PPPN1PPP/R1BQK1NR b KQkq -	computer	position	stock			1	1
+rnbqkb1r/ppp2ppp/4pn2/3pP3/3P4/8/PPPN1PPP/R1BQKBNR b KQkq -	computer	position	stock			1	1
+rnbqkb1r/ppp2ppp/5n2/3pP3/4P3/5N2/PPP2PPP/RNBQKB1R b KQkq -	computer	position	stock			2	2
+rnbqkb1r/pppp1ppp/4pn2/8/2P5/5N2/PP1PPPPP/RNBQKB1R w KQkq -	computer	position	stock			1	1
+rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+rnbqkb1r/pppp1ppp/5n2/1B2p3/4P3/8/PPPP1PPP/RNBQK1NR w KQkq -	computer	position	stock			1	1
+rnbqkb1r/pppp1ppp/5n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R b KQkq -	computer	position	stock			1	1
+rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq -	computer	position	stock			1	1
+rnbqkb1r/pppp1ppp/5n2/4P3/3p4/5N2/PPP2PPP/RNBQKB1R b KQkq -	computer	position	stock			2	2
+rnbqkb1r/pppp1ppp/5n2/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq d3	computer	position	stock			1	1
+rnbqkb1r/pppp1ppp/8/4N3/4n3/8/PPPPQPPP/RNB1KB1R b KQkq -	computer	position	stock			1	1
+rnbqkb1r/pppp1ppp/8/4p3/3Pn3/3B1N2/PPP2PPP/RNBQK2R b KQkq -	computer	position	stock			2	2
+rnbqkb1r/ppppp1pp/5n2/5p2/3P4/6P1/PPP1PPBP/RNBQK1NR b KQkq -	computer	position	stock			2	2
+rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+rnbqkb1r/pppppppp/5n2/8/2P5/8/PP1PPPPP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+rnbqkbnr/1p1p1ppp/p1p5/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq -	computer	position	stock			1	1
+rnbqkbnr/1p1p1ppp/p1p5/4p3/B3P3/8/PPPP1PPP/RNBQK1NR w KQkq -	computer	position	stock			1	1
+rnbqkbnr/1pp2ppp/p3p3/3p4/3PP3/2P5/PP1N1PPP/R1BQKBNR b KQkq -	computer	position	stock			1	1
+rnbqkbnr/1pp2ppp/p7/3pp3/4P3/8/PPPPBPPP/RNBQK1NR w KQkq d6	computer	position	stock			1	1
+rnbqkbnr/1ppp1ppp/p3p3/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq -	computer	position	stock			1	1
+rnbqkbnr/1ppp1ppp/p3p3/8/3PP3/3Q4/PPP2PPP/RNB1KBNR b KQkq -	computer	position	stock			1	1
+rnbqkbnr/1ppp1ppp/p7/1B2p3/4P3/8/PPPP1PPP/RNBQK1NR w KQkq -	computer	position	stock			1	1
+rnbqkbnr/2pp1ppp/p7/1p2p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq b6	computer	position	stock			1	1
+rnbqkbnr/2pp1ppp/p7/1p2p3/B3P3/8/PPPP1PPP/RNBQK1NR w KQkq b6	computer	position	stock			1	1
+rnbqkbnr/p1pp1ppp/1p2p3/8/2P5/4P3/PP1P1PPP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+rnbqkbnr/pp1p1ppp/2p5/1B2p3/4P3/8/PPPP1PPP/RNBQK1NR w KQkq -	computer	position	stock			1	1
+rnbqkbnr/pp1p1ppp/4p3/2p5/2P5/4P3/PP1P1PPP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+rnbqkbnr/pp1p1ppp/4p3/2pP4/4P3/8/PPP2PPP/RNBQKBNR b KQkq -	computer	position	stock			1	1
+rnbqkbnr/pp1p1ppp/8/2p1p3/2P5/4P3/PP1P1PPP/RNBQKBNR w KQkq e6	computer	position	stock			1	1
+rnbqkbnr/pp1pp1pp/8/2p2p2/3PP3/6P1/PPP2P1P/RNBQKBNR b KQkq e3	computer	position	stock			1	1
+rnbqkbnr/pp1ppppp/2p5/8/2P1P3/8/PP1P1PPP/RNBQKBNR b KQkq c3	computer	position	overlay		0	1	
+rnbqkbnr/pp1ppppp/8/2p5/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq -	computer	position	stock			1	1
+rnbqkbnr/pp1ppppp/8/2p5/2P5/8/PP1PPPPP/RNBQKBNR w KQkq c6	computer	position	stock			1	1
+rnbqkbnr/pp2pppp/8/3P4/8/8/PP1P1PPP/RNBQKBNR b KQkq -	computer	position	overlay		0	1	
+rnbqkbnr/pp3ppp/2p5/3pp3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq d6	computer	position	stock			1	1
+rnbqkbnr/pp3ppp/2p5/3pp3/4P3/8/PPPPBPPP/RNBQK1NR w KQkq d6	computer	position	stock			1	1
+rnbqkbnr/pp3ppp/2p5/3pp3/B3P3/8/PPPP1PPP/RNBQK1NR w KQkq d6	computer	position	stock			1	1
+rnbqkbnr/pp3ppp/4p3/2pp4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq c6	computer	position	overlay			1	
+rnbqkbnr/pp3ppp/4p3/2pP4/3P4/8/PPPN1PPP/R1BQKBNR b KQkq -	computer	position	stock			1	1
+rnbqkbnr/pp3ppp/4p3/2pp4/3PP3/5N2/PPPN1PPP/R1BQKB1R b KQkq -	computer	position	stock			1	1
+rnbqkbnr/ppp1p1pp/3p4/5p2/2PP4/6P1/PP2PP1P/RNBQKBNR b KQkq c3	computer	position	stock			2	2
+rnbqkbnr/ppp1p1pp/3p4/5p2/3P4/3Q2P1/PPP1PP1P/RNB1KBNR b KQkq -	computer	position	stock			2	2
+rnbqkbnr/ppp1p1pp/3p4/5p2/3P4/5NP1/PPP1PP1P/RNBQKB1R b KQkq -	computer	position	stock			2	2
+rnbqkbnr/ppp1pppp/8/3p4/1P6/8/P1PPPPPP/RNBQKBNR w KQkq d6	computer	position	stock			1	1
+rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq -	computer	position	overlay		0	4	
+rnbqkbnr/ppp1pppp/8/3p4/5P2/8/PPPPP1PP/RNBQKBNR w KQkq d6	computer	position	stock			2	2
+rnbqkbnr/ppp1pppp/8/3p4/8/5NP1/PPPPPP1P/RNBQKB1R b KQkq -	computer	position	overlay			1	
+rnbqkbnr/ppp1pppp/8/8/1Pp5/8/P2PPPPP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+rnbqkbnr/ppp2pp1/4p2p/3P4/3P4/2N5/PPP2PPP/R1BQKBNR b KQkq -	computer	position	stock			1	1
+rnbqkbnr/ppp2ppp/3p4/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq -	computer	position	stock			1	1
+rnbqkbnr/ppp2ppp/3p4/4p3/2P5/4P3/PP1P1PPP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+rnbqkbnr/ppp2ppp/3p4/4P3/8/8/PPPPP1PP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq -	computer	position	stock			1	1
+rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPPN1PPP/R1BQKBNR b KQkq -	computer	position	stock			1	1
+rnbqkbnr/ppp2ppp/4p3/8/3PN3/8/PPP2PPP/R1BQKBNR b KQkq -	computer	position	stock			1	1
+rnbqkbnr/ppp2ppp/8/3pp3/1P6/8/PBPPPPPP/RN1QKBNR w KQkq d6	computer	position	stock			1	1
+rnbqkbnr/ppp2ppp/8/3pp3/1P6/P7/2PPPPPP/RNBQKBNR w KQkq d6	computer	position	stock			1	1
+rnbqkbnr/ppp2ppp/8/3pp3/2P5/P7/1P1PPPPP/RNBQKBNR w KQkq d6	computer	position	stock			1	1
+rnbqkbnr/pppp1pp1/4p2p/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq -	computer	position	stock			1	1
+rnbqkbnr/pppp1pp1/4p2p/8/3PP3/2P5/PP3PPP/RNBQKBNR b KQkq -	computer	position	stock			1	1
+rnbqkbnr/pppp1ppp/4p3/8/1P6/8/P1PPPPPP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+rnbqkbnr/pppp1ppp/4p3/8/2P5/8/PP1PPPPP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq d3	computer	position	stock			1	1
+rnbqkbnr/pppp1ppp/4p3/8/5P2/8/PPPPP1PP/RNBQKBNR w KQkq -	computer	position	stock			2	2
+rnbqkbnr/pppp1ppp/8/4p3/1P6/8/P1PPPPPP/RNBQKBNR w KQkq e6	computer	position	stock			1	1
+rnbqkbnr/pppp1ppp/8/4p3/2P5/8/PP1PPPPP/RNBQKBNR w KQkq e6	computer	position	stock			1	1
+rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2	computer	position	overlay		0	2	
+rnbqkbnr/pppp1ppp/8/4p3/5P2/8/PPPPP1PP/RNBQKBNR w KQkq e6	computer	position	stock			2	2
+rnbqkbnr/pppp2pp/4p3/5p2/3P4/5NP1/PPP1PP1P/RNBQKB1R b KQkq -	computer	position	stock			3	3
+rnbqkbnr/ppppp1pp/8/5p2/3P4/6P1/PPP1PP1P/RNBQKBNR b KQkq -	computer	position	stock			1	1
+rnbqkbnr/ppppp1pp/8/5p2/3PP3/8/PPP2PPP/RNBQKBNR b KQkq e3	computer	position	stock			1	1
+rnbqkbnr/ppppp1pp/8/8/3Pp3/2N5/PPP2PPP/R1BQKBNR b KQkq -	computer	position	stock			1	1
+rnbqkbnr/ppppp2p/6p1/5p2/3P4/2N3P1/PPP1PP1P/R1BQKBNR b KQkq -	computer	position	stock			1	1
+rnbqkbnr/ppppp2p/6p1/5p2/3P4/3Q2P1/PPP1PP1P/RNB1KBNR b KQkq -	computer	position	stock			2	2
+rnbqkbnr/ppppp2p/6p1/5p2/3P4/5NP1/PPP1PP1P/RNBQKB1R b KQkq -	computer	position	stock			2	2
+rnbqkbnr/pppppp1p/6p1/8/2P5/8/PP1PPPPP/RNBQKBNR w KQkq -	computer	position	stock			1	1
+rnbqkbnr/pppppppp/8/8/1P6/8/P1PPPPPP/RNBQKBNR b KQkq b3 0 1	computer	position	overlay			1	
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	computer	position	overlay			1	
+r1b1kbnr/ppqp1ppp/2n1p3/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq -	player	position	overlay		0	1	
+r1bqk1nr/pp1p1pbp/2n1p1p1/2p5/4P3/3P1NP1/PPP2PBP/RNBQK2R w KQkq -	player	position	overlay		0	1	
+r1bqk1nr/pppnppbp/3p2p1/8/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq -	player	position	overlay		0	1	
+r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2N2N1P/PPPP1PP1/R1BQK2R b KQkq - 0 5	player	position	stock			1	1
+r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQ1RK1 b kq -	player	position	stock			1	1
+r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq -	player	position	stock			1	1
+r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/3P1N2/PPP2PPP/RNBQK2R b KQkq -	player	position	stock			1	1
+r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 b kq -	player	position	stock			1	1
+r1bqkb1r/ppp2ppp/2n2n2/1B1pp1N1/4P3/8/PPPP1PPP/RNBQK2R b KQkq -	player	position	stock			1	1
+r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq -	player	position	stock			2	2
+r1bqkb1r/ppp2ppp/2n2n2/3pp1N1/4P3/1B6/PPPP1PPP/RNBQK2R b KQkq -	player	position	stock			1	1
+r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq -	player	position	stock			1	1
+r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq -	player	position	stock			1	1
+r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq -	player	position	stock			1	1
+r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPPQPPP/RNB1K2R b KQkq -	player	position	stock			1	1
+r1bqkb1r/pppp1ppp/2n2n2/4p3/2BPP3/5N2/PPP2PPP/RNBQK2R b KQkq d3	player	position	stock			1	1
+r1bqkb1r/pppp1ppp/2n2n2/8/2BpP3/5N2/PPP2PPP/RNBQ1RK1 b kq -	player	position	stock			1	1
+r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq -	player	position	stock			1	1
+r1bqkbnr/1ppp1ppp/p1B5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq -	player	position	stock			1	1
+r1bqkbnr/1ppp1ppp/p1n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq -	player	position	stock			1	1
+r1bqkbnr/1ppp1ppp/p1n5/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq -	player	position	stock			1	1
+r1bqkbnr/pp1p1ppp/2n1p3/2p5/4P3/3P1NP1/PPP2P1P/RNBQKB1R b KQkq -	player	position	overlay		0	1	
+r1bqkbnr/pppp1ppp/2n1p3/8/2P5/4PN2/PP1P1PPP/RNBQKB1R b KQkq -	player	position	stock			1	1
+r1bqkbnr/pppp1ppp/2n1p3/8/2P5/P3P3/1P1P1PPP/RNBQKBNR b KQkq -	player	position	stock			1	1
+r1bqkbnr/pppp1ppp/2n1p3/8/2PP4/4P3/PP3PPP/RNBQKBNR b KQkq d3	player	position	stock			1	1
+r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/2N5/PPPP1PPP/R1BQK1NR b KQkq -	player	position	stock			1	1
+r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq -	player	position	stock			1	1
+r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq -	player	position	stock			2	1
+r1bqkbnr/pppp1ppp/8/1B2p3/3nP3/3P4/PPP2PPP/RNBQK1NR w KQkq -	player	position	stock			1	1
+r1bqkbnr/pppppppp/2n5/8/4PP2/8/PPPP2PP/RNBQKBNR b KQkq e3	player	position	stock			1	1
+r1bqkbnr/pppppppp/2n5/8/5P2/5N2/PPPPP1PP/RNBQKB1R b KQkq -	player	position	stock			1	1
+rnb1kb1r/ppppqppp/5n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq -	player	position	stock			1	1
+rnb1kbnr/pppp1ppp/4pq2/8/2P5/2N1P3/PP1P1PPP/R1BQKBNR b KQkq -	player	position	stock			1	1
+rnb1kbnr/pppp1ppp/4pq2/8/2P5/4PN2/PP1P1PPP/RNBQKB1R b KQkq -	player	position	stock			1	1
+rnb1kbnr/pppp1ppp/4pq2/8/2PP4/4P3/PP3PPP/RNBQKBNR b KQkq d3	player	position	stock			2	2
+rnb1kbnr/pppp1ppp/5q2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq -	player	position	stock			1	1
+rnb1kbnr/pppp1ppp/5q2/4p3/2P5/2N1P3/PP1P1PPP/R1BQKBNR b KQkq -	player	position	stock			1	1
+rnb1kbnr/pppp1ppp/5q2/4p3/2P5/4P2P/PP1P1PP1/RNBQKBNR b KQkq -	player	position	stock			1	1
+rnb1kbnr/pppp1ppp/5q2/4p3/2P5/4P3/PP1PNPPP/RNBQKB1R b KQkq -	player	position	stock			1	1
+rnb1kbnr/pppp1ppp/5q2/4p3/2P5/P3P3/1P1P1PPP/RNBQKBNR b KQkq -	player	position	stock			1	1
+rnb1kbnr/pppp1ppp/8/1B2p1q1/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq -	player	position	stock			1	1
+rnb1kbnr/pppp1ppp/8/1B2p1q1/4P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq -	player	position	stock			1	1
+rnb1kbnr/pppp1ppp/8/1B2p1q1/4P3/6P1/PPPP1P1P/RNBQK1NR b KQkq -	player	position	stock			1	1
+rnbqk1nr/ppp1bppp/4p3/3p4/3PP3/8/PPPN1PPP/R1BQKBNR w KQkq -	player	position	stock			1	1
+rnbqk1nr/ppp2ppp/4p3/3p4/1b1PP3/2N5/PPP2PPP/R1BQKBNR w KQkq -	player	position	stock			1	1
+rnbqk1nr/ppppbppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq -	player	position	stock			1	1
+rnbqk1nr/ppppppbp/6p1/8/2P1P3/5N2/PP1P1PPP/RNBQKB1R b KQkq e3	player	position	stock			1	1
+rnbqk1nr/ppppppbp/6p1/8/2P5/2N2N2/PP1PPPPP/R1BQKB1R b KQkq -	player	position	stock			1	1
+rnbqk1nr/ppppppbp/6p1/8/2P5/4PN2/PP1P1PPP/RNBQKB1R b KQkq -	player	position	stock			1	1
+rnbqk1nr/ppppppbp/6p1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq -	player	position	stock			1	1
+rnbqk1nr/ppppppbp/6p1/8/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq -	player	position	stock			1	1
+rnbqk1nr/ppppppbp/6p1/8/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq d3	player	position	stock			1	1
+rnbqk1nr/ppppppbp/6p1/8/2PPP3/8/PP3PPP/RNBQKBNR b KQkq e3	player	position	stock			1	1
+rnbqk2r/1p2bppp/p2ppn2/8/2B1P3/2N2N2/PP2QPPP/R1B2RK1 w kq -	player	position	overlay			1	
+rnbqk2r/ppppbppp/5n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq -	player	position	stock			1	1
+rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq -	player	position	overlay			1	
+rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq -	player	position	overlay			1	
+rnbqkb1r/p2ppppp/5n2/1ppP2B1/8/5N2/PPP1PPPP/RN1QKB1R b KQkq -	player	position	overlay		0	1	
+rnbqkb1r/p2ppppp/5n2/1ppP4/2P5/8/PP2PPPP/RNBQKBNR w KQkq b6	player	position	overlay		0	1	
+rnbqkb1r/pp1ppppp/5n2/2p5/2P5/2N2N2/PP1PPPPP/R1BQKB1R b KQkq -	player	position	stock			1	1
+rnbqkb1r/pp1ppppp/5n2/2p5/2P5/4PN2/PP1P1PPP/RNBQKB1R b KQkq -	player	position	stock			2	2
+rnbqkb1r/pp1ppppp/5n2/2p5/2P5/5N1P/PP1PPPP1/RNBQKB1R b KQkq -	player	position	stock			1	1
+rnbqkb1r/pp1ppppp/5n2/2p5/2PP4/4P3/PP3PPP/RNBQKBNR b KQkq -	player	position	stock			1	1
+rnbqkb1r/pp1ppppp/5n2/2p5/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq -	player	position	stock			1	1
+rnbqkb1r/pp1ppppp/5n2/2p5/2PP4/8/PP2PPPP/RNBQKBNR w KQkq c6	player	position	overlay			1	
+rnbqkb1r/pp1ppppp/5n2/2pP4/2P5/8/PP2PPPP/RNBQKBNR b KQkq -	player	position	stock			1	1
+rnbqkb1r/ppp1pppp/3p1n2/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq -	player	position	stock			1	1
+rnbqkb1r/ppp1pppp/3p1n2/8/2PP4/4P3/PP3PPP/RNBQKBNR b KQkq -	player	position	stock			1	1
+rnbqkb1r/ppp1pppp/3p1n2/8/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq -	player	position	stock			1	1
+rnbqkb1r/ppp2ppp/3p1n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq -	player	position	stock			1	1
+rnbqkb1r/ppp2ppp/3p1n2/4p3/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq e6	player	position	overlay		0	2	
+rnbqkb1r/ppp2ppp/4pn2/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq -	player	position	stock			1	1
+rnbqkb1r/ppp2ppp/4pn2/3p4/3PP3/8/PPPN1PPP/R1BQKBNR w KQkq -	player	position	stock			1	1
+rnbqkb1r/ppp2ppp/5n2/3pp3/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq d6	player	position	stock			1	1
+rnbqkb1r/pppp1ppp/4pn2/8/2P5/2N2N2/PP1PPPPP/R1BQKB1R b KQkq -	player	position	stock			1	1
+rnbqkb1r/pppp1ppp/4pn2/8/2P5/4PN2/PP1P1PPP/RNBQKB1R b KQkq -	player	position	stock			1	1
+rnbqkb1r/pppp1ppp/4pn2/8/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq d3	player	position	stock			1	1
+rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq -	player	position	stock			1	1
+rnbqkb1r/pppp1ppp/5n2/1B2p3/3PP3/8/PPP2PPP/RNBQK1NR b KQkq d3	player	position	stock			1	1
+rnbqkb1r/pppp1ppp/5n2/1B2p3/4P3/2N5/PPPP1PPP/R1BQK1NR b KQkq -	player	position	stock			1	1
+rnbqkb1r/pppp1ppp/5n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq -	player	position	stock			1	1
+rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N1P3/PP1P1PPP/R1BQKBNR b KQkq -	player	position	stock			1	1
+rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N2N2/PP1PPPPP/R1BQKB1R b KQkq -	player	position	stock			2	2
+rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2NP4/PP2PPPP/R1BQKBNR b KQkq -	player	position	stock			1	1
+rnbqkb1r/pppp1ppp/5n2/4p3/2P5/P1N5/1P1PPPPP/R1BQKBNR b KQkq -	player	position	stock			1	1
+rnbqkb1r/pppp1ppp/5n2/4p3/2PP4/8/PP2PPPP/RNBQKBNR w KQkq e6	player	position	stock			2	
+rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -	player	position	stock			1	1
+rnbqkb1r/pppp1ppp/5n2/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq -	player	position	stock			1	1
+rnbqkb1r/pppp1ppp/8/4N3/4n3/8/PPPP1PPP/RNBQKB1R w KQkq -	player	position	stock			2	2
+rnbqkb1r/pppp1ppp/8/4p3/3Pn3/5N2/PPP2PPP/RNBQKB1R w KQkq -	player	position	stock			1	1
+rnbqkb1r/ppppp1pp/5n2/5p2/3P4/6P1/PPP1PP1P/RNBQKBNR w KQkq -	player	position	stock			2	2
+rnbqkb1r/pppppppp/5n2/8/2P5/5N2/PP1PPPPP/RNBQKB1R b KQkq -	player	position	stock			1	1
+rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq d3	player	position	stock			1	1
+rnbqkbnr/1pp2ppp/p3p3/3p4/3PP3/8/PPPN1PPP/R1BQKBNR w KQkq -	player	position	stock			1	1
+rnbqkbnr/1ppp1ppp/p3p3/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq -	player	position	stock			1	1
+rnbqkbnr/1ppp1ppp/p7/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq -	player	position	stock			1	1
+rnbqkbnr/1ppp1ppp/p7/4p3/4P3/8/PPPPBPPP/RNBQK1NR b KQkq -	player	position	stock			1	1
+rnbqkbnr/1ppp1ppp/p7/4p3/B3P3/8/PPPP1PPP/RNBQK1NR b KQkq -	player	position	stock			1	1
+rnbqkbnr/p1pp1ppp/1p2p3/8/2P5/1P2P3/P2P1PPP/RNBQKBNR b KQkq -	player	position	stock			1	1
+rnbqkbnr/p1pp1ppp/1p2p3/8/2P5/2N1P3/PP1P1PPP/R1BQKBNR b KQkq -	player	position	stock			1	1
+rnbqkbnr/p1pp1ppp/1p2p3/8/2P5/4P3/PP1PBPPP/RNBQK1NR b KQkq -	player	position	stock			1	1
+rnbqkbnr/p1pp1ppp/1p2p3/8/2P5/4PN2/PP1P1PPP/RNBQKB1R b KQkq -	player	position	stock			1	1
+rnbqkbnr/p1pp1ppp/1p2p3/8/2PP4/4P3/PP3PPP/RNBQKBNR b KQkq d3	player	position	stock			2	2
+rnbqkbnr/pp1p1ppp/2p5/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq -	player	position	stock			1	1
+rnbqkbnr/pp1p1ppp/2p5/4p3/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -	player	position	stock			1	1
+rnbqkbnr/pp1p1ppp/2p5/4p3/4P3/8/PPPPBPPP/RNBQK1NR b KQkq -	player	position	stock			1	1
+rnbqkbnr/pp1p1ppp/2p5/4p3/B3P3/8/PPPP1PPP/RNBQK1NR b KQkq -	player	position	stock			1	1
+rnbqkbnr/pp1p1ppp/4p3/2p5/3PP3/8/PPP2PPP/RNBQKBNR w KQkq c6	player	position	stock			1	1
+rnbqkbnr/pp1p1ppp/8/2p1p3/2P5/2N1P3/PP1P1PPP/R1BQKBNR b KQkq -	player	position	stock			2	2
+rnbqkbnr/pp1p1ppp/8/2p1p3/2P5/4PN2/PP1P1PPP/RNBQKB1R b KQkq -	player	position	stock			2	2
+rnbqkbnr/pp1p1ppp/8/2p1p3/2PP4/4P3/PP3PPP/RNBQKBNR b KQkq d3	player	position	stock			2	2
+rnbqkbnr/pp1ppp1p/6p1/2p5/2P5/2N1P3/PP1P1PPP/R1BQKBNR b KQkq -	player	position	stock			1	1
+rnbqkbnr/pp1ppp1p/6p1/2p5/2P5/2N2N2/PP1PPPPP/R1BQKB1R b KQkq -	player	position	stock			1	1
+rnbqkbnr/pp1ppp1p/6p1/2p5/2P5/2N3P1/PP1PPP1P/R1BQKBNR b KQkq -	player	position	stock			1	1
+rnbqkbnr/pp1ppppp/2p5/8/2P1P3/8/PP1P1PPP/RNBQKBNR b KQkq c3	player	position	overlay		0	1	
+rnbqkbnr/pp1ppppp/8/2p5/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq -	player	position	stock			1	1
+rnbqkbnr/pp1ppppp/8/2p5/2P5/4P3/PP1P1PPP/RNBQKBNR b KQkq -	player	position	stock			1	1
+rnbqkbnr/pp1ppppp/8/2p5/2P5/5N2/PP1PPPPP/RNBQKB1R b KQkq -	player	position	stock			1	1
+rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6	player	position	stock			2	
+rnbqkbnr/pp2pppp/8/3P4/8/8/PP1P1PPP/RNBQKBNR b KQkq -	player	position	overlay		0	1	
+rnbqkbnr/pp3ppp/4p3/2pp4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq c6	player	position	overlay			1	
+rnbqkbnr/pp3ppp/4p3/2pp4/3PP3/8/PPPN1PPP/R1BQKBNR w KQkq c6	player	position	stock			1	1
+rnbqkbnr/ppp1p1pp/3p4/5p2/3P4/6P1/PPP1PP1P/RNBQKBNR w KQkq -	player	position	stock			2	2
+rnbqkbnr/ppp1pppp/8/3p4/1P1P4/8/P1P1PPPP/RNBQKBNR b KQkq d3	player	position	stock			1	1
+rnbqkbnr/ppp1pppp/8/3p4/1P6/5N2/P1PPPPPP/RNBQKB1R b KQkq -	player	position	stock			1	1
+rnbqkbnr/ppp1pppp/8/3p4/1P6/8/PBPPPPPP/RN1QKBNR b KQkq -	player	position	stock			1	1
+rnbqkbnr/ppp1pppp/8/3p4/1PP5/8/P2PPPPP/RNBQKBNR b KQkq c3	player	position	stock			1	1
+rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq -	player	position	overlay		0	4	
+rnbqkbnr/ppp1pppp/8/3p4/3P1P2/8/PPP1P1PP/RNBQKBNR b KQkq d3	player	position	stock			1	1
+rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6	player	position	stock			3	
+rnbqkbnr/ppp1pppp/8/3p4/5P2/4P3/PPPP2PP/RNBQKBNR b KQkq -	player	position	stock			1	1
+rnbqkbnr/ppp1pppp/8/3p4/5P2/5N2/PPPPP1PP/RNBQKB1R b KQkq -	player	position	stock			1	1
+rnbqkbnr/ppp1pppp/8/3p4/8/5NP1/PPPPPP1P/RNBQKB1R b KQkq -	player	position	overlay			1	
+rnbqkbnr/ppp2pp1/4p2p/3p4/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq -	player	position	stock			1	1
+rnbqkbnr/ppp2ppp/3p4/4p3/2P5/2N1P3/PP1P1PPP/R1BQKBNR b KQkq -	player	position	stock			2	2
+rnbqkbnr/ppp2ppp/3p4/4p3/2P5/2N2N2/PP1PPPPP/R1BQKB1R b KQkq -	player	position	stock			1	1
+rnbqkbnr/ppp2ppp/3p4/4p3/2P5/2N3P1/PP1PPP1P/R1BQKBNR b KQkq -	player	position	stock			1	1
+rnbqkbnr/ppp2ppp/3p4/4p3/2P5/2N4P/PP1PPPP1/R1BQKBNR b KQkq -	player	position	stock			1	1
+rnbqkbnr/ppp2ppp/3p4/4p3/2P5/4P3/PP1PBPPP/RNBQK1NR b KQkq -	player	position	stock			1	1
+rnbqkbnr/ppp2ppp/3p4/4p3/2PP4/4P3/PP3PPP/RNBQKBNR b KQkq d3	player	position	stock			1	1
+rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq d6	player	position	stock			2	2
+rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPPN1PPP/R1BQKBNR b KQkq -	player	position	overlay			1	
+rnbqkbnr/ppp2ppp/4p3/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq -	player	position	stock			1	1
+rnbqkbnr/ppp2ppp/4p3/8/3Pp3/8/PPPN1PPP/R1BQKBNR w KQkq -	player	position	stock			1	1
+rnbqkbnr/ppp2ppp/8/3pp3/2P5/P3P3/1P1P1PPP/RNBQKBNR b KQkq -	player	position	stock			1	1
+rnbqkbnr/ppp2ppp/8/3pp3/2PP4/P7/1P2PPPP/RNBQKBNR b KQkq d3	player	position	stock			2	2
+rnbqkbnr/ppp2ppp/8/3Pp3/8/P7/1P1PPPPP/RNBQKBNR b KQkq -	player	position	stock			1	1
+rnbqkbnr/pppp1pp1/4p2p/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq -	player	position	stock			1	1
+rnbqkbnr/pppp1ppp/4p3/8/1P6/8/PBPPPPPP/RN1QKBNR b KQkq -	player	position	stock			1	1
+rnbqkbnr/pppp1ppp/4p3/8/2P5/4P3/PP1P1PPP/RNBQKBNR b KQkq -	player	position	stock			1	1
+rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -	player	position	stock			1	1
+rnbqkbnr/pppp1ppp/8/1B2p3/4P3/8/PPPP1PPP/RNBQK1NR b KQkq -	player	position	stock			1	1
+rnbqkbnr/pppp1ppp/8/4p3/1P1P4/8/P1P1PPPP/RNBQKBNR b KQkq d3	player	position	stock			1	1
+rnbqkbnr/pppp1ppp/8/4p3/1P2P3/8/P1PP1PPP/RNBQKBNR b KQkq e3	player	position	stock			1	1
+rnbqkbnr/pppp1ppp/8/4p3/1P6/8/PBPPPPPP/RN1QKBNR b KQkq -	player	position	stock			1	1
+rnbqkbnr/pppp1ppp/8/4p3/1P6/P7/2PPPPPP/RNBQKBNR b KQkq -	player	position	stock			1	1
+rnbqkbnr/pppp1ppp/8/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR b KQkq -	player	position	stock			1	1
+rnbqkbnr/pppp1ppp/8/4p3/2P5/4P3/PP1P1PPP/RNBQKBNR b KQkq -	player	position	stock			1	1
+rnbqkbnr/pppp1ppp/8/4p3/2P5/P7/1P1PPPPP/RNBQKBNR b KQkq -	player	position	stock			1	1
+rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2	player	position	overlay		0	1	
+rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq e3:e2e4	player	position	stock			1	1
+rnbqkbnr/pppp1ppp/8/4P3/8/8/PPPPP1PP/RNBQKBNR b KQkq -	player	position	stock			1	1
+rnbqkbnr/pppp2pp/4p3/5p2/3P4/6P1/PPP1PP1P/RNBQKBNR w KQkq -	player	position	stock			1	1
+rnbqkbnr/ppppp1pp/8/5p2/3P4/8/PPP1PPPP/RNBQKBNR w KQkq f6	player	position	stock			1	1
+rnbqkbnr/ppppp1pp/8/8/3Pp3/8/PPP2PPP/RNBQKBNR w KQkq -	player	position	stock			1	1
+rnbqkbnr/ppppp2p/6p1/5p2/3P4/6P1/PPP1PP1P/RNBQKBNR w KQkq -	player	position	stock			1	1
+rnbqkbnr/pppppp1p/6p1/8/2P5/5N2/PP1PPPPP/RNBQKB1R b KQkq -	player	position	stock			1	1
+rnbqkbnr/pppppp1p/6p1/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq d3	player	position	stock			1	1
+rnbqkbnr/pppppppp/8/8/1P6/8/P1PPPPPP/RNBQKBNR b KQkq b3	player	position	stock			1	1
+rnbqkbnr/pppppppp/8/8/1P6/8/P1PPPPPP/RNBQKBNR b KQkq b3 0 1	player	position	overlay			1	
+rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq c3	player	position	stock			1	1
+rnbqkbnr/pppppppp/8/8/5P2/8/PPPPP1PP/RNBQKBNR b KQkq f3	player	position	stock			1	1
+rnbqkbnr/pppppppp/8/8/8/5P2/PPPPP1PP/RNBQKBNR b KQkq -	player	position	overlay		0	1	
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1	player	position	overlay			1	

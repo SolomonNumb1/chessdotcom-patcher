@@ -1,0 +1,16 @@
+<resources>
+    <string name="patch_installed_partial">Chess.com installed with the limitations you accepted.</string>
+    <string name="patch_export_partial">XAPK saved with the limitations you accepted.</string>
+    <string name="patch_ready">Build ready. Confirm the next step.</string>
+    <string name="patch_partial_title">Some features are unavailable</string>
+    <string name="patch_partial_details">This patch for Chess.com %1$d will not include:</string>
+    <string name="patch_missing_local">Selected offline bots and their translations</string>
+    <string name="patch_missing_custom">Your custom bots</string>
+    <string name="patch_missing_setup">Custom greeting before play</string>
+    <string name="patch_missing_gallery">Coach preview in the selection screen</string>
+    <string name="patch_missing_coaches">Coach translations and custom coaches</string>
+    <string name="patch_export_cancelled">Export cancelled.</string>
+    <string name="patch_export_incomplete">Export interrupted. Check the destination for an incomplete file.</string>
+    <string name="patch_bad_signer">The installed Chess.com uses another signing key. An in-place update is not possible. Nothing was changed.</string>
+    <string name="patch_newer">A newer version of Chess.com is installed. Choose an XAPK of the same version or newer.</string>
+</resources>
