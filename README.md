@@ -2,7 +2,7 @@
 
 Unofficial Android utility for local Chess.com bot dialogue, custom bots and coaches, opening books, and Russian coach text. Custom profiles can be moved between installs as `.chessbot` and `.chesscoach` archives. This project is not affiliated with Chess.com.
 
-| XAPK | What was verified for 0.5.5 |
+| XAPK | What was verified for this release |
 | --- | --- |
 | 4.10.36 (280171), ARM64 / XXHDPI | In-place install on a phone, saved position, coach gallery text, animation and voice toggle |
 | 4.10.37 (280179), ARM64 / XXHDPI | Test install and launch on Android 15 emulator; a new coach game was not verified in guest mode |
