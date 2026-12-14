@@ -51,9 +51,39 @@ final class CoachText {
         if ("ru".equals(language)) baseline = "ru-RU";
         else if ("en".equals(language)) baseline = "en-US";
         Map<String,String> result = new LinkedHashMap<>();
-        if (!baseline.isEmpty() && !baseline.equals(selected)) merge(result, sections, baseline);
-        if (!language.equals(selected)) merge(result, sections, language);
-        merge(result, sections, selected);
+        boolean voice = "voice".equals(key);
+        Map<String,String> selectedText = null;
+        for (String layer : new String[]{baseline.equals(selected) ? "" : baseline,
+                language.equals(selected) ? "" : language, selected}) {
+            if (layer.isEmpty()) continue;
+            if (!voice || layer.equals(selected)) {
+                merge(result, sections, layer);
+                continue;
+            }
+            // A more specific text override must not speak a different, inherited
+            // sentence. Compare each clip against the text of its source locale,
+            // including that locale's own fallback. Exact recordings still win.
+            Map<String,String> inherited = new LinkedHashMap<>();
+            merge(inherited, sections, layer);
+            if (inherited.isEmpty()) continue;
+            if (selectedText == null) selectedText = localized(profile, "lines", selected);
+            Map<String,String> sourceText = localized(profile, "lines", layer);
+            String greeting = profile.optString("greeting", "").trim();
+            for (Map.Entry<String,String> clip : inherited.entrySet()) {
+                String id = clip.getKey();
+                String from = sourceText.get(id), to = selectedText.get(id);
+                // Legacy profiles use their greeting for unedited, plain opening lines.
+                if (!greeting.isEmpty() && START.matcher(id).matches() && safe("",greeting)) {
+                    if (from == null) from = greeting;
+                    if (to == null) to = greeting;
+                }
+                // Both null means the native line is unchanged within this language.
+                String spoken = CoachAudio.matchKey(from);
+                if (java.util.Objects.equals(from, to)
+                        || (spoken != null && spoken.equals(CoachAudio.matchKey(to))))
+                    result.put(id, clip.getValue());
+            }
+        }
         return result;
     }
 

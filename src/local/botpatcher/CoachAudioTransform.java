@@ -35,6 +35,9 @@ final class CoachAudioTransform {
     private static void must(boolean pass,String failure) throws IOException {
         if(!pass)throw new IOException("incompatible custom coach audio: "+failure);
     }
+    private static void layout(boolean pass, String failure) throws IOException {
+        if (!pass) throw new FeatureOperations.UnsupportedLayout("coach audio incompatible: " + failure);
+    }
     private static boolean same(CharSequence got,String expected) {return expected.contentEquals(got);}
     private static boolean requiredClass(String desc) {
         return PLAY.equals(desc) || (PREFIX+"9;").equals(desc) || (PREFIX+"10;").equals(desc);
@@ -71,7 +74,7 @@ final class CoachAudioTransform {
             }
             if(text&&stores)found++;
         }
-        must(found==1,"native VoicePhrase text changed");
+        layout(found==1,"native VoicePhrase text changed");
     }
     private static ClassDef patch(ClassDef cls) throws Exception {
         List<Method> methods=new ArrayList<>();
@@ -90,14 +93,14 @@ final class CoachAudioTransform {
                 Reference r=((ReferenceInstruction)x).getReference();
                 if(r instanceof MethodReference && HOOK.equals(r)) must(false,"audio hook already present");
                 if(!(r instanceof MethodReference)||!matchesNative((MethodReference)r))continue;
-                must(insert<0&&x.getOpcode()==Opcode.INVOKE_STATIC_RANGE&&x instanceof RegisterRangeInstruction
+                layout(insert<0&&x.getOpcode()==Opcode.INVOKE_STATIC_RANGE&&x instanceof RegisterRangeInstruction
                         &&code.get(i+1).getOpcode()==Opcode.MOVE_RESULT_OBJECT,"dispatch call shape");
                 RegisterRangeInstruction regs=(RegisterRangeInstruction)x;
-                must(regs.getRegisterCount()==8&&regs.getStartRegister()+8<=build.getRegisterCount(),"dispatch arguments");
+                layout(regs.getRegisterCount()==8&&regs.getStartRegister()+8<=build.getRegisterCount(),"dispatch arguments");
                 if(PLAY.equals(cls.getType())) {
                     // In both tested versions the final MOVE_OBJECT_FROM16 supplies the non-null phrases argument.
                     Instruction prev=code.get(i-1);
-                    must(prev.getOpcode()==Opcode.MOVE_OBJECT_FROM16&&prev instanceof TwoRegisterInstruction
+                    layout(prev.getOpcode()==Opcode.MOVE_OBJECT_FROM16&&prev instanceof TwoRegisterInstruction
                             &&((TwoRegisterInstruction)prev).getRegisterA()==regs.getStartRegister()+1,"phrase register");
                 }
                 insert=i;
@@ -111,7 +114,7 @@ final class CoachAudioTransform {
                 count++;
             }
         }
-        must(count==1,"playback or cancellation seam changed");
+        layout(count==1,"playback or cancellation seam changed");
         return new ImmutableClassDef(cls.getType(),cls.getAccessFlags(),cls.getSuperclass(),
                 cls.getInterfaces(),cls.getSourceFile(),cls.getAnnotations(),cls.getFields(),methods);
     }
@@ -133,7 +136,7 @@ final class CoachAudioTransform {
                 String n=it.nextElement().getName();
                 if(n.matches("classes(?:[2-9]|[1-9][0-9])?[.]dex")) dex.add(n);
             }
-            must(!dex.isEmpty()&&dex.size()<=28,"DEX count");
+            layout(!dex.isEmpty()&&dex.size()<=28,"DEX count");
             for(String slot:dex) {
                 byte[] src=result.get(slot);
                 if(src==null) src=read(zip,zip.getEntry(slot));
@@ -156,7 +159,7 @@ final class CoachAudioTransform {
                 } finally { out.close(); }
             }
         }
-        must(voices==1&&sites.size()==3&&!staged.isEmpty(),"required gameplay anchors not found");
+        layout(voices==1&&sites.size()==3&&!staged.isEmpty(),"required gameplay anchors not found");
         result.putAll(staged);
     }
 }

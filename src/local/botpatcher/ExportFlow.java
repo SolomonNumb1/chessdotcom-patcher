@@ -15,13 +15,43 @@ final class ExportFlow {
     }
     private static final Handler MAIN=new Handler(Looper.getMainLooper());
     private static final AtomicBoolean RUNNING=new AtomicBoolean();
+    private static final BuildStaging STAGING=new BuildStaging();
+    // A cold-start broadcast can arrive before any Activity. Once a new job starts,
+    // a previous installer callback must never release that job's RUNNING flag.
+    static final class InstallOwner {
+        private volatile int waiting = -1;
+        void bind(int id) { waiting=id; }
+        void reset() { waiting=-1; }
+        boolean accepts(int id,int persisted,boolean running) {
+            return id>=0 && id==persisted && (!running || id==waiting);
+        }
+    }
+    private static final InstallOwner INSTALL = new InstallOwner();
+    static void awaitInstall(int id) { INSTALL.bind(id); }
+    static boolean acceptsInstall(int id,int persisted) {
+        return INSTALL.accepts(id,persisted,RUNNING.get());
+    }
     private static Listener listener;
     private static int status;
     private ExportFlow() {}
     static void observe(Context context,Listener now) {
+        Context app=context.getApplicationContext();
+        if(!STAGING.started()) {
+            new Thread(() -> STAGING.recover(app.getFilesDir()), "recover-chess-staging").start();
+        }
         listener=now;
-        int stored=Outcome.read(context.getSharedPreferences(LocalInstallSession.STATE,Context.MODE_PRIVATE).getString("outcome",""));
-        if(status==0) status=stored;
+        if(status==0 && !RUNNING.get()) {
+            android.content.SharedPreferences prefs=app.getSharedPreferences(
+                    LocalInstallSession.STATE,Context.MODE_PRIVATE);
+            int saved=prefs.getInt("session",-1);
+            if(saved>=0 && LocalInstallSession.isPending(app,saved)) {
+                INSTALL.bind(saved);
+                RUNNING.set(true);
+                status=R.string.install_requested;
+            } else {
+                status=Outcome.read(prefs.getString("outcome",""));
+            }
+        }
         if(status!=0) listener.state(status,RUNNING.get());
     }
     static void forget(Listener old) {
@@ -31,7 +61,7 @@ final class ExportFlow {
         status=state;
         if(listener!=null) listener.state(state,running);
     }
-    static void finishInstall(int message) { RUNNING.set(false); publish(message,false); }
+    static void finishInstall(int message) { INSTALL.reset(); RUNNING.set(false); publish(message,false); }
     enum Outcome {
         FAILED(R.string.install_failed), DONE(R.string.install_done),
         CANCELLED(R.string.install_cancelled), PARTIAL(R.string.patch_installed_partial);
@@ -58,6 +88,7 @@ final class ExportFlow {
             switch(reason) {
                 case LOCAL: id=R.string.patch_missing_local; break;
                 case CUSTOM: id=R.string.patch_missing_custom; break;
+                case SPEECH: id=R.string.patch_missing_speech; break;
                 case SETUP: id=R.string.patch_missing_setup; break;
                 case GALLERY: id=R.string.patch_missing_gallery; break;
                 default: id=R.string.patch_missing_coaches;
@@ -100,11 +131,17 @@ final class ExportFlow {
                       Set<String> bots, Set<String> translations) {
         if(!RUNNING.compareAndSet(false,true)) return;
         Context app=context.getApplicationContext();
+        INSTALL.reset();
+        // This runs on the same main thread as the receiver. Invalidate any obsolete
+        // persisted ID before a fresh preparation or export can accept a callback.
         app.getSharedPreferences(LocalInstallSession.STATE,Context.MODE_PRIVATE).edit()
+                .remove("session").remove("partial").remove("coaches")
                 .remove("result").remove("outcome").apply();
         publish(R.string.build_preparing,true);
         new Thread(() -> {
             try {
+                // Also join recovery if the user picks a source immediately on startup.
+                STAGING.recover(app.getFilesDir());
                 OnDeviceBuilder.Prepared built=new OnDeviceBuilder(app).build(input,bots,translations,
                         step -> MAIN.post(() -> publish(step==1?R.string.build_preparing:R.string.build_signing,true)));
                 MAIN.post(() -> {

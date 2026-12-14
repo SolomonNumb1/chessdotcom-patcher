@@ -36,6 +36,9 @@ final class CoachCardTransform {
     private static void require(boolean ok, String m) throws IOException {
         if (!ok) throw new IOException("local coach incompatible: " + m);
     }
+    private static void layout(boolean ok, String m) throws IOException {
+        if (!ok) throw new FeatureOperations.UnsupportedLayout("local coach incompatible: " + m);
+    }
     private static Reference ref(Instruction i) {
         return i instanceof ReferenceInstruction ? ((ReferenceInstruction)i).getReference() : null;
     }
@@ -82,7 +85,7 @@ final class CoachCardTransform {
     private static final class Counts {
         int attach, cards, select, selectLocal, pushGate, sync, speech, outboundIds, requests;
         void check() throws IOException {
-            require(attach==1&&cards==4&&select==1&&selectLocal==1&&pushGate==1&&sync==1
+            layout(attach==1&&cards==4&&select==1&&selectLocal==1&&pushGate==1&&sync==1
                     &&speech==3&&outboundIds>=6&&requests==1,"unexpected hook coverage "
                     +attach+","+cards+","+select+","+selectLocal+","+pushGate+","+sync+","+speech+","+outboundIds+","+requests);
         }
@@ -104,7 +107,7 @@ final class CoachCardTransform {
         MutableMethodImplementation b=null;
         if(c.equals(SERVICE)&&n.equals("<init>")&&m.getParameterTypes().size()==2
                 &&CTX.contentEquals(m.getParameterTypes().get(0))) {
-            require(a.get(a.size()-1).getOpcode()==Opcode.RETURN_VOID,"coach context initialization");
+            layout(a.get(a.size()-1).getOpcode()==Opcode.RETURN_VOID,"coach context initialization");
             b=new MutableMethodImplementation(m.getImplementation());
             add(b,a.size()-1,invoke("attach","V",CTX,p)); counts.attach++;
         } else if(c.equals(REPO)&&n.equals("h")&&"V".equals(m.getReturnType())
@@ -114,27 +117,27 @@ final class CoachCardTransform {
         } else if(c.equals(SELECT)&&sig(m,"invokeSuspend",OBJ,OBJ)) {
             int at=-1;
             for(int i=0;i<a.size();i++) if(refs(a.get(i),SERVICE,"d",OBJ,STR,CONT)) {
-                require(at<0&&i>=4&&refs(a.get(i-3),COACH,"getId",STR)
+                layout(at<0&&i>=4&&refs(a.get(i-3),COACH,"getId",STR)
                         &&a.get(i-3) instanceof FiveRegisterInstruction
                         &&((FiveRegisterInstruction)a.get(i-3)).getRegisterC()==1
                         &&a.get(i-2).getOpcode()==Opcode.MOVE_RESULT_OBJECT,"local selection guard");
                 at=i-3;
             }
-            require(at>=0,"coach selection network seam");
+            layout(at>=0,"coach selection network seam");
             b=new MutableMethodImplementation(m.getImplementation());
             // v2 is dead between the completed local state write and its next new-instance.
             localGuard(b,at,"isLocal",COACH,1,2); counts.selectLocal++;
         } else if(c.equals(SERVICE)&&sig(m,"d",OBJ,STR,CONT)) {
-            require(p>=1,"server coach selection registers");
+            layout(p>=1,"server coach selection registers");
             b=new MutableMethodImplementation(m.getImplementation());
             localGuard(b,0,"isLocalId",STR,p,0); counts.pushGate++;
         } else if(c.equals(REPO)&&sig(m,"i",OBJ,REPO,CONT)) {
-            require(p>=1,"local coach override registers");
+            layout(p>=1,"local coach override registers");
             b=new MutableMethodImplementation(m.getImplementation());
             localGuard(b,0,"active",null,0,0); counts.sync++;
         } else if(c.equals(SPEECH)&&(n.equals("b")||n.equals("c")||n.equals("d"))&&m.getParameterTypes().size()==2&&coachRequest(m.getParameterTypes().get(0))
                 &&CONT.contentEquals(m.getParameterTypes().get(1))&&OBJ.equals(m.getReturnType())) {
-            require(p>=1,"local coach speech registers");
+            layout(p>=1,"local coach speech registers");
             b=new MutableMethodImplementation(m.getImplementation());
             Label original=b.newLabelForIndex(0);
             add(b,0,invoke("speech",STR,OBJ,p),new BuilderInstruction11x(Opcode.MOVE_RESULT_OBJECT,0),
@@ -146,7 +149,7 @@ final class CoachCardTransform {
                 boolean call=pick ? refs(a.get(i),"Lcom/chess/coach/CoachState;","getCoachCategories",LIST)
                         : refs(a.get(i),COACH,"getId",STR);
                 if(!call)continue;
-                require(a.get(i+1).getOpcode()==Opcode.MOVE_RESULT_OBJECT,"coach model result");
+                layout(a.get(i+1).getOpcode()==Opcode.MOVE_RESULT_OBJECT,"coach model result");
                 int v=((OneRegisterInstruction)a.get(i+1)).getRegisterA();
                 if(b==null)b=new MutableMethodImplementation(m.getImplementation());
                 String t=pick?LIST:STR;
@@ -179,7 +182,7 @@ final class CoachCardTransform {
             if(sig(m,"a",STR)) a=true;
             if(sig(m,"b",STR)) b=true;
         }
-        require(id&&locale&&a&&b,"coach request fields changed");
+        layout(id&&locale&&a&&b,"coach request fields changed");
         counts.requests++;
     }
     private static ClassDef klass(ClassDef c,Counts counts) throws IOException {
@@ -217,7 +220,7 @@ final class CoachCardTransform {
                 if(n.matches("classes(?:[2-9]|[1-9][0-9])?[.]dex"))
                     max=Math.max(max,"classes.dex".equals(n)?1:Integer.parseInt(n.substring(7,n.length()-4)));
             }
-            require(max>0&&max<=28,"DEX count");
+            layout(max>0&&max<=28,"DEX count");
             for(int i=1;i<=max;i++) {
                 String slot=i==1?"classes.dex":"classes"+i+".dex";
                 byte[] src=entries.get(slot);

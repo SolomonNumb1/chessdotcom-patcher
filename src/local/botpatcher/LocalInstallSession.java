@@ -7,6 +7,18 @@ import java.io.*;
 
 final class LocalInstallSession {
     static final String STATE="local-install-v1", ACTION="local.botpatcher.LOCAL_INSTALL_RESULT";
+    static boolean isPending(Context context,int id) {
+        try {
+            PackageInstaller.SessionInfo info=context.getPackageManager()
+                    .getPackageInstaller().getSessionInfo(id);
+            return info!=null && info.getSessionId()==id && info.isSealed()
+                    && context.getPackageName().equals(info.getInstallerPackageName())
+                    && OnDeviceBuilder.TARGET.equals(info.getAppPackageName());
+        } catch(RuntimeException unavailable) {
+            // Do not permanently lock the UI when an old session cannot be queried.
+            return false;
+        }
+    }
     static void checkUpdate(String installed, long installedVersion, String signer, long version) throws IOException {
         if(!signer.equals(installed)) throw new IOException("installed signature conflict");
         if(installedVersion>version) throw new IOException("installed newer version");
@@ -50,6 +62,7 @@ final class LocalInstallSession {
                     PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT>=31?PendingIntent.FLAG_MUTABLE:0));
             if(!state.edit().putInt("session",id).putBoolean("partial",!result.omitted.isEmpty()).commit())
                 throw new IOException("installation state");
+            ExportFlow.awaitInstall(id);
             session.commit(sink.getIntentSender());
             committed=true;
         } finally {

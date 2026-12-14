@@ -1,0 +1,168 @@
+{
+  "bot_actions": {},
+  "speech_map": {
+    "botchat-computer_activates_king-1": "Another place...another form...",
+    "botchat-computer_advantage_equal_material-1": "My march towards your end is neverending and cannot be stopped. Meow!",
+    "botchat-computer_blocks_checker-1": "I am not like the others. Meow. I will get out of this. You will see. Hehehe.",
+    "botchat-computer_blocks_checker-2": "Let these backwards lapses sink downward...he...he...he...",
+    "botchat-computer_blunder_punish-1": "No nights are black enough for those who live in despair. Hehehe.",
+    "botchat-computer_captures_checker-1": "What you think is the point is not the point at all. Hehehe. Only the beginning.",
+    "botchat-computer_captures_queen-1": "~Knocks queen onto the floor~ Your queen is gone. Hehehehe.",
+    "botchat-computer_castles-1": "I see the end, always and forever, through all games. Hehehe.",
+    "botchat-computer_classification_best-1": "Only one of us will make it out of this.",
+    "botchat-computer_classification_best-2": "There is no such thing as the truth. Hehehe.",
+    "botchat-computer_classification_book-1": "Try to hang on. Hehehe. I foresee everything around you deteriorating.",
+    "botchat-computer_classification_brilliant-1": "Meow! If Earth dissolves...I will live...",
+    "botchat-computer_classification_excellent-1": "This world is artificial. I will break out of it. You will...see...",
+    "botchat-computer_classification_great_find-1": "I intend to deprive you of all joys. Hehehe.",
+    "botchat-computer_creates_critical_position-1": "NOW IS THE TIME.",
+    "botchat-computer_develop_with_threat-1": "Meow. You might be in trouble soon. Hehehe.",
+    "botchat-computer_development_advantage-1": "I've sat in the cold darkness. Now, I have thawed.",
+    "botchat-computer_development_complete-1": "You’re not listening. You should be. Hehehe. You’re doomed.",
+    "botchat-computer_develops_rook-1": "You must accept all of my moves as true. Hehehe. A painful truth.",
+    "botchat-computer_doubles_rooks-1": "The oldest and strongest emotion of man is fear. He. He. He.",
+    "botchat-computer_draw_by_stalemate_blunder_mating-1": "Draw. The prophecy must not be fulfilled. Hehehe.",
+    "botchat-computer_draw_by_stalemate_blunder_winning-1": "Draw. The prophecy must not be fulfilled. Hehehe.",
+    "botchat-computer_draws-1": "Draw. The prophecy must not be fulfilled. Hehehe.",
+    "botchat-computer_equal_trade-1": "I have seen many whimper in the darkness. He...he...he...",
+    "botchat-computer_fifteen_ply_no_capture-1": "You have triumphed in existing for longer than many before you. Hehehe. Meow.",
+    "botchat-computer_fifty_plus_moves-1": "A worthy adversary. I bow at finally meeting one. Meow. Hehehe.",
+    "botchat-computer_first_capture-1": "All chess players eventually crumble under my mighty paws…I mean, meow! Hehehe.",
+    "botchat-computer_first_queen_move-1": "Meow. You are not long for this game. Hehehe.",
+    "botchat-computer_gives_check-1": "Meow. That looks like a check. Hehehehe.",
+    "botchat-computer_gives_check_three_times-1": "As long as I exist, this world exists, hehehe.",
+    "botchat-computer_idle_banter-1": "Hehehehehehe.",
+    "botchat-computer_idle_banter-2": "Hehehe.",
+    "botchat-computer_idle_banter-3": "He...he...he...",
+    "botchat-computer_idle_banter-4": "I'll forever be awake.",
+    "botchat-computer_is_endgame-1": "We will exist playing this game against each other forever. Through all eternities and realities. Hehehehe. Meow.",
+    "botchat-computer_knight_endgame-1": "I’ve been dreaming all this time since we last played. But in my dreams, I am not me. Hehehe.",
+    "botchat-computer_loses_castling_rights-1": "Hehehe. It is possible I will have to forego this reality.",
+    "botchat-computer_losing_wide_open_board-1": "Meow. You have a kind of perfection I admire.",
+    "botchat-computer_makes_passed_pawn-1": "You struggle to grasp my true meaning. Hehehe.",
+    "botchat-computer_midgame_advantage-1": "I've dreamt of this position before. For you it is a slow puncture. Hehehe.",
+    "botchat-computer_midgame_equal-1": "Meow, maybe it is already over. Or maybe it has not yet begun. Hehehe.",
+    "botchat-computer_mobilizes_sliding_piece-1": "Nothing can hurt me. Hehehe.",
+    "botchat-computer_moves_king-1": "Meow. Kings cower in the shadows of gods. Hehehe.",
+    "botchat-computer_next_move_obvious_recapture-1": "I feel the weight of entropy. Meow.",
+    "botchat-computer_obvious-1": "Hehehe. The misted contours of the board are very clear to me.",
+    "botchat-computer_obvious_recapture-1": "I will wash over the stars and the planets soon enough. Hehehe.",
+    "botchat-computer_opening_c4_english-1": "Meow. Gaze long into the abyss. Hehehehe.",
+    "botchat-computer_opening_d4-1": "I exist at this chess board through all times and realities. Hehehe. Meow.",
+    "botchat-computer_opening_d4_d5_queens_gambit-1": "~ominously~ I have played you a million times before in a million different universes. Hehehe.",
+    "botchat-computer_opening_d4_nf6_indian-1": "We will play this game against each other forever. Meow. Hehehehe.",
+    "botchat-computer_opening_e4-1": "Meow. I am become Mittens, the destroyer of kings. Hehehe.",
+    "botchat-computer_opening_e4_c5_sicilian-1": "I am inevitable. I am forever. Meow. Hehehehe.",
+    "botchat-computer_opening_e4_c6_caro_kann-1": "The light that burns twice as bright burns half as long, hehehe. You are not long for this game.",
+    "botchat-computer_opening_e4_e5_kings_pawn-1": "Meow. Fate has brought you here, but I live here through all time and space forever. Hehehe.",
+    "botchat-computer_opening_e4_e6_french-1": "Your pain will last forever. Hehehehe. Meow.",
+    "botchat-computer_opening_nf3-1": "Meow, you must not fear. Fear is the mind killer. Hehehe.",
+    "botchat-computer_opponent_resignation-1": "It looks like I won, hehehe.",
+    "botchat-computer_pawn_endgame-1": "The game ends soon. Do not grow weary, for I will soon triumph…Meow! Hehehehe.",
+    "botchat-computer_promotes-1": "A new queen! Hehehe.",
+    "botchat-computer_queen_makes_third_capture-1": "Hehehe. The only distance you'll get from me is sleep.",
+    "botchat-computer_retreat-1": "The mind and the creatures it makes...",
+    "botchat-computer_rook_endgame-1": "The void has shown me every possibility for this game...hehehe.",
+    "botchat-computer_starts-1": "Meow! I like chess, hehehe.",
+    "botchat-computer_threat-1": "History is just a series of freakishly improbable events. Hehehe. You will become one of them soon.",
+    "botchat-computer_unpins_rook-1": "Everyone knows I am always right.",
+    "botchat-computer_win_by_checkmate-1": "It looks like I won, hehehe.",
+    "botchat-computer_winning_the_exchange-1": "What is freedom? What is the true nature of this?",
+    "botchat-player_activates_king-1": "I was so easily swayed by power...and now...soon...",
+    "botchat-player_advantage_equal_material-1": "~trembles~ I grow weak. Who are you? He…he…he…",
+    "botchat-player_bishop_endgame-1": "Life has worse enemies than me. Meow.",
+    "botchat-player_captures_checker-1": "Hehehe. I am trying to address the abyss. You cannot stop me.",
+    "botchat-player_captures_queen-1": "The light that burns twice as bright burns half as long, hehehe. You are not long for this game.",
+    "botchat-player_captures_rook-1": "Why are you here if not for me?",
+    "botchat-player_captures_with_queen-1": "Meow. Every lake has something beneath its surface.",
+    "botchat-player_castles-1": "I am and will always be. Hehehehe.",
+    "botchat-player_classification_best-1": "What's endlessness like? Time does not enter here.",
+    "botchat-player_classification_blunder-1": "Meow. You're in trouble. Hehehe.",
+    "botchat-player_classification_excellent-1": "Meow! Good enough.",
+    "botchat-player_classification_inaccuracy-1": "A tempest will emerge soon.",
+    "botchat-player_classification_missed-1": "How dare you mock me with courtesy?",
+    "botchat-player_develops_bishop-1": "A lion roars when a desert enrages it. Hehehe.",
+    "botchat-player_draw_by_stalemate_blunder_mating-1": "Draw. The prophecy must not be fulfilled. Hehehe.",
+    "botchat-player_draw_by_stalemate_blunder_winning-1": "Draw. The prophecy must not be fulfilled. Hehehe.",
+    "botchat-player_draws-1": "Draw. The prophecy must not be fulfilled. Hehehe.",
+    "botchat-player_evades_check-1": "I will soon climb...to physical existence...hehehe.",
+    "botchat-player_fifty_plus_moves-1": "My game is endless. Meow. There can be no winner.",
+    "botchat-player_first_capture-1": "All chess players eventually crumble under my mighty paws…I mean, meow! Hehehe.",
+    "botchat-player_gives_check-1": "I am a tiger and you are in the jungle I call eternity. Hehehe.",
+    "botchat-player_idle_banter-1": "~trembles~",
+    "botchat-player_idle_banter-2": "Meow. The power of my waves will never be broken.",
+    "botchat-player_idle_banter-3": "The only emotion you will understand soon is weariness...",
+    "botchat-player_idle_banter-4": "He...he...",
+    "botchat-player_is_endgame-1": "Hehehe. I will stare until you are not there anymore.",
+    "botchat-player_king_pawn_threatened-1": "~trembles~ Do not challenge ME! I WILL-I mean, meow! Hehehe.",
+    "botchat-player_losing_wide_open_board-1": "For it is foretold by many before, we will grind to an ending, unhalting, forever…and ever…and…ever…hehehe",
+    "botchat-player_midgame_equal-1": "Hehehe. You are opening a door that cannot be closed.",
+    "botchat-player_mild_advantage-1": "~ominously~ DO NOT CONTINUE. I BEG YOU…er…meow! Hehehehe.",
+    "botchat-player_moves_bishop-1": "Hehehe. You impose orders as you think of them. I've already seen them.",
+    "botchat-player_opening_c4_english-1": "Meow. Gaze long into the abyss. Hehehehe.",
+    "botchat-player_opening_d4-1": "I exist at this chess board through all times and realities. Hehehe. Meow.",
+    "botchat-player_opening_d4_d5_queens_gambit-1": "~ominously~ I have played you a million times before in a million different universes. Hehehe.",
+    "botchat-player_opening_d4_nf6_indian-1": "We will play this game against each other forever. Meow. Hehehehe.",
+    "botchat-player_opening_e4-1": "Meow. I am become Mittens, the destroyer of kings. Hehehe.",
+    "botchat-player_opening_e4_c5_sicilian-1": "I am inevitable. I am forever. Meow. Hehehehe.",
+    "botchat-player_opening_e4_c6_caro_kann-1": "The light that burns twice as bright burns half as long, hehehe. You are not long for this game.",
+    "botchat-player_opening_e4_e5_kings_pawn-1": "Meow. Fate has brought you here, but I live here through all time and space forever. Hehehe.",
+    "botchat-player_opening_e4_e6_french-1": "Your pain will last forever. Hehehehe. Meow.",
+    "botchat-player_opening_moved_piece_twice-1": "The floor will soon collapse underneath you and send you down where NOBODY IS! He...he...he...",
+    "botchat-player_opening_nf3-1": "Meow, you must not fear. Fear is the mind killer. Hehehe.",
+    "botchat-player_opponent_resignation-1": "It looks like I won, hehehe.",
+    "botchat-player_promotes-1": "Wow! Meow! You promoted! Hehehehehe.",
+    "botchat-player_starts-1": "Meow! I like chess, hehehe.",
+    "botchat-player_takes_open_file-1": "You've learned a great deal since I've last appeared.",
+    "botchat-player_third_move-1": "Meow. I feel empty, hardly here at all. And yet, I am here forever. Hehehe.",
+    "botchat-player_win_by_checkmate-1": "WHAT???? HOW!!!!??? YOU CHEA-I mean…meow! Hehehehehehehehehehehehehehehehehehehehe-",
+    "botchat-player_winning_the_exchange-1": "You are the heir to my nullity. All of my nothings."
+  },
+  "triggers_metadata": {
+    "first_move": {
+      "tier": 0
+    },
+    "idle_banter": {
+      "plyLimit": 10
+    },
+    "opening_c4_english": {
+      "tier": 0
+    },
+    "opening_d4": {
+      "tier": 0
+    },
+    "opening_d4_d5_queens_gambit": {
+      "tier": 0
+    },
+    "opening_d4_nf6_indian": {
+      "tier": 0
+    },
+    "opening_e4": {
+      "tier": 0
+    },
+    "opening_e4_c5_sicilian": {
+      "tier": 0
+    },
+    "opening_e4_c6_caro_kann": {
+      "tier": 0
+    },
+    "opening_e4_e5_kings_pawn": {
+      "tier": 0
+    },
+    "opening_e4_e6_french": {
+      "tier": 0
+    },
+    "opening_nf3": {
+      "tier": 0
+    },
+    "second_move": {
+      "tier": 0
+    },
+    "starts": {
+      "tier": 0
+    },
+    "third_move": {
+      "tier": 0
+    }
+  }
+}

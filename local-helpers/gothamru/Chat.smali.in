@@ -1,0 +1,149 @@
+.class public final Llocal/gothamru/Chat;
+.super Ljava/lang/Object;
+
+
+# static fields
+.field private static final phrases:Ljava/util/HashMap;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 3
+
+    new-instance v0, Ljava/util/HashMap;
+
+    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+
+    invoke-static {v0}, Llocal/gothamru/Chat;->add0(Ljava/util/HashMap;)V
+
+    invoke-static {v0}, Llocal/gothamru/Chat;->add1(Ljava/util/HashMap;)V
+
+    invoke-static {v0}, Llocal/gothamru/Chat;->add2(Ljava/util/HashMap;)V
+
+    sput-object v0, Llocal/gothamru/Chat;->phrases:Ljava/util/HashMap;
+
+    return-void
+.end method
+
+.method private static add0(Ljava/util/HashMap;)V
+    .registers 3
+
+@add0@
+    return-void
+.end method
+
+.method private static add1(Ljava/util/HashMap;)V
+    .registers 3
+
+@add1@
+    return-void
+.end method
+
+.method private static add2(Ljava/util/HashMap;)V
+    .registers 3
+
+@add2@
+    return-void
+.end method
+
+.method public static translate(Ljava/lang/String;Lcom/chess/features/versusbots/Bot;)Ljava/lang/String;
+    .registers 5
+
+    if-eqz p0, :original
+
+    instance-of v0, p1, Lcom/chess/features/versusbots/Bot$PersonalityBot;
+
+    if-eqz v0, :original
+
+    check-cast p1, Lcom/chess/features/versusbots/Bot$PersonalityBot;
+
+    invoke-virtual {p1}, Lcom/chess/features/versusbots/Bot$PersonalityBot;->d()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "Gotham-Chess-BOT"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-nez v2, :normalize
+
+    iget-object v0, p1, Lcom/chess/features/versusbots/Bot$PersonalityBot;->a:Ljava/lang/String;
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-eqz v2, :original
+
+    :normalize
+    const/16 v1, 0x2019
+
+    const/16 v2, 0x27
+
+    invoke-virtual {p0, v1, v2}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v1, 0x2018
+
+    invoke-virtual {v0, v1, v2}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v1, 0x201c
+
+    const/16 v2, 0x22
+
+    invoke-virtual {v0, v1, v2}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
+
+    move-result-object v0
+
+    const/16 v1, 0x201d
+
+    invoke-virtual {v0, v1, v2}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "[\\s\\p{Z}\\x{85}]+"
+
+    const-string v2, " "
+
+    invoke-virtual {v0, v1, v2}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, " ([!?,.;:])"
+
+    const-string v2, "$1"
+
+    invoke-virtual {v0, v1, v2}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v0
+
+    sget-object v1, Llocal/gothamru/Chat;->phrases:Ljava/util/HashMap;
+
+    invoke-virtual {v1, v0}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/String;
+
+    if-eqz v0, :original
+
+    return-object v0
+
+    :original
+    return-object p0
+.end method

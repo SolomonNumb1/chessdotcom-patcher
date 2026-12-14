@@ -47,6 +47,7 @@ public final class BotEditorActivity extends Activity {
     private static final int EXPORT_BOOK = 25;
     private static final int EXPORT_BOT = 26;
 
+    private final DialogDraft bookDraft = new DialogDraft(this);
     private Palette palette;
     private CustomBots.Bot bot;
     private Bitmap pendingAvatar;
@@ -280,6 +281,9 @@ public final class BotEditorActivity extends Activity {
         }
         openPage(state == null ? HOME : state.getInt("editorPage", HOME));
         root.requestFocus();
+        ArrayList<String> pending = bookDraft.restore(state);
+        if (pending != null && pending.size() == 6 && pending.get(3).matches("[0-2]"))
+            bookDialog(null, false, null, pending);
     }
 
     private int dp(int px) {
@@ -641,8 +645,33 @@ public final class BotEditorActivity extends Activity {
         return pendingAvatar;
     }
 
-    private boolean invalidProfileField(EditText field, int message) {
-        openPage(PROFILE);
+    private boolean invalidField(BotFormValidator.Field error) {
+        EditText field;
+        int destination = PROFILE;
+        int message = R.string.bot_invalid;
+        switch (error) {
+            case NAME: field = name; destination = HOME; break;
+            case RATING: field = rating; destination = HOME; break;
+            case RU_NAME: field = russianName; break;
+            case ABOUT_EN: field = descriptionEn; break;
+            case ABOUT_RU: field = descriptionRu; break;
+            case LABEL: field = ratingText; break;
+            case COUNTRY: field = countryCode; message = R.string.bot_country_invalid; break;
+            case SKILL:
+                field = skill;
+                destination = GAMEPLAY;
+                message = R.string.bot_skill_invalid;
+                break;
+            case WHITE:
+            case BLACK:
+                field = error == BotFormValidator.Field.WHITE ? fenAsWhite : fenAsBlack;
+                destination = GAMEPLAY;
+                message = R.string.bot_fen_invalid;
+                break;
+            default: throw new AssertionError(error);
+        }
+        openPage(destination);
+        if (destination == GAMEPLAY) revealAdvancedGame();
         field.setError(getText(message));
         field.post(() -> {
             field.requestFocus();
@@ -652,79 +681,43 @@ public final class BotEditorActivity extends Activity {
         return false;
     }
 
-    private boolean saveFields() {
-        String en = name.getText().toString().trim();
-        String ru = russianName.getText().toString().trim();
-        String aboutEn = descriptionEn.getText().toString().trim();
-        String aboutRu = descriptionRu.getText().toString().trim();
-        int enteredRating;
-        try {
-            enteredRating = Integer.parseInt(rating.getText().toString().trim());
-        } catch (NumberFormatException ignored) {
-            enteredRating = 0;
-        }
-        if (en.isEmpty() || en.length() > 40 || ru.length() > 40
-                || en.chars().anyMatch(Character::isISOControl)
-                || ru.chars().anyMatch(Character::isISOControl)
-                || aboutEn.length() > 600 || aboutRu.length() > 600
-                || enteredRating < CustomBots.MIN_RATING || enteredRating > CustomBots.MAX_RATING) {
-            Toast.makeText(this, R.string.bot_invalid, Toast.LENGTH_SHORT).show();
-            return false;
-        }
-        String level = skill.getText().toString().trim();
-        int enteredSkill = 0;
-        if (!level.isEmpty()) {
-            try {
-                enteredSkill = Integer.parseInt(level);
-            } catch (NumberFormatException ignored) {
-            }
-            if (enteredSkill < 1 || enteredSkill > BotProfile.MAX_LEVEL) {
-                openPage(GAMEPLAY);
-                revealAdvancedGame();
-                skill.setError(getString(R.string.bot_skill_invalid));
-                Toast.makeText(this, R.string.bot_skill_invalid, Toast.LENGTH_SHORT).show();
-                return false;
-            }
-        }
-        String white = readFen(fenAsWhite), black = readFen(fenAsBlack);
-        if (white == null || black == null) {
-            openPage(GAMEPLAY);
-            revealAdvancedGame();
-            return false;
-        }
-        String ratingLabel = ratingText.getText().toString().trim();
-        if (ratingLabel.length() > 40 || ratingLabel.chars().anyMatch(c ->
-                Character.isISOControl(c) || c >= 0x202a && c <= 0x202e || c >= 0x2066 && c <= 0x2069)) {
-            return invalidProfileField(ratingText, R.string.bot_invalid);
-        }
-        String country = countryCode.getText().toString().trim().toUpperCase(Locale.ROOT);
-        if (!country.isEmpty() && !"XX".equals(country)
-                && !java.util.Arrays.asList(Locale.getISOCountries()).contains(country)) {
-            return invalidProfileField(countryCode, R.string.bot_country_invalid);
-        }
-        bot.fenAsWhite = white;
-        bot.fenAsBlack = black;
-        bot.ratingText = ratingLabel;
-        bot.countryCode = country.isEmpty() ? "xx" : country.toLowerCase(Locale.ROOT);
-        bot.texts.put(CustomBots.EN, new CustomBots.Text(en, aboutEn));
-        bot.texts.put(CustomBots.RU, new CustomBots.Text(ru, aboutRu));
-        bot.rating = enteredRating;
-        bot.skillOverride = enteredSkill;
-        bot.adapt = adapt.isChecked();
+    private BotFormValidator.Input formInput() {
+        BotFormValidator.Input in = new BotFormValidator.Input();
+        in.name = name.getText().toString();
+        in.ruName = russianName.getText().toString();
+        in.aboutEn = descriptionEn.getText().toString();
+        in.aboutRu = descriptionRu.getText().toString();
+        in.rating = rating.getText().toString();
+        in.skill = skill.getText().toString();
+        in.white = fenAsWhite.getText().toString();
+        in.black = fenAsBlack.getText().toString();
+        in.label = ratingText.getText().toString();
+        in.country = countryCode.getText().toString();
+        in.adapt = adapt.isChecked();
         int selected = style.getSelectedItemPosition();
-        if (selected >= 0 && selected < CustomBots.STYLES.length)
-            bot.style = CustomBots.STYLES[selected];
+        in.style = selected >= 0 && selected < CustomBots.STYLES.length
+                ? CustomBots.STYLES[selected] : bot.style;
+        return in;
+    }
+
+    private boolean saveFields() {
+        BotFormValidator.Values values;
+        try {
+            values = BotFormValidator.validate(formInput());
+        } catch (BotFormValidator.Invalid error) {
+            return invalidField(error.field);
+        }
+        byte[] png = null;
         if (pendingAvatar != null) {
             try {
-                bot.art = CustomBots.square(pendingAvatar);
-                bot.png = CustomBots.png(bot.art);
+                png = CustomBots.png(pendingAvatar);
             } catch (IOException ignored) {
                 Toast.makeText(this, R.string.bot_avatar_failed, Toast.LENGTH_SHORT).show();
                 return false;
             }
         }
         try {
-            CustomBots.save(this, bot);
+            bot = CustomBots.saveEditor(this, bot.slug, values, pendingAvatar, png);
         } catch (IOException ignored) {
             Toast.makeText(this, R.string.bot_save_failed, Toast.LENGTH_SHORT).show();
             return false;
@@ -886,6 +879,10 @@ public final class BotEditorActivity extends Activity {
     }
 
     private void bookDialog(Uri uri, boolean binary, OpeningBooks.Source source) {
+        bookDialog(uri, binary, source, null);
+    }
+
+    private void bookDialog(Uri uri, boolean binary, OpeningBooks.Source source, List<String> draft) {
         LinearLayout form = languageForm();
         ScrollView scroll = new ScrollView(this);
         scroll.addView(form);
@@ -914,7 +911,7 @@ public final class BotEditorActivity extends Activity {
             if (source != null) color.setSelection(source.side);
             form.addView(color);
             help(form, R.string.ux_book_color_help);
-            LinearLayout advancedBook = advanced(form, source != null);
+            LinearLayout advancedBook = advanced(form, draft == null ? source != null : Boolean.parseBoolean(draft.get(5)));
             depth = field(advancedBook, R.string.bot_book_depth, 1, true);
             depth.setText(source == null ? "24" : String.valueOf(source.plies));
             uniform.setText(R.string.bot_book_uniform);
@@ -956,6 +953,26 @@ public final class BotEditorActivity extends Activity {
                     int side = binary ? OpeningBook.BOTH : color.getSelectedItemPosition();
                     runBookJob(formDialog, uri, binary, name, pasted, side, plies, uniform.isChecked());
                 }));
+        if (pgn != null && depthInput != null) {
+            if (draft != null) {
+                title.setText(draft.get(0));
+                pgn.setText(draft.get(1));
+                depthInput.setText(draft.get(2));
+                color.setSelection(Integer.parseInt(draft.get(3)));
+                uniform.setChecked(Boolean.parseBoolean(draft.get(4)));
+            }
+            bookDraft.watch(formDialog, () -> {
+                if (!formDialog.isShowing()) return null;
+                ArrayList<String> values = new ArrayList<>();
+                values.add(title.getText().toString());
+                values.add(pgn.getText().toString());
+                values.add(depthInput.getText().toString());
+                values.add(Integer.toString(Math.max(0, color.getSelectedItemPosition())));
+                values.add(Boolean.toString(uniform.isChecked()));
+                values.add(Boolean.toString(((View) depthInput.getParent()).getVisibility() == View.VISIBLE));
+                return values;
+            });
+        }
         formDialog.show();
     }
 
@@ -1020,15 +1037,6 @@ public final class BotEditorActivity extends Activity {
         parent.getChildAt(parent.indexOfChild(advancedGame) - 1).performClick();
     }
 
-    private String readFen(EditText input) {
-        try {
-            return BotProfile.normalizeStartFen(input.getText().toString());
-        } catch (IllegalArgumentException ex) {
-            input.setError(getString(R.string.bot_fen_invalid));
-            return null;
-        }
-    }
-
     private String initials(String value) {
         String[] parts = value.trim().split("[ ]+");
         StringBuilder out = new StringBuilder();
@@ -1084,5 +1092,6 @@ public final class BotEditorActivity extends Activity {
         state.putInt("editorPage", page);
         state.putBoolean("advancedGame", advancedGame != null && advancedGame.getVisibility() == View.VISIBLE);
         state.putString("exportBookId", exportBookId);
+        bookDraft.save(state);
     }
 }

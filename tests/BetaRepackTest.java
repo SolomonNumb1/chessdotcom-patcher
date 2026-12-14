@@ -62,7 +62,7 @@ public final class BetaRepackTest {
             must(v.isVerified() && v.getSignerCertificates().size() == 1
               && ApkRepacker.digest(v.getSignerCertificates().get(0).getEncoded()).equals(STOCK_SHA), "bad stock cert");
         }
-        var changes = BetaProfile.replacements(new FileInputStream(args[1]));
+        var changes = BetaFixture.load(args[1], sources[0]);
         try (ZipFile shared = new ZipFile(args[2])) {
             for (ZipEntry e : Collections.list(shared.entries()))
                 if (e.getName().startsWith("assets/")) changes.put(e.getName(), read(shared, e));

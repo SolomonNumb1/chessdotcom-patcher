@@ -23,7 +23,11 @@ import local.botpatcher.preview.R;
 final class OpeningBooks {
     static final class Entry {
         final String id, name;
-        Entry(String id, String name) { this.id = id; this.name = name; }
+        final boolean created;
+        Entry(String id, String name) { this(id, name, false); }
+        private Entry(String id, String name, boolean created) {
+            this.id = id; this.name = name; this.created = created;
+        }
     }
 
     static final class Source {
@@ -146,7 +150,7 @@ final class OpeningBooks {
         write(new File(dir, id + ".name"), title.getBytes(StandardCharsets.UTF_8));
         if (source != null) writeSource(sourceFile, source);
         write(new File(dir, id + ".bin"), bytes);
-        return new Entry(id, title);
+        return new Entry(id, title, true);
     }
 
     private static void writeSource(File file, Source source) throws IOException {

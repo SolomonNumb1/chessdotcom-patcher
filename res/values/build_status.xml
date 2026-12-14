@@ -6,6 +6,7 @@
     <string name="patch_partial_details">This patch for Chess.com %1$d will not include:</string>
     <string name="patch_missing_local">Selected offline bots and their translations</string>
     <string name="patch_missing_custom">Your custom bots</string>
+    <string name="patch_missing_speech">Selected dialogue translations for built-in bots</string>
     <string name="patch_missing_setup">Custom greeting before play</string>
     <string name="patch_missing_gallery">Coach preview in the selection screen</string>
     <string name="patch_missing_coaches">Coach translations and custom coaches</string>

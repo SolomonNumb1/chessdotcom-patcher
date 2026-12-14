@@ -78,12 +78,18 @@ public final class BotProfileTest {
         eq(fen, advancedFields.get(37), "FEN as Black");
         eq("", BotProfile.normalizeStartFen(" "), "default FEN");
         for (String valid : new String[] {
+                "4k3/8/8/3p4/8/8/8/4K3 w - d6 0 2",
+                "4k3/8/8/8/4P3/8/8/4K3 b - e3 0 1",
                 "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
                 "4k2r/8/8/8/8/8/8/R3K3 b Qk - 0 1",
                 "r3k3/8/8/8/8/8/4r3/4K2R w Kq - 2 12",
                 "8/8/8/8/8/8/7k/K7 w - - 0 1"})
             eq(valid, BotProfile.normalizeStartFen(valid), "valid FEN");
         for (String invalid : new String[] {
+                "4k3/8/8/4P3/8/8/8/4K3 w - d6 0 1",
+                "4k3/3n4/8/3p4/8/8/8/4K3 w - d6 0 1",
+                "4k3/8/8/8/4P3/4n3/8/4K3 b - e3 0 1",
+                "4k3/8/8/8/4p3/8/8/4K3 b - e3 0 1",
                 "4k3/8/8/8/8/8/8/4K3 w K - 0 1",
                 "4k3/8/8/8/8/8/8/r3K3 w Q - 0 1",
                 "4k3/8/8/8/8/8/8/4K3 w k - 0 1",

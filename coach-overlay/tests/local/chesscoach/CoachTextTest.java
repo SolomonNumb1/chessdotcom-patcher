@@ -42,6 +42,44 @@ public final class CoachTextTest {
         must(template!=null,"missing real template");
         String clip="0123456789abcdef".repeat(4)+".wav";
         Map<String,String> spoken=new LinkedHashMap<>(), playable=new LinkedHashMap<>();
+        // A different regional sentence must not inherit the original recording.
+        for(String[] pair:new String[][]{{"en-US","en-GB"},{"ru-RU","ru-KZ"},{"fr","fr-CA"}}) {
+            String from=pair[0], to=pair[1], base=from.startsWith("ru")?ru:en;
+            JSONObject regional = new JSONObject("{\"lines\":{\""+from+"\":{\""+greeting+"\":\"Good morning!\"},"
+                    +"\""+to+"\":{\""+greeting+"\":\"Good evening!\"}},\"voice\":{\""+from+"\":{\""
+                    +greeting+"\":\""+clip+"\"}}}");
+            Map<String,String> words=CoachText.localized(regional,"lines",to);
+            Map<String,String> audio=CoachText.localized(regional,"voice",to);
+            CoachText.Opening intro=CoachText.opening("",words,audio);
+            must(intro!=null && "Good evening!".equals(intro.text) && intro.clip==null,"wrong preview audio "+to);
+            CoachText.mix(base,key,"",words,audio,spoken,playable);
+            must(spoken.isEmpty()&&playable.isEmpty(),"wrong game audio "+to);
+            JSONObject local=regional.getJSONObject("lines").getJSONObject(to);
+            local.put(greeting,"Good   morning!");
+            audio=CoachText.localized(regional,"voice",to);
+            words=CoachText.localized(regional,"lines",to);
+            must(clip.equals(CoachText.opening("",words,audio).clip),"same-text preview "+to);
+            CoachText.mix(base,key,"",words,audio,spoken,playable);
+            must(playable.containsValue(clip),"same-text game "+to);
+            spoken.clear();playable.clear();
+            local.put(greeting,"Good evening!");
+            String evening="b".repeat(64)+".wav";
+            JSONObject explicit=new JSONObject("{\"voice\":{\""+from+"\":{\""+greeting+"\":\""+clip+"\"},"
+                    +"\""+to+"\":{\""+greeting+"\":\""+evening+"\"}},\"lines\":"+regional.getJSONObject("lines")+"}");
+            must(evening.equals(CoachText.localized(explicit,"voice",to).get(greeting)),"exact recording "+to);
+            local.remove(greeting);
+            must(clip.equals(CoachText.localized(regional,"voice",to).get(greeting)),"unchanged inherited text "+to);
+        }
+        JSONObject layers=new JSONObject("{\"lines\":{\"en-US\":{\"x\":\"A\"},\"en\":{\"x\":\"B\"},"
+                +"\"en-GB\":{\"x\":\"A\"}},\"voice\":{\"en-US\":{\"x\":\""+clip+"\"},"
+                +"\"en\":{\"x\":\"other\"},\"en-GB\":{\"y\":\"explicit\"}}}");
+        must(CoachText.localized(layers,"voice","en-GB").equals(Map.of("x",clip,"y","explicit")),
+                "regional reversion keeps matching lower-priority clip and exact audio without local text");
+        JSONObject oldGreeting=new JSONObject("{\"greeting\":\"Welcome!\",\"lines\":{\"en-GB\":{\""+greeting
+                +"\":\"Welcome!\"}},\"voice\":{\"en-US\":{\""+greeting+"\":\""+clip+"\"}}}");
+        must(clip.equals(CoachText.localized(oldGreeting,"voice","en-GB").get(greeting)),"legacy greeting inheritance");
+        oldGreeting.getJSONObject("lines").getJSONObject("en-GB").put(greeting,"Other!");
+        must(CoachText.localized(oldGreeting,"voice","en-GB").isEmpty(),"changed legacy greeting must be silent");
         String changed=CoachText.mix(en,key,"General greeting",Map.of(
                 greeting,"Specific greeting",template,"Dropped placeholder","unknown-id","new text"),
                 Map.of(greeting,clip,"unknown-id",clip),spoken,playable);

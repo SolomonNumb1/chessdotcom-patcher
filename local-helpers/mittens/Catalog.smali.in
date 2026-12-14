@@ -1,0 +1,259 @@
+.class public final Llocal/mittens/Catalog;
+.super Ljava/lang/Object;
+
+
+# static fields
+.field private static volatile context:Landroid/content/Context;
+
+
+# direct methods
+.method public static appendForMenu(Lchesscom/bots/v1/ListBotGroupsResponse;)Lchesscom/bots/v1/ListBotGroupsResponse;
+    .registers 2
+
+    invoke-static {p0}, Llocal/mittens/FanCatalog;->append(Lchesscom/bots/v1/ListBotGroupsResponse;)Lchesscom/bots/v1/ListBotGroupsResponse;
+
+    move-result-object v0
+
+    invoke-static {v0}, Llocal/retired/Registry;->append(Lchesscom/bots/v1/ListBotGroupsResponse;)Lchesscom/bots/v1/ListBotGroupsResponse;
+
+    move-result-object v0
+
+    invoke-static {v0, p0}, Llocal/botpatch/Selection;->filter(Lchesscom/bots/v1/ListBotGroupsResponse;Lchesscom/bots/v1/ListBotGroupsResponse;)Lchesscom/bots/v1/ListBotGroupsResponse;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public static appendMittens(Lchesscom/bots/v1/ListBotGroupsResponse;)Lchesscom/bots/v1/ListBotGroupsResponse;
+    .registers 11
+
+    if-eqz p0, :cond_a2
+
+    :try_start_2
+    const-string v7, "c30b541a-4a80-4c43-a6fe-814a37ceb80b"
+
+    const-string v8, "local-mittens-ru-01"
+
+    const-string v9, "7e6879c6-53af-40bc-8348-78a7c3d13b1d"
+
+    invoke-virtual {p0}, Lchesscom/bots/v1/ListBotGroupsResponse;->getBot_groups()Ljava/util/List;
+
+    move-result-object v6
+
+    invoke-interface {v6}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :cond_10
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_4f
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lchesscom/bots/v1/BotGroup;
+
+    invoke-virtual {v2}, Lchesscom/bots/v1/BotGroup;->getUuid()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v7, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_a2
+
+    invoke-virtual {v2}, Lchesscom/bots/v1/BotGroup;->getBot_personalities()Ljava/util/List;
+
+    move-result-object v3
+
+    invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v3
+
+    :goto_2e
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_10
+
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Lchesscom/bots/v1/BotPersonality;
+
+    invoke-virtual {v4}, Lchesscom/bots/v1/BotPersonality;->getUsername()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v8, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_a2
+
+    invoke-virtual {v4}, Lchesscom/bots/v1/BotPersonality;->getId()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v9, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_a2
+
+    goto :goto_2e
+
+    :cond_4f
+    const-string/jumbo v0, "@group@"
+
+    const/4 v1, 0x2
+
+    invoke-static {v0, v1}, Landroid/util/Base64;->decode(Ljava/lang/String;I)[B
+
+    move-result-object v0
+
+    sget-object v1, Lchesscom/bots/v1/BotGroup;->ADAPTER:Lcom/squareup/wire/ProtoAdapter;
+
+    invoke-virtual {v1, v0}, Lcom/squareup/wire/ProtoAdapter;->decode([B)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lchesscom/bots/v1/BotGroup;
+
+    invoke-virtual {v2}, Lchesscom/bots/v1/BotGroup;->getUuid()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v7, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_a2
+
+    invoke-virtual {v2}, Lchesscom/bots/v1/BotGroup;->getBot_personalities()Ljava/util/List;
+
+    move-result-object v3
+
+    invoke-interface {v3}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    const/4 v4, 0x1
+
+    if-ne v1, v4, :cond_a2
+
+    const/4 v1, 0x0
+
+    invoke-interface {v3, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Lchesscom/bots/v1/BotPersonality;
+
+    invoke-virtual {v3}, Lchesscom/bots/v1/BotPersonality;->getUsername()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v8, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_a2
+
+    invoke-virtual {v3}, Lchesscom/bots/v1/BotPersonality;->getId()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v9, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_a2
+
+    new-instance v1, Ljava/util/ArrayList;
+
+    invoke-direct {v1, v6}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+
+    invoke-virtual {v1, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    move-object v0, p0
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x6
+
+    const/4 v5, 0x0
+
+    invoke-static/range {v0 .. v5}, Lchesscom/bots/v1/ListBotGroupsResponse;->copy$default(Lchesscom/bots/v1/ListBotGroupsResponse;Ljava/util/List;Ljava/lang/String;Lokio/ByteString;ILjava/lang/Object;)Lchesscom/bots/v1/ListBotGroupsResponse;
+
+    move-result-object v0
+    :try_end_a0
+    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_a0} :catch_a1
+
+    return-object v0
+
+    :catch_a1
+    move-exception v0
+
+    :cond_a2
+    return-object p0
+.end method
+
+.method public static appendOffline(Landroid/content/Context;Lchesscom/bots/v1/ListBotGroupsResponse;)Lchesscom/bots/v1/ListBotGroupsResponse;
+    .registers 2
+
+    return-object p1
+.end method
+
+.method public static isOffline()Z
+    .registers 2
+
+    const/4 v1, 0x0
+
+    :try_start_1
+    sget-object v0, Llocal/mittens/Catalog;->context:Landroid/content/Context;
+
+    if-eqz v0, :cond_1a
+
+    const-string v1, "connectivity"
+
+    invoke-virtual {v0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    instance-of v1, v0, Landroid/net/ConnectivityManager;
+
+    if-eqz v1, :cond_1a
+
+    check-cast v0, Landroid/net/ConnectivityManager;
+
+    invoke-virtual {v0}, Landroid/net/ConnectivityManager;->getActiveNetwork()Landroid/net/Network;
+
+    move-result-object v0
+
+    if-nez v0, :cond_1a
+
+    const/4 v1, 0x1
+    :try_end_18
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_18} :catch_19
+
+    return v1
+
+    :catch_19
+    move-exception v0
+
+    :cond_1a
+    const/4 v1, 0x0
+
+    return v1
+.end method

@@ -1,0 +1,438 @@
+@ Lcom/chess/features/analysis/standalone/StandaloneAnalysisActivity$subscribeToUiCommands$$inlined$receiveWhenResumed$1$1; 22310abeb8db53f84778d01788608baf638bdf265ddd68f21dd4a1df9e64957d
+> 101 0
++iget-object v0, p0, Lcom/chess/features/analysis/standalone/StandaloneAnalysisActivity$subscribeToUiCommands$$inlined$receiveWhenResumed$1$1;->this$0:Lcom/chess/features/analysis/standalone/StandaloneAnalysisActivity;
++invoke-virtual {v0}, Lcom/chess/features/analysis/standalone/StandaloneAnalysisActivity;->w3()Lcom/chess/features/analysis/standalone/StandaloneAnalysisViewModel;
++move-result-object v0
++iget-object v0, v0, Lcom/chess/features/analysis/standalone/StandaloneAnalysisViewModel;->d:Lcom/chess/entities/StandaloneAnalysisGameConfiguration;
++invoke-static {v0}, Llocal/bothistory/HistoryRows;->isLocalAnalysis(Lcom/chess/entities/StandaloneAnalysisGameConfiguration;)Z
++move-result v0
++if-eqz v0, :new_cond_11
++sget-object v0, Lkotlin/Unit;->a:Lkotlin/Unit;
++return-object v0
++:new_cond_11
+@ Lcom/chess/features/analysis/standalone/StandaloneAnalysisActivity; c33c7f60fd0a82c32e9bb609cbbaec6ac09936150fd7bd337ebc9cb0d8a52cb6
+> 108 0
++invoke-virtual/range {p0 .. p0}, Lcom/chess/features/analysis/standalone/StandaloneAnalysisActivity;->w3()Lcom/chess/features/analysis/standalone/StandaloneAnalysisViewModel;
++move-result-object v0
++iget-object v0, v0, Lcom/chess/features/analysis/standalone/StandaloneAnalysisViewModel;->d:Lcom/chess/entities/StandaloneAnalysisGameConfiguration;
++invoke-static {v0}, Llocal/bothistory/HistoryRows;->isLocalAnalysis(Lcom/chess/entities/StandaloneAnalysisGameConfiguration;)Z
++move-result v0
++if-eqz v0, :new_cond_d
++return-void
++:new_cond_d
+> 509 0
++invoke-virtual/range {p0 .. p0}, Lcom/chess/features/analysis/standalone/StandaloneAnalysisActivity;->w3()Lcom/chess/features/analysis/standalone/StandaloneAnalysisViewModel;
++move-result-object v0
++iget-object v0, v0, Lcom/chess/features/analysis/standalone/StandaloneAnalysisViewModel;->d:Lcom/chess/entities/StandaloneAnalysisGameConfiguration;
++invoke-static {v0}, Llocal/bothistory/HistoryRows;->isLocalAnalysis(Lcom/chess/entities/StandaloneAnalysisGameConfiguration;)Z
++move-result v0
++if-eqz v0, :new_cond_d
++return-void
++:new_cond_d
+@ Lcom/chess/features/analysis/standalone/StandaloneAnalysisViewModel$moveFeedbackState$1; 2b4a72379bb358cf92fa9cbbb3ea13c190df274be4fa4c81cb8cfb002e0abdc5
+> 140 0
++iget-object v2, p0, Lcom/chess/features/analysis/standalone/StandaloneAnalysisViewModel$moveFeedbackState$1;->this$0:Lcom/chess/features/analysis/standalone/StandaloneAnalysisViewModel;
++iget-object v2, v2, Lcom/chess/features/analysis/standalone/StandaloneAnalysisViewModel;->d:Lcom/chess/entities/StandaloneAnalysisGameConfiguration;
++invoke-static {v2}, Llocal/bothistory/HistoryRows;->isLocalAnalysis(Lcom/chess/entities/StandaloneAnalysisGameConfiguration;)Z
++move-result v2
++if-eqz v2, :new_cond_35
++sget-object p1, Lcom/chess/gamereview/api/AnalysisFeatureState;->b:Lcom/chess/gamereview/api/AnalysisFeatureState;
++goto :goto_5b
++:new_cond_35
+> 182 1
+@ Lcom/chess/features/analysis/standalone/StandaloneAnalysisViewModel$openingFlow$1$1; cfec8455458b797fa94f729efd212a510674ec503028709dd906e44b6e4870fd
+> 108 0
++iget-object v0, p0, Lcom/chess/features/analysis/standalone/StandaloneAnalysisViewModel$openingFlow$1$1;->$this_run:Lcom/chess/features/analysis/standalone/StandaloneAnalysisViewModel;
++iget-object v0, v0, Lcom/chess/features/analysis/standalone/StandaloneAnalysisViewModel;->d:Lcom/chess/entities/StandaloneAnalysisGameConfiguration;
++invoke-static {v0}, Llocal/bothistory/HistoryRows;->isLocalAnalysis(Lcom/chess/entities/StandaloneAnalysisGameConfiguration;)Z
++move-result v0
++if-eqz v0, :new_cond_d
++sget-object v0, Lcom/chess/features/analysis/standalone/q$c;->a:Lcom/chess/features/analysis/standalone/q$c;
++return-object v0
++:new_cond_d
+@ Lcom/chess/features/analysis/standalone/StandaloneAnalysisViewModel; fa7e5bfd92e69a6b546255c0c7f46f64e5e64d6235f0bd1e4c10f8eda155d7b8
+> 831 0
++instance-of v0, p1, Lcom/chess/internal/views/StandaloneAnalysisControls$a$b;
++if-eqz v0, :new_cond_12
++iget-object v0, p0, Lcom/chess/features/analysis/standalone/StandaloneAnalysisViewModel;->d:Lcom/chess/entities/StandaloneAnalysisGameConfiguration;
++invoke-static {v0}, Llocal/bothistory/HistoryRows;->isLocalAnalysis(Lcom/chess/entities/StandaloneAnalysisGameConfiguration;)Z
++move-result v0
++if-eqz v0, :new_cond_12
++return-void
++:new_cond_12
+> 946 0
++invoke-static {v0}, Llocal/bothistory/HistoryRows;->isLocalAnalysis(Lcom/chess/entities/StandaloneAnalysisGameConfiguration;)Z
++move-result v0
++if-eqz v0, :new_cond_9
++return-void
++:new_cond_9
++iget-object v0, p0, Lcom/chess/features/analysis/standalone/StandaloneAnalysisViewModel;->d:Lcom/chess/entities/StandaloneAnalysisGameConfiguration;
+> 1008 0
++iget-object v0, p0, Lcom/chess/features/analysis/standalone/StandaloneAnalysisViewModel;->d:Lcom/chess/entities/StandaloneAnalysisGameConfiguration;
++invoke-static {v0}, Llocal/bothistory/HistoryRows;->isLocalAnalysis(Lcom/chess/entities/StandaloneAnalysisGameConfiguration;)Z
++move-result v0
++if-eqz v0, :new_cond_9
++return-void
++:new_cond_9
+@ Lcom/chess/features/versusbots/archive/ArchivedBotGameActivityV2$b; 3d085bb5a8aec0320535bc0d31a62c354147ff6c13cd5c091d0eb6cdfc3773a3
+> 36 0
++invoke-virtual {v0}, Lcom/chess/features/versusbots/archive/ArchivedBotGameActivityV2;->u3()Lcom/chess/features/versusbots/FinishedBotGame;
++move-result-object v3
++invoke-static {v3}, Llocal/bothistory/HistoryRows;->isLocal(Lcom/chess/features/versusbots/FinishedBotGame;)Z
++move-result v3
++if-nez v3, :cond_69
+> 220 0
++invoke-virtual {v0}, Lcom/chess/features/versusbots/archive/ArchivedBotGameActivityV2;->u3()Lcom/chess/features/versusbots/FinishedBotGame;
++move-result-object v1
++invoke-static {v1}, Llocal/bothistory/HistoryRows;->isLocal(Lcom/chess/features/versusbots/FinishedBotGame;)Z
++move-result v1
++if-eqz v1, :new_cond_d
++return-void
++:new_cond_d
+> 408 0
++invoke-virtual {v0}, Lcom/chess/features/versusbots/archive/ArchivedBotGameActivityV2;->u3()Lcom/chess/features/versusbots/FinishedBotGame;
++move-result-object v1
++invoke-static {v1}, Llocal/bothistory/HistoryRows;->isLocal(Lcom/chess/features/versusbots/FinishedBotGame;)Z
++move-result v2
++if-eqz v2, :new_cond_12
++invoke-static {v0, v1}, Llocal/bothistory/HistoryRows;->analyze(Landroid/app/Activity;Lcom/chess/features/versusbots/FinishedBotGame;)Z
++return-void
++:new_cond_12
+@ Lcom/chess/features/versusbots/archive/ArchivedBotGameActivityV2$onCreate$4; c8639afeaaa43fb6a4d4dbb863c521d7e6a400320f460d12221faaadf129a4d6
+> 118 0
++invoke-virtual {v2}, Lcom/chess/features/versusbots/archive/ArchivedBotGameActivityV2;->u3()Lcom/chess/features/versusbots/FinishedBotGame;
++move-result-object v3
++invoke-static {v3}, Llocal/bothistory/HistoryRows;->isLocal(Lcom/chess/features/versusbots/FinishedBotGame;)Z
++move-result v3
++if-nez v3, :cond_93
+@ Lcom/chess/features/versusbots/archive/ArchivedBotGameViewModel$deleteGame$1; 28266b593af1052d208cdd0c4f2989f6cf89321ed7f299dd56c69940f959c166
+> 144 0
++iget-object v0, p1, Lcom/chess/features/versusbots/archive/ArchivedBotGameViewModel;->k:Lcom/chess/features/versusbots/FinishedBotGame;
++invoke-static {v0}, Llocal/bothistory/HistoryRows;->isLocal(Lcom/chess/features/versusbots/FinishedBotGame;)Z
++move-result v0
++if-eqz v0, :new_cond_41
++sget-object v0, Lkotlin/Unit;->a:Lkotlin/Unit;
++return-object v0
++:new_cond_41
+@ Lcom/chess/features/versusbots/archive/ArchivedBotGameViewModel$special$$inlined$map$2$2; 2df67cdaffe2b65afbce157e76005b97897bbc7e2bcf433e041faa58f053eefb
+> 92 0
++invoke-static {v3}, Llocal/bothistory/HistoryRows;->isLocal(Lcom/chess/features/versusbots/FinishedBotGame;)Z
++move-result v11
++if-eqz v11, :new_cond_78
++const/4 v11, 0x4
++if-eq v1, v11, :new_cond_78
++sget-object v0, Lkotlin/Unit;->a:Lkotlin/Unit;
++return-object v0
++:new_cond_78
+@ Lcom/chess/features/versusbots/archive/ArchivedBotGameViewModel; 5fec249ddeba9fe5359d067ef35242ed87542a8c6c3bcfc22d5a020c98b1123f
+> 184 0
++invoke-static {v1}, Llocal/bothistory/HistoryRows;->isLocal(Lcom/chess/features/versusbots/FinishedBotGame;)Z
++move-result v11
++if-eqz v11, :new_cond_c8
++const/4 v2, 0x0
++:new_cond_c8
+@ Lcom/chess/features/versusbots/game/BotGameEngine$state$30; 9800821dcdd94d0938b3ba1f3ed6fb3a8305678b038a1232dcbebf28e5370fb4
+> 257 0
++invoke-static {v0}, Llocal/mittens/Speech;->isLocal(Lcom/chess/features/versusbots/Bot;)Z
++move-result v3
++if-eqz v3, :new_cond_17e
++return-void
++:new_cond_17e
+@ Lcom/chess/features/versusbots/game/BotHandler$prepareSpeechAssets$assetsSingle$1; f5e29123e014a91cafba2720cd180dd357d352e12c4cbe4ad5f9a4c58cf2e083
+> 131 0
++invoke-static {p1}, Llocal/mittens/Speech;->isLocal(Lcom/chess/features/versusbots/Bot;)Z
++move-result v1
++if-eqz v1, :new_cond_35
++invoke-static {p1}, Llocal/mittens/Speech;->encoded(Lcom/chess/features/versusbots/Bot;)Ljava/lang/String;
++move-result-object v1
++new-instance v0, Lcom/chess/internal/utils/i;
++invoke-direct {v0, v1}, Lcom/chess/internal/utils/i;-><init>(Ljava/lang/Object;)V
++return-object v0
++:new_cond_35
+> 185 0
++iget-object v0, p0, Lcom/chess/features/versusbots/game/BotHandler$prepareSpeechAssets$assetsSingle$1;->$bot:Lcom/chess/features/versusbots/Bot;
++instance-of v1, v0, Lcom/chess/features/versusbots/Bot$PersonalityBot;
++if-eqz v1, :new_cond_9a
++invoke-virtual {v0}, Lcom/chess/features/versusbots/Bot;->d()Ljava/lang/String;
++move-result-object v1
++invoke-static {v1, p1}, Llocal/botru/Overlay;->choose(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++move-result-object p1
++:new_cond_9a
+@ Lcom/chess/features/versusbots/BotScoresSync$syncScores$2; 011495f08a4c4b8b71198095d6a5eb150f57a4ef0e23363774e338864fd28620
+> 171 0
++:new_goto_6c
+> 179 0
++invoke-static {v8}, Llocal/mittens/FanCatalog;->isKnownUuid(Ljava/lang/Object;)Z
++move-result v9
++if-nez v9, :goto_6c
+> 198 1
++goto :new_goto_6c
+@ Lcom/chess/features/versusbots/BotScoresSync; 517ba202269a2477028d64b863298c3affbdfb67215c160384673bacf787b6eb
+> 148 0
++invoke-static {p2}, Llocal/mittens/FanCatalog;->isKnownUuid(Ljava/lang/Object;)Z
++move-result v0
++if-eqz v0, :new_cond_9
++sget-object v0, Lkotlin/Unit;->a:Lkotlin/Unit;
++return-object v0
++:new_cond_9
+@ Lcom/chess/features/versusbots/CachingBotsStore$loadDataFromLocalCache$1; 6bd912db85f5e01cb97673b203166ae6ad4ebdf83b4b17069d4d1f628e5d2f06
+> 160 0
++invoke-static {p1}, Llocal/mittens/Catalog;->appendForMenu(Lchesscom/bots/v1/ListBotGroupsResponse;)Lchesscom/bots/v1/ListBotGroupsResponse;
++move-result-object p1
+@ Lcom/chess/finishedgames/FinishedGamesViewModel$unsyncedGames$1; 177bee50b218f7e0b91978753b1871e9bf5d46002950db406428ea240e11d8c2
+> 96 0
++invoke-static {v0}, Llocal/bothistory/HistoryRows;->merge(Ljava/util/List;)Ljava/util/List;
++move-result-object v0
+@ Lcom/chess/features/settings/main/g; f3522fa6e8160ac6dd9e379110c40597abbb481c2e22e901215ded2b00ce4470
+> 551 0
++iget-object v0, p0, Lcom/chess/features/versusbots/BotGameState;->a:Lcom/chess/features/versusbots/BotGameConfig;
++iget-object v0, v0, Lcom/chess/features/versusbots/BotGameConfig;->d:Lcom/chess/features/versusbots/Bot;
++invoke-static {v0}, Llocal/mittens/Speech;->isLocal(Lcom/chess/features/versusbots/Bot;)Z
++move-result v0
++if-eqz v0, :new_cond_15
++return-void
++:new_cond_15
+@ Lcom/chess/features/versusbots/h0; 1bb56b81ba4455d83c173ebe218b8297d013f7911b64c0e119748ad2b62394c2
+> 17 0
++invoke-static {p2}, Llocal/botpatch/Selection;->attach(Landroid/content/Context;)V
++invoke-static {p2}, Llocal/botru/Overlay;->attach(Landroid/content/Context;)V
++invoke-static {p2}, Llocal/retired/Registry;->attach(Landroid/content/Context;)V
++invoke-static {p2}, Llocal/bothistory/History;->attach(Landroid/content/Context;)V
+@ Lcom/chess/features/versusbots/archive/k; 3e142eed04cea7c8dae0b7f42b81cee8ee14f65a7cb51f582fa3d583c0ab0854
+> 341 0
++if-eqz v3, :new_cond_1f
++iget-object v4, v3, Lcom/chess/features/versusbots/game/b1$a;->a:Lcom/chess/features/versusbots/Bot;
++invoke-static {v4}, Llocal/mittens/Speech;->isLocal(Lcom/chess/features/versusbots/Bot;)Z
++move-result v4
++if-eqz v4, :new_cond_1f
++new-instance v0, Ljava/lang/UnsupportedOperationException;
++const-string v4, "Local games are not submitted"
++invoke-direct {v0, v4}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
++new-instance v4, Lcom/chess/features/versusbots/archive/w$b;
++invoke-direct {v4, v0}, Lcom/chess/features/versusbots/archive/w$b;-><init>(Ljava/lang/Throwable;)V
++return-object v4
++:new_cond_1f
+> 576 0
++if-eqz p2, :new_cond_17
++iget-object v4, p2, Lcom/chess/features/versusbots/game/b1$a;->a:Lcom/chess/features/versusbots/Bot;
++invoke-static {v4}, Llocal/mittens/Speech;->isLocal(Lcom/chess/features/versusbots/Bot;)Z
++move-result v4
++if-eqz v4, :new_cond_17
++new-instance v0, Ljava/lang/UnsupportedOperationException;
++const-string v4, "Local games are not submitted"
++invoke-direct {v0, v4}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
++new-instance v4, Lcom/chess/features/versusbots/archive/w$b;
++invoke-direct {v4, v0}, Lcom/chess/features/versusbots/archive/w$b;-><init>(Ljava/lang/Throwable;)V
++return-object v4
++:new_cond_17
+> 708 0
++if-eqz p1, :new_cond_17
++iget-object v4, p1, Lcom/chess/db/model/b;->i:Ljava/lang/String;
++invoke-static {v4}, Llocal/mittens/FanCatalog;->isKnownUuid(Ljava/lang/Object;)Z
++move-result v4
++if-eqz v4, :new_cond_17
++new-instance v0, Ljava/lang/UnsupportedOperationException;
++const-string v4, "Local games are not submitted"
++invoke-direct {v0, v4}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
++new-instance v4, Lcom/chess/features/versusbots/archive/w$b;
++invoke-direct {v4, v0}, Lcom/chess/features/versusbots/archive/w$b;-><init>(Ljava/lang/Throwable;)V
++return-object v4
++:new_cond_17
+> 866 0
++if-eqz p1, :new_cond_17
++iget-object v4, p1, Lcom/chess/db/model/b;->i:Ljava/lang/String;
++invoke-static {v4}, Llocal/mittens/FanCatalog;->isKnownUuid(Ljava/lang/Object;)Z
++move-result v4
++if-eqz v4, :new_cond_17
++new-instance v0, Ljava/lang/UnsupportedOperationException;
++const-string v4, "Local games are not submitted"
++invoke-direct {v0, v4}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
++new-instance v4, Lcom/chess/features/versusbots/archive/w$b;
++invoke-direct {v4, v0}, Lcom/chess/features/versusbots/archive/w$b;-><init>(Ljava/lang/Throwable;)V
++return-object v4
++:new_cond_17
+@ Lcom/chess/features/versusbots/game/l; bcf1f2a1ac69514f3da07f4a7890829c3791bfcd3b0218d47be270e3301e43b2
+> 922 0
++move-object v7, v9
++check-cast v7, Lcom/chess/features/versusbots/game/f1$t0;
++iget-object v7, v7, Lcom/chess/features/versusbots/game/f1$t0;->a:Lcom/chess/features/versusbots/Bot;
++invoke-static {v7}, Llocal/mittens/Speech;->isLocal(Lcom/chess/features/versusbots/Bot;)Z
++move-result v7
++if-eqz v7, :new_cond_6f4
++goto/16 :goto_b96
++:new_cond_6f4
+> 1020 0
++invoke-static {v2}, Llocal/mittens/Speech;->isLocal(Lcom/chess/features/versusbots/Bot;)Z
++move-result v7
++if-nez v7, :new_cond_83b
+> 1096 0
++:new_cond_83b
+> 1119 0
++invoke-static {v5}, Llocal/mittens/Speech;->isLocal(Lcom/chess/features/versusbots/Bot;)Z
++move-result v7
++if-eqz v7, :new_cond_86f
++invoke-static {v12, v0}, Llocal/bothistory/Recorder;->record(Lcom/chess/features/versusbots/BotGameConfig;Lcom/chess/features/versusbots/game/b1$a;)V
++goto/16 :new_goto_922
++:new_cond_86f
+> 1215 0
++:new_goto_922
+@ Lcom/chess/features/versusbots/l0; c4aaaf9421744485f615fd228ff8faec7fd791e4ae249dabb16116681b534e77
+> 69 0
++invoke-static {p2}, Llocal/mittens/FanCatalog;->isKnownUuid(Ljava/lang/Object;)Z
++move-result v0
++if-eqz v0, :new_cond_c
++const/4 v0, 0x0
++invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++move-result-object v0
++return-object v0
++:new_cond_c
+@ Lcom/chess/finishedgames/m; ee3b7b705224eecf910cb0b35d5b692e209ca05281d32a213fe2a75c18f14a51
+> 22 0
++iget-object v2, p1, Lcom/chess/gamereposimpl/h;->q:Lcom/chess/features/versusbots/FinishedBotGame;
++invoke-static {v1, v2}, Llocal/bothistory/HistoryRows;->dispatch(Landroid/app/Activity;Lcom/chess/features/versusbots/FinishedBotGame;)Z
++move-result v2
++if-eqz v2, :new_cond_16
++sget-object p1, Lkotlin/Unit;->a:Lkotlin/Unit;
++return-object p1
++:new_cond_16
+@ Lcom/chess/finishedgames/n; 46a2e9b2e507e007d85e9ff37b5bc158129480a278301baff50302d6bb3af2ed
+> 52 0
++iget-object v0, p1, Lcom/chess/gamereposimpl/h;->q:Lcom/chess/features/versusbots/FinishedBotGame;
++invoke-static {v2, v0}, Llocal/bothistory/HistoryRows;->dispatch(Landroid/app/Activity;Lcom/chess/features/versusbots/FinishedBotGame;)Z
++move-result v0
++if-eqz v0, :new_cond_48
++sget-object p1, Lkotlin/Unit;->a:Lkotlin/Unit;
++return-object p1
++:new_cond_48
+> 67 1
+@ Lcom/chess/finishedgames/o; dc7ddc935c8d44056159797d22c6a1c86a8855c05fc31617c06a76f217ca357b
+> 22 0
++iget-object v1, p1, Lcom/chess/gamereposimpl/h;->q:Lcom/chess/features/versusbots/FinishedBotGame;
++invoke-static {v0, v1}, Llocal/bothistory/HistoryRows;->dispatch(Landroid/app/Activity;Lcom/chess/features/versusbots/FinishedBotGame;)Z
++move-result v1
++if-eqz v1, :new_cond_16
++sget-object p1, Lkotlin/Unit;->a:Lkotlin/Unit;
++return-object p1
++:new_cond_16
+@ Lcom/chess/features/versusbots/game/r; a2d79c99cecb82eb31e969b2188a57f24071faa8b833e3a30ee3bb591c847573
+> 29 0
++invoke-static {v7}, Llocal/mittens/Speech;->isLocal(Lcom/chess/features/versusbots/Bot;)Z
++move-result v8
++if-eqz v8, :new_cond_20
++const/4 v2, 0x1
++:new_cond_20
+@ Lcom/chess/features/versusbots/groups/s; a2774a738f9f57bc095571e1b4d564fcef1ec9b163d88727dc1cecc9e9709d3a
+> 36 0
++invoke-static {v2}, Llocal/mittens/Speech;->isLocal(Lcom/chess/features/versusbots/Bot;)Z
++move-result v0
++if-eqz v0, :new_cond_c
++const/4 v0, 0x0
++return-object v0
++:new_cond_c
+@ Lcom/chess/features/versusbots/w; 6801b9cde0f1330220ea9d46819352c34d74849a164aebc70ca20f26e4715da3
+> 241 0
++invoke-static {v0}, Llocal/mittens/Catalog;->appendForMenu(Lchesscom/bots/v1/ListBotGroupsResponse;)Lchesscom/bots/v1/ListBotGroupsResponse;
++move-result-object v0
+@ Llocal/retired/AngryDuo; a3eef4d023635b9aae99929328fe5a86f195673c2dd23f5943c39ee5fb79ed6f
+> 82 2
++check-cast v0, Lcom/chess/chessboard/history/f;
++iget-object v0, v0, Lcom/chess/chessboard/history/f;->a:Lcom/chess/chessboard/variants/e;
+> 106 2
++check-cast v3, Lcom/chess/chessboard/history/f;
++invoke-static {v3}, Lcom/chess/chessboard/compengine/MoveConverterKt;->a(Lcom/chess/chessboard/history/f;)Ljava/lang/String;
+@ Llocal/bothistory/History; 170b9972fca2dd1fcb48049487d3200050465e7d3f8d5ee2caa4512d16541f00
+> 69 1
++const-string v2, "local-bot-games-280179-v1"
+@ Llocal/bothistory/HistoryRows; 816348d7474e85128b901868a71b56ad1c8f88dc19c973ea4dea1ac72444014a
+> 28 0
++invoke-static {v0, v1}, Llocal/bothistory/HistoryRows;->read(Llocal/bothistory/LocalArchive;Ljava/lang/String;)Lcom/chess/features/versusbots/FinishedBotGame;
++move-result-object v2
++if-eqz v2, :cond_68
+> 69 1
++invoke-direct/range {v0 .. v5}, Lcom/chess/entities/StandaloneAnalysisGameConfiguration;-><init>(Lcom/chess/entities/ComputerAnalysisConfiguration;Lcom/chess/chessboard/history/g;ZZLcom/chess/entities/GameReviewInfo;)V
++invoke-static {v0}, Llocal/bothistory/HistoryRows;->isLocalAnalysis(Lcom/chess/entities/StandaloneAnalysisGameConfiguration;)Z
++move-result v1
++if-eqz v1, :cond_68
+> 101 2
++move-result-object v2
++if-eqz v2, :cond_26
++invoke-static {v0, v1}, Llocal/bothistory/HistoryRows;->read(Llocal/bothistory/LocalArchive;Ljava/lang/String;)Lcom/chess/features/versusbots/FinishedBotGame;
++move-result-object v1
++if-eqz v1, :cond_26
+> 104 1
++invoke-static {p0, v1, v0}, Lcom/chess/features/versusbots/archive/ArchivedBotGameActivityV2$a;->a(Landroid/app/Activity;Lcom/chess/features/versusbots/FinishedBotGame;Ljava/lang/Integer;)Landroid/content/Intent;
+> 183 0
++if-eqz v0, :cond_25
+> 185 0
++if-eqz v0, :cond_25
++invoke-virtual {v0}, Lcom/chess/entities/CompatGameIdAndType;->getType()Lcom/chess/entities/GameIdType;
++move-result-object v1
++sget-object p0, Lcom/chess/entities/GameIdType;->OTHER:Lcom/chess/entities/GameIdType;
++if-ne v1, p0, :cond_25
+> 585 1
++.method static snapshot(Lcom/chess/features/versusbots/BotGameConfig;Lcom/chess/features/versusbots/game/b1$a;)Lcom/chess/features/versusbots/FinishedBotGame;
+> 594 1
++iget-object v3, v1, Lcom/chess/features/versusbots/game/b1$a;->g:Lcom/chess/entities/GameResult;
+> 596 1
++iget-object v3, v1, Lcom/chess/features/versusbots/game/b1$a;->b:Lcom/chess/entities/Color;
+> 599 1
++iget-object v3, v1, Lcom/chess/features/versusbots/game/b1$a;->f:Lcom/chess/chessboard/variants/standard/StandardPosition;
+> 601 1
++iget-object v3, v1, Lcom/chess/features/versusbots/game/b1$a;->d:Ljava/util/Set;
+> 608 1
++iget-object v3, v1, Lcom/chess/features/versusbots/game/b1$a;->a:Lcom/chess/features/versusbots/Bot;
+> 660 1
++iget-object v5, v1, Lcom/chess/features/versusbots/game/b1$a;->a:Lcom/chess/features/versusbots/Bot;
+> 662 1
++iget-object v5, v1, Lcom/chess/features/versusbots/game/b1$a;->b:Lcom/chess/entities/Color;
+> 664 1
++iget-object v7, v1, Lcom/chess/features/versusbots/game/b1$a;->f:Lcom/chess/chessboard/variants/standard/StandardPosition;
+> 668 1
++invoke-static/range {p0 .. p0}, Lcom/chess/features/versusbots/game/z;->a(Lcom/chess/features/versusbots/BotGameConfig;)Lcom/chess/chessboard/variants/standard/StandardPosition;
+> 673 2
++iget-object v7, v1, Lcom/chess/features/versusbots/game/b1$a;->d:Ljava/util/Set;
++iget-object v8, v1, Lcom/chess/features/versusbots/game/b1$a;->f:Lcom/chess/chessboard/variants/standard/StandardPosition;
+> 679 1
++iget-object v1, v1, Lcom/chess/features/versusbots/game/b1$a;->g:Lcom/chess/entities/GameResult;
+@ Llocal/bothistory/LocalArchive; 4f19779b1053d4cc98550cf40c721222513cf65d8bd88a4191d7b13b8be1921b
+> 467 1
++const-string v1, "rows-280179"
+@ Llocal/bothistory/Recorder; 6207b29c2b1e4cae9084a3cac0cdb32850f1622cd87e71f58b399187ec2d26fc
+> 47 1
++.method public static record(Lcom/chess/features/versusbots/BotGameConfig;Lcom/chess/features/versusbots/game/b1$a;)V
+> 55 1
++iget-object v2, v1, Lcom/chess/features/versusbots/game/b1$a;->a:Lcom/chess/features/versusbots/Bot;
+> 57 1
++iget-object v2, v1, Lcom/chess/features/versusbots/game/b1$a;->g:Lcom/chess/entities/GameResult;
+> 59 1
++iget-object v2, v1, Lcom/chess/features/versusbots/game/b1$a;->b:Lcom/chess/entities/Color;
+> 61 1
++iget-object v2, v1, Lcom/chess/features/versusbots/game/b1$a;->f:Lcom/chess/chessboard/variants/standard/StandardPosition;
+> 63 1
++iget-object v2, v1, Lcom/chess/features/versusbots/game/b1$a;->f:Lcom/chess/chessboard/variants/standard/StandardPosition;
+> 67 1
++iget-object v2, v1, Lcom/chess/features/versusbots/game/b1$a;->f:Lcom/chess/chessboard/variants/standard/StandardPosition;
+> 73 1
++iget-object v2, v1, Lcom/chess/features/versusbots/game/b1$a;->a:Lcom/chess/features/versusbots/Bot;
+> 81 1
++iget-object v3, v1, Lcom/chess/features/versusbots/game/b1$a;->f:Lcom/chess/chessboard/variants/standard/StandardPosition;
+> 87 1
++iget-object v3, v1, Lcom/chess/features/versusbots/game/b1$a;->f:Lcom/chess/chessboard/variants/standard/StandardPosition;
+> 96 1
++invoke-static {v2}, Lcom/chess/abusereport/s;->x(Ljava/lang/Iterable;)Ljava/lang/String;
+> 99 1
++invoke-static/range {p0 .. p0}, Lcom/chess/features/versusbots/game/z;->a(Lcom/chess/features/versusbots/BotGameConfig;)Lcom/chess/chessboard/variants/standard/StandardPosition;
+> 117 1
++iget-object v2, v1, Lcom/chess/features/versusbots/game/b1$a;->a:Lcom/chess/features/versusbots/Bot;
+> 127 1
++iget-object v3, v1, Lcom/chess/features/versusbots/game/b1$a;->b:Lcom/chess/entities/Color;
+> 196 1
++iget-object v8, v1, Lcom/chess/features/versusbots/game/b1$a;->g:Lcom/chess/entities/GameResult;
+> 200 1
++iget-object v4, v1, Lcom/chess/features/versusbots/game/b1$a;->g:Lcom/chess/entities/GameResult;
+> 214 1
++invoke-static/range {p0 .. p1}, Llocal/bothistory/HistoryRows;->snapshot(Lcom/chess/features/versusbots/BotGameConfig;Lcom/chess/features/versusbots/game/b1$a;)Lcom/chess/features/versusbots/FinishedBotGame;
+> 230 3
++new-instance v5, Lcom/chess/chessboard/vm/history/g;
++check-cast v4, Lcom/chess/chessboard/history/f;
++invoke-direct {v5, v4}, Lcom/chess/chessboard/vm/history/g;-><init>(Lcom/chess/chessboard/history/f;)V

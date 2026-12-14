@@ -15,6 +15,11 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate release tag and history before signing
+        if: github.ref_type == 'tag'
+        run: python3 tools/verify_release.py --preflight "$GITHUB_REF_NAME"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -28,13 +33,29 @@ jobs:
           curl -fsSL --retry 3 https://github.com/skylot/jadx/releases/download/v1.5.3/jadx-1.5.3.zip -o "$RUNNER_TEMP/jadx.zip"
           unzip -p "$RUNNER_TEMP/jadx.zip" lib/jadx-1.5.3-all.jar > "$RUNNER_TEMP/patcher-jadx.jar"
           echo "JADX_JAR=$RUNNER_TEMP/patcher-jadx.jar" >> "$GITHUB_ENV"
+      - name: Test coach voice locale matching
+        run: python3 tests/coach_voice_locale.py
+      - name: Test release signer and version gate
+        run: python3 tests/release_gate.py
       - name: Test modular core
         run: bash tools/test_core.sh
-      - name: Test linked bot selections
+      - name: Test XAPK split identity with generated fixtures
         run: |
-          javac -encoding UTF-8 -d "$RUNNER_TEMP/bot-test" src/local/botpatcher/{BotChoices,SpeechAssets}.java tests/{BotChoicesTest,SpeechAssetsTest}.java
-          java -cp "$RUNNER_TEMP/bot-test" local.botpatcher.BotChoicesTest
-          java -cp "$RUNNER_TEMP/bot-test" local.botpatcher.SpeechAssetsTest
+          sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:?Android SDK is required}}"
+          apksig="$sdk/build-tools/36.0.0/lib/apksigner.jar"
+          classes="$(mktemp -d)"
+          javac -encoding UTF-8 -cp "$apksig" -d "$classes" src/local/botpatcher/XapkIdentity.java tests/XapkIdentityTest.java
+          java -cp "$classes:$apksig" local.botpatcher.XapkIdentityTest
+      - name: Test reproducible local DEX helpers
+        run: python3 tools/build_local_helpers.py --check
+      - name: Test reproducible FanCatalog staging
+        run: python3 tests/fan_catalog_staging.py
+      - name: Test standalone 280179 local helpers
+        run: python3 tests/beta9_helpers.py
+      - name: Test compact bot profiles
+        run: |
+          python3 tests/main_profile_staging.py
+          python3 tests/beta_profile_staging.py
       - name: Build full APK with test signature
         if: github.ref_type != 'tag'
         run: SELECTOR_TEST_ONLY=1 bash build_full.sh
@@ -44,11 +65,6 @@ jobs:
           RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
           RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
         run: |
-          version="$(python3 -c 'import xml.etree.ElementTree as ET; print(ET.parse("AndroidManifest.xml").getroot().attrib["{http://schemas.android.com/apk/res/android}versionName"])')"
-          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
-            echo "::error::Release tag must match AndroidManifest.xml (expected v$version)."
-            exit 1
-          fi
           if [[ -z "$RELEASE_KEYSTORE_BASE64" || -z "$RELEASE_STORE_PASSWORD" ]]; then
             echo "::error::Configure RELEASE_KEYSTORE_BASE64 and RELEASE_STORE_PASSWORD to sign the release."
             exit 1
@@ -60,6 +76,9 @@ jobs:
           printf '%s\n' "$RELEASE_STORE_PASSWORD" > "$signing_dir/password"
           unset RELEASE_KEYSTORE_BASE64 RELEASE_STORE_PASSWORD
           SELECTOR_KEYSTORE="$signing_dir/release.p12" SELECTOR_STOREPASS_FILE="$signing_dir/password" bash build_full.sh
+      - name: Require compatible release signing and version
+        if: github.ref_type == 'tag'
+        run: python3 tools/verify_release.py out-full/ChessCom-Bot-Patcher.apk "$GITHUB_REF_NAME"
       - name: Write APK checksum
         working-directory: out-full
         run: sha256sum ChessCom-Bot-Patcher.apk > ChessCom-Bot-Patcher.apk.sha256

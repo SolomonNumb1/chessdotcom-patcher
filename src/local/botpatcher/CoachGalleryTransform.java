@@ -66,12 +66,12 @@ final class CoachGalleryTransform {
                 ||p.size()!=(dialog?11:9)||!COACH.contentEquals(p.get(0))||!RIVE.contentEquals(p.get(1))
                 ||!VOICE.contentEquals(p.get(nVoice))||!LIST.contentEquals(p.get(dialog?3:2))
                 ||!"Z".contentEquals(p.get(nMute))||code.get(i+1).getOpcode()!=Opcode.RETURN_OBJECT)continue;
-            if(at>=0)throw new IOException("ambiguous gallery model");
+            if(at>=0)throw new FeatureOperations.UnsupportedLayout("ambiguous gallery model");
             at=i;
         }
         if(at<0)return 0;
         int from=((RegisterRangeInstruction)code.get(at)).getStartRegister()+1;
-        if(from+nVoice>15||from+nMute>15)throw new IOException("gallery registers");
+        if(from+nVoice>15||from+nMute>15)throw new FeatureOperations.UnsupportedLayout("gallery registers");
         b.addInstruction(at,new BuilderInstruction35c(Opcode.INVOKE_STATIC,3,from+nVoice,from,from+nMute,0,0,HOOK));
         b.addInstruction(at+1,new BuilderInstruction11x(Opcode.MOVE_RESULT_OBJECT,from+nVoice));
         return 1;

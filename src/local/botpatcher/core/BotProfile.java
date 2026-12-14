@@ -88,6 +88,15 @@ public final class BotProfile {
         if (white < 0 || black < 0) throw new IllegalArgumentException("FEN kings");
         if (Math.abs(white / 8 - black / 8) <= 1 && Math.abs(white % 8 - black % 8) <= 1)
             throw new IllegalArgumentException("FEN adjacent kings");
+        if (!parts[3].equals("-")) {
+            // FEN records the target of a double pawn move even if no capture is possible.
+            boolean whiteToMove = parts[1].equals("w");
+            int target = (whiteToMove ? 16 : 40) + parts[3].charAt(0) - 'a';
+            int step = whiteToMove ? 8 : -8;
+            if (board[target] != 0 || board[target - step] != 0
+                    || board[target + step] != (whiteToMove ? 'p' : 'P'))
+                throw new IllegalArgumentException("FEN en passant pawn");
+        }
         // Rights survive temporary obstructions and check; only require the home pieces.
         String rights = parts[2];
         if ((rights.contains("K") && (white != 60 || board[63] != 'R'))

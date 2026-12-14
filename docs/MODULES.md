@@ -2,6 +2,14 @@
 
 Working branch: `feat/modular-core`.
 
+> **Status in 1.0.0:** This document is a migration plan, not a description of the shipped patching flow. The Android app still uses `OnDeviceBuilder` and build-specific profiles. `ModuleManifest`, `OperationEngine`, `DexEdit`, and `SlotTable` are not called by that flow. The module catalog and auto-update below are design proposals, not release features.
+
+## What the current code uses
+
+The post-1.0.0 worktree routes generated bot assets and masks, adaptive dialogue output, and coach patches and profiles through the local `OperationEngine` from `OnDeviceBuilder`. Each transform first stages its changes; only a validated operation set is published to the next step. A structural mismatch may omit that feature without leaking partial changes. A failed integrity check, malformed package, or I/O error is not treated as an optional mismatch. `BotPatchProfile` distinguishes the original pinned build, the verified forward profile, and the structurally checked speech-only fallback. These are execution paths, not a promise of full support on newly released game builds.
+
+Product code still selects built-in profiles. External manifests, downloaded modules, and automatic module updates are not active. The original game's signature and existing profile checks still apply before any patching.
+
 ## Goal
 
 The patcher core knows nothing about bots, the Russian language or beta. Every

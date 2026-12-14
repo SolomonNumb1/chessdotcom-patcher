@@ -1,0 +1,1064 @@
+.class public final Llocal/mittens/FanCatalog;
+.super Ljava/lang/Object;
+
+
+# direct methods
+.method public static append(Lchesscom/bots/v1/ListBotGroupsResponse;)Lchesscom/bots/v1/ListBotGroupsResponse;
+    .registers 10
+
+    if-eqz p0, :cond_63
+
+    :try_start_2
+    const/16 v8, 0xf
+
+    const-string v7, "c30b541a-4a80-4c43-a6fe-814a37ceb80b"
+
+    invoke-virtual {p0}, Lchesscom/bots/v1/ListBotGroupsResponse;->getBot_groups()Ljava/util/List;
+
+    move-result-object v6
+
+    invoke-interface {v6}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :cond_e
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_3d
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lchesscom/bots/v1/BotGroup;
+
+    invoke-virtual {v2}, Lchesscom/bots/v1/BotGroup;->getUuid()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v7, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_63
+
+    invoke-virtual {v2}, Lchesscom/bots/v1/BotGroup;->getBot_personalities()Ljava/util/List;
+
+    move-result-object v3
+
+    invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v3
+
+    :goto_2c
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_e
+
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Lchesscom/bots/v1/BotPersonality;
+
+    invoke-static {v8, v4}, Llocal/mittens/FanCatalog;->withoutDuplicate(ILchesscom/bots/v1/BotPersonality;)I
+
+    move-result v8
+
+    goto :goto_2c
+
+    :cond_3d
+    invoke-static {v8}, Llocal/mittens/FanCatalog;->groupForMask(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_63
+
+    const/4 v1, 0x2
+
+    invoke-static {v0, v1}, Landroid/util/Base64;->decode(Ljava/lang/String;I)[B
+
+    move-result-object v0
+
+    sget-object v1, Lchesscom/bots/v1/BotGroup;->ADAPTER:Lcom/squareup/wire/ProtoAdapter;
+
+    invoke-virtual {v1, v0}, Lcom/squareup/wire/ProtoAdapter;->decode([B)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lchesscom/bots/v1/BotGroup;
+
+    new-instance v1, Ljava/util/ArrayList;
+
+    invoke-direct {v1, v6}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+
+    invoke-virtual {v1, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    move-object v0, p0
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x6
+
+    const/4 v5, 0x0
+
+    invoke-static/range {v0 .. v5}, Lchesscom/bots/v1/ListBotGroupsResponse;->copy$default(Lchesscom/bots/v1/ListBotGroupsResponse;Ljava/util/List;Ljava/lang/String;Lokio/ByteString;ILjava/lang/Object;)Lchesscom/bots/v1/ListBotGroupsResponse;
+
+    move-result-object v0
+    :try_end_61
+    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_61} :catch_62
+
+    return-object v0
+
+    :catch_62
+    move-exception v0
+
+    :cond_63
+    return-object p0
+.end method
+
+.method public static encoded(I)Ljava/lang/String;
+    .registers 2
+
+    invoke-static {}, Llocal/mittens/Language;->isRussian()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_b
+
+    invoke-static {p0}, Llocal/mittens/FanCatalog;->speechRussian(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_b
+    invoke-static {p0}, Llocal/mittens/FanCatalog;->speechEnglish(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public static groupEnglish(I)Ljava/lang/String;
+    .registers 2
+
+    const/16 v0, 0x0
+
+    if-ne p0, v0, :cond_8
+
+    const-string/jumbo v0, "@groupEnglish:0@"
+
+    return-object v0
+
+    :cond_8
+    const/16 v0, 0x1
+
+    if-ne p0, v0, :cond_10
+
+    const-string/jumbo v0, "@groupEnglish:1@"
+
+    return-object v0
+
+    :cond_10
+    const/16 v0, 0x2
+
+    if-ne p0, v0, :cond_18
+
+    const-string/jumbo v0, "@groupEnglish:2@"
+
+    return-object v0
+
+    :cond_18
+    const/16 v0, 0x3
+
+    if-ne p0, v0, :cond_20
+
+    const-string/jumbo v0, "@groupEnglish:3@"
+
+    return-object v0
+
+    :cond_20
+    const/16 v0, 0x4
+
+    if-ne p0, v0, :cond_28
+
+    const-string/jumbo v0, "@groupEnglish:4@"
+
+    return-object v0
+
+    :cond_28
+    const/16 v0, 0x5
+
+    if-ne p0, v0, :cond_30
+
+    const-string/jumbo v0, "@groupEnglish:5@"
+
+    return-object v0
+
+    :cond_30
+    const/16 v0, 0x6
+
+    if-ne p0, v0, :cond_38
+
+    const-string/jumbo v0, "@groupEnglish:6@"
+
+    return-object v0
+
+    :cond_38
+    const/16 v0, 0x7
+
+    if-ne p0, v0, :cond_40
+
+    const-string/jumbo v0, "@groupEnglish:7@"
+
+    return-object v0
+
+    :cond_40
+    const/16 v0, 0x8
+
+    if-ne p0, v0, :cond_48
+
+    const-string/jumbo v0, "@groupEnglish:8@"
+
+    return-object v0
+
+    :cond_48
+    const/16 v0, 0x9
+
+    if-ne p0, v0, :cond_50
+
+    const-string/jumbo v0, "@groupEnglish:9@"
+
+    return-object v0
+
+    :cond_50
+    const/16 v0, 0xa
+
+    if-ne p0, v0, :cond_58
+
+    const-string/jumbo v0, "@groupEnglish:10@"
+
+    return-object v0
+
+    :cond_58
+    const/16 v0, 0xb
+
+    if-ne p0, v0, :cond_60
+
+    const-string/jumbo v0, "@groupEnglish:11@"
+
+    return-object v0
+
+    :cond_60
+    const/16 v0, 0xc
+
+    if-ne p0, v0, :cond_68
+
+    const-string/jumbo v0, "@groupEnglish:12@"
+
+    return-object v0
+
+    :cond_68
+    const/16 v0, 0xd
+
+    if-ne p0, v0, :cond_70
+
+    const-string/jumbo v0, "@groupEnglish:13@"
+
+    return-object v0
+
+    :cond_70
+    const/16 v0, 0xe
+
+    if-ne p0, v0, :cond_78
+
+    const-string/jumbo v0, "@groupEnglish:14@"
+
+    return-object v0
+
+    :cond_78
+    const/16 v0, 0xf
+
+    if-ne p0, v0, :cond_80
+
+    const-string/jumbo v0, "@groupEnglish:15@"
+
+    return-object v0
+
+    :cond_80
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method public static groupForMask(I)Ljava/lang/String;
+    .registers 2
+
+    invoke-static {}, Llocal/mittens/Language;->isRussian()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_18
+
+    const-string v0, "7e6879c6-53af-40bc-8348-78a7c3d13b1d"
+
+    invoke-static {v0}, Llocal/botpatch/Selection;->russian(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_13
+
+    invoke-static {p0}, Llocal/mittens/FanCatalog;->groupRussian(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_13
+    invoke-static {p0}, Llocal/mittens/FanCatalog;->groupRussianEnglishFallback(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_18
+    invoke-static {p0}, Llocal/mittens/FanCatalog;->groupEnglish(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public static groupRussian(I)Ljava/lang/String;
+    .registers 2
+
+    const/16 v0, 0x0
+
+    if-ne p0, v0, :cond_8
+
+    const-string/jumbo v0, "@groupRussian:0@"
+
+    return-object v0
+
+    :cond_8
+    const/16 v0, 0x1
+
+    if-ne p0, v0, :cond_10
+
+    const-string/jumbo v0, "@groupRussian:1@"
+
+    return-object v0
+
+    :cond_10
+    const/16 v0, 0x2
+
+    if-ne p0, v0, :cond_18
+
+    const-string/jumbo v0, "@groupRussian:2@"
+
+    return-object v0
+
+    :cond_18
+    const/16 v0, 0x3
+
+    if-ne p0, v0, :cond_20
+
+    const-string/jumbo v0, "@groupRussian:3@"
+
+    return-object v0
+
+    :cond_20
+    const/16 v0, 0x4
+
+    if-ne p0, v0, :cond_28
+
+    const-string/jumbo v0, "@groupRussian:4@"
+
+    return-object v0
+
+    :cond_28
+    const/16 v0, 0x5
+
+    if-ne p0, v0, :cond_30
+
+    const-string/jumbo v0, "@groupRussian:5@"
+
+    return-object v0
+
+    :cond_30
+    const/16 v0, 0x6
+
+    if-ne p0, v0, :cond_38
+
+    const-string/jumbo v0, "@groupRussian:6@"
+
+    return-object v0
+
+    :cond_38
+    const/16 v0, 0x7
+
+    if-ne p0, v0, :cond_40
+
+    const-string/jumbo v0, "@groupRussian:7@"
+
+    return-object v0
+
+    :cond_40
+    const/16 v0, 0x8
+
+    if-ne p0, v0, :cond_48
+
+    const-string/jumbo v0, "@groupRussian:8@"
+
+    return-object v0
+
+    :cond_48
+    const/16 v0, 0x9
+
+    if-ne p0, v0, :cond_50
+
+    const-string/jumbo v0, "@groupRussian:9@"
+
+    return-object v0
+
+    :cond_50
+    const/16 v0, 0xa
+
+    if-ne p0, v0, :cond_58
+
+    const-string/jumbo v0, "@groupRussian:10@"
+
+    return-object v0
+
+    :cond_58
+    const/16 v0, 0xb
+
+    if-ne p0, v0, :cond_60
+
+    const-string/jumbo v0, "@groupRussian:11@"
+
+    return-object v0
+
+    :cond_60
+    const/16 v0, 0xc
+
+    if-ne p0, v0, :cond_68
+
+    const-string/jumbo v0, "@groupRussian:12@"
+
+    return-object v0
+
+    :cond_68
+    const/16 v0, 0xd
+
+    if-ne p0, v0, :cond_70
+
+    const-string/jumbo v0, "@groupRussian:13@"
+
+    return-object v0
+
+    :cond_70
+    const/16 v0, 0xe
+
+    if-ne p0, v0, :cond_78
+
+    const-string/jumbo v0, "@groupRussian:14@"
+
+    return-object v0
+
+    :cond_78
+    const/16 v0, 0xf
+
+    if-ne p0, v0, :cond_80
+
+    const-string/jumbo v0, "@groupRussian:15@"
+
+    return-object v0
+
+    :cond_80
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method public static groupRussianEnglishFallback(I)Ljava/lang/String;
+    .registers 2
+
+    const/16 v0, 0x0
+
+    if-ne p0, v0, :cond_8
+
+    const-string/jumbo v0, "@groupRussianEnglishFallback:0@"
+
+    return-object v0
+
+    :cond_8
+    const/16 v0, 0x1
+
+    if-ne p0, v0, :cond_10
+
+    const-string/jumbo v0, "@groupRussianEnglishFallback:1@"
+
+    return-object v0
+
+    :cond_10
+    const/16 v0, 0x2
+
+    if-ne p0, v0, :cond_18
+
+    const-string/jumbo v0, "@groupRussianEnglishFallback:2@"
+
+    return-object v0
+
+    :cond_18
+    const/16 v0, 0x3
+
+    if-ne p0, v0, :cond_20
+
+    const-string/jumbo v0, "@groupRussianEnglishFallback:3@"
+
+    return-object v0
+
+    :cond_20
+    const/16 v0, 0x4
+
+    if-ne p0, v0, :cond_28
+
+    const-string/jumbo v0, "@groupRussianEnglishFallback:4@"
+
+    return-object v0
+
+    :cond_28
+    const/16 v0, 0x5
+
+    if-ne p0, v0, :cond_30
+
+    const-string/jumbo v0, "@groupRussianEnglishFallback:5@"
+
+    return-object v0
+
+    :cond_30
+    const/16 v0, 0x6
+
+    if-ne p0, v0, :cond_38
+
+    const-string/jumbo v0, "@groupRussianEnglishFallback:6@"
+
+    return-object v0
+
+    :cond_38
+    const/16 v0, 0x7
+
+    if-ne p0, v0, :cond_40
+
+    const-string/jumbo v0, "@groupRussianEnglishFallback:7@"
+
+    return-object v0
+
+    :cond_40
+    const/16 v0, 0x8
+
+    if-ne p0, v0, :cond_48
+
+    const-string/jumbo v0, "@groupRussianEnglishFallback:8@"
+
+    return-object v0
+
+    :cond_48
+    const/16 v0, 0x9
+
+    if-ne p0, v0, :cond_50
+
+    const-string/jumbo v0, "@groupRussianEnglishFallback:9@"
+
+    return-object v0
+
+    :cond_50
+    const/16 v0, 0xa
+
+    if-ne p0, v0, :cond_58
+
+    const-string/jumbo v0, "@groupRussianEnglishFallback:10@"
+
+    return-object v0
+
+    :cond_58
+    const/16 v0, 0xb
+
+    if-ne p0, v0, :cond_60
+
+    const-string/jumbo v0, "@groupRussianEnglishFallback:11@"
+
+    return-object v0
+
+    :cond_60
+    const/16 v0, 0xc
+
+    if-ne p0, v0, :cond_68
+
+    const-string/jumbo v0, "@groupRussianEnglishFallback:12@"
+
+    return-object v0
+
+    :cond_68
+    const/16 v0, 0xd
+
+    if-ne p0, v0, :cond_70
+
+    const-string/jumbo v0, "@groupRussianEnglishFallback:13@"
+
+    return-object v0
+
+    :cond_70
+    const/16 v0, 0xe
+
+    if-ne p0, v0, :cond_78
+
+    const-string/jumbo v0, "@groupRussianEnglishFallback:14@"
+
+    return-object v0
+
+    :cond_78
+    const/16 v0, 0xf
+
+    if-ne p0, v0, :cond_80
+
+    const-string/jumbo v0, "@groupRussianEnglishFallback:15@"
+
+    return-object v0
+
+    :cond_80
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method public static index(Lcom/chess/features/versusbots/Bot;)I
+    .registers 4
+
+    instance-of v0, p0, Lcom/chess/features/versusbots/Bot$PersonalityBot;
+
+    if-eqz v0, :cond_52
+
+    check-cast p0, Lcom/chess/features/versusbots/Bot$PersonalityBot;
+
+    iget-object v1, p0, Lcom/chess/features/versusbots/Bot$PersonalityBot;->a:Ljava/lang/String;
+
+    iget-object v2, p0, Lcom/chess/features/versusbots/Bot$PersonalityBot;->i:Ljava/lang/String;
+
+    const-string v0, "7fc5a7a1-b51c-5b1f-89e4-f3f06b7b228c"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1c
+
+    const-string v0, "local-fan-chessgpt-ru-01"
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1c
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_1c
+    const-string v0, "e30680d0-6802-5427-8630-7e886026de12"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2e
+
+    const-string v0, "local-fan-deadlost-ru-01"
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2e
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_2e
+    const-string v0, "e84782b3-ffae-51a2-9c61-ea859bd46430"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_40
+
+    const-string v0, "local-fan-grandpa-gambit-ru-01"
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_40
+
+    const/4 v0, 0x2
+
+    return v0
+
+    :cond_40
+    const-string v0, "184a2ec4-2e38-53a8-8849-bb0d62625fe4"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_52
+
+    const-string v0, "local-fan-frankenisla-ru-01"
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_52
+
+    const/4 v0, 0x3
+
+    return v0
+
+    :cond_52
+    const/4 v0, -0x1
+
+    return v0
+.end method
+
+.method public static isKnownUuid(Ljava/lang/Object;)Z
+    .registers 2
+
+    invoke-static {p0}, Llocal/retired/Registry;->knownUuid(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_30
+
+    const-string v0, "7e6879c6-53af-40bc-8348-78a7c3d13b1d"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_30
+
+    const-string v0, "7fc5a7a1-b51c-5b1f-89e4-f3f06b7b228c"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_30
+
+    const-string v0, "e30680d0-6802-5427-8630-7e886026de12"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_30
+
+    const-string v0, "e84782b3-ffae-51a2-9c61-ea859bd46430"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_30
+
+    const-string v0, "184a2ec4-2e38-53a8-8849-bb0d62625fe4"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_30
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_30
+    const/4 v0, 0x1
+
+    return v0
+.end method
+
+.method public static speechEnglish(I)Ljava/lang/String;
+    .registers 2
+
+    const/16 v0, 0x0
+
+    if-ne p0, v0, :cond_8
+
+    const-string/jumbo v0, "@speechEnglish:0@"
+
+    return-object v0
+
+    :cond_8
+    const/16 v0, 0x1
+
+    if-ne p0, v0, :cond_10
+
+    const-string/jumbo v0, "@speechEnglish:1@"
+
+    return-object v0
+
+    :cond_10
+    const/16 v0, 0x2
+
+    if-ne p0, v0, :cond_18
+
+    const-string/jumbo v0, "@speechEnglish:2@"
+
+    return-object v0
+
+    :cond_18
+    const/16 v0, 0x3
+
+    if-ne p0, v0, :cond_20
+
+    const-string/jumbo v0, "@speechEnglish:3@"
+
+    return-object v0
+
+    :cond_20
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method public static speechRussian(I)Ljava/lang/String;
+    .registers 2
+
+    const/16 v0, 0x0
+
+    if-ne p0, v0, :cond_8
+
+    const-string/jumbo v0, "@speechRussian:0@"
+
+    return-object v0
+
+    :cond_8
+    const/16 v0, 0x1
+
+    if-ne p0, v0, :cond_10
+
+    const-string/jumbo v0, "@speechRussian:1@"
+
+    return-object v0
+
+    :cond_10
+    const/16 v0, 0x2
+
+    if-ne p0, v0, :cond_18
+
+    const-string/jumbo v0, "@speechRussian:2@"
+
+    return-object v0
+
+    :cond_18
+    const/16 v0, 0x3
+
+    if-ne p0, v0, :cond_20
+
+    const-string/jumbo v0, "@speechRussian:3@"
+
+    return-object v0
+
+    :cond_20
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method public static withoutDuplicate(ILchesscom/bots/v1/BotPersonality;)I
+    .registers 6
+
+    invoke-virtual {p1}, Lchesscom/bots/v1/BotPersonality;->getUsername()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {p1}, Lchesscom/bots/v1/BotPersonality;->getId()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {p1}, Lchesscom/bots/v1/BotPersonality;->getName()Ljava/lang/String;
+
+    move-result-object v3
+
+    const-string v0, "ChessGPTbot"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_95
+
+    const-string v0, "local-fan-chessgpt-ru-01"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_95
+
+    const-string v0, "7fc5a7a1-b51c-5b1f-89e4-f3f06b7b228c"
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_95
+
+    const-string v0, "ChessGPT"
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_95
+
+    const-string v0, "DeadlostBot"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_98
+
+    const-string v0, "local-fan-deadlost-ru-01"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_98
+
+    const-string v0, "e30680d0-6802-5427-8630-7e886026de12"
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_98
+
+    const-string v0, "Deadlost"
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_98
+
+    const-string v0, "GrandpaGambitBot"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9b
+
+    const-string v0, "local-fan-grandpa-gambit-ru-01"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9b
+
+    const-string v0, "e84782b3-ffae-51a2-9c61-ea859bd46430"
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9b
+
+    const-string v0, "Grandpa Gambit"
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9b
+
+    const-string v0, "frankenisla"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9e
+
+    const-string v0, "local-fan-frankenisla-ru-01"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9e
+
+    const-string v0, "184a2ec4-2e38-53a8-8849-bb0d62625fe4"
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9e
+
+    const-string v0, "FrankenIsla"
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9e
+
+    const-string v0, "Franken-Isla"
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9e
+
+    return p0
+
+    :cond_95
+    and-int/lit8 p0, p0, 0xe
+
+    return p0
+
+    :cond_98
+    and-int/lit8 p0, p0, 0xd
+
+    return p0
+
+    :cond_9b
+    and-int/lit8 p0, p0, 0xb
+
+    return p0
+
+    :cond_9e
+    and-int/lit8 p0, p0, 0x7
+
+    return p0
+.end method

@@ -6,6 +6,7 @@
     <string name="patch_partial_details">В патч для Chess.com %1$d не войдут:</string>
     <string name="patch_missing_local">Выбранные офлайн-боты и их переводы</string>
     <string name="patch_missing_custom">Твои боты</string>
+    <string name="patch_missing_speech">Выбранные переводы реплик встроенных ботов</string>
     <string name="patch_missing_setup">Свое приветствие перед партией</string>
     <string name="patch_missing_gallery">Предпросмотр своего тренера в списке</string>
     <string name="patch_missing_coaches">Переводы тренеров и свои тренеры</string>

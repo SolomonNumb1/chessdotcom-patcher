@@ -3,11 +3,13 @@ package local.botpatcher.core;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.TreeMap;
 
-/** In-memory set of APK entries an operation can add, replace or remove. */
+/**
+ * Entry order follows the payload, then additions in operation order. A replacement keeps
+ * its slot. File content is shared, so operations must replace byte arrays, not mutate them.
+ */
 public final class FileSet {
-    private final TreeMap<String, byte[]> files = new TreeMap<>();
+    private final LinkedHashMap<String, byte[]> files = new LinkedHashMap<>();
 
     public FileSet() {}
 

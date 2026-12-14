@@ -1,6 +1,7 @@
 package local.botpatcher;
 
 import local.botpatcher.preview.R;
+import local.botpatcher.SelectorModel.Item;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -18,7 +19,6 @@ import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.view.Gravity;
 import android.view.inputmethod.InputMethodManager;
-import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.IOException;
 
@@ -30,7 +30,6 @@ import android.view.ViewGroup;
 import android.widget.*;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
-import java.text.Collator;
 import java.util.*;
 
 public final class SelectorActivity extends Activity {
@@ -38,10 +37,8 @@ public final class SelectorActivity extends Activity {
     private static final String PROJECT_REPOSITORY = "https://github.com/SolomonNumb1/chessdotcom-patcher";
     private static final long VERSION = Compatibility.VERSION;
     private SharedPreferences prefs;
-    private final Set<String> onLocal = new HashSet<>(), onRu = new HashSet<>();
-    private List<Catalogs.Item> local = new ArrayList<>(),
-            ru = new ArrayList<>(),
-            visible = new ArrayList<>();
+    private SelectorModel model;
+    private List<Item> visible = Collections.emptyList();
     private List<CustomBots.Bot> custom = new ArrayList<>();
     private Locale lang;
     private Palette palette;
@@ -49,6 +46,18 @@ public final class SelectorActivity extends Activity {
     private int expanded = NONE;
     private boolean suppressSearch, building;
     private Uri sourceXapk;
+    // Keep an explicit distinction between a dialog owned by this Activity and
+    // Android settings, which returns independently via onActivityResult.
+    enum SourceStep {
+        NONE, CHOOSE, ACCESS, SETTINGS;
+        static SourceStep restore(boolean hasSource,String saved) {
+            if(!hasSource) return NONE;
+            for(SourceStep step:values()) if(step.name().equals(saved)) return step;
+            return CHOOSE; // Old saved state: never infer consent to install.
+        }
+    }
+    private SourceStep sourceStep=SourceStep.NONE;
+    private AlertDialog sourceDialog;
     private final ExportFlow.Listener exportState = (res, inProgress) -> {
         building = inProgress;
         showState(res);
@@ -58,15 +67,14 @@ public final class SelectorActivity extends Activity {
     private final Map<String, Bitmap> images = new HashMap<>();
     private final Set<String> missingArt = new HashSet<>();
     private final ArrayList<Row> rows = new ArrayList<>();
-    private Bitmap pendingAvatar;
-    private Avatar avatarPreview;
+    private NewBotDialog newBot;
 
     private static final class Row {
         final int type, section;
-        final Catalogs.Item bot;
+        final Item bot;
         final CustomBots.Bot mine;
 
-        Row(int t, int s, Catalogs.Item i) {
+        Row(int t, int s, Item i) {
             type = t;
             section = s;
             bot = i;
@@ -86,8 +94,6 @@ public final class SelectorActivity extends Activity {
     private ListView list;
     private BaseAdapter adapter;
     private TextView state;
-    private final List<Catalogs.Item> bundledLocal = new ArrayList<>();
-    private final Set<String> readyLocal = new HashSet<>(), readyRu = new HashSet<>();
     private Button save;
     private boolean embeddedResources;
     private EditText search;
@@ -102,30 +108,16 @@ public final class SelectorActivity extends Activity {
             embeddedResources = true;
         } catch (IOException ignored) {}
         prefs = getSharedPreferences("selector", MODE_PRIVATE);
-        onLocal.addAll(prefs.getStringSet("onLocal", Collections.emptySet()));
-        onRu.addAll(prefs.getStringSet("onRu", Collections.emptySet()));
+        model = new SelectorModel(VERSION, loadCatalog("local"), loadCatalog("translations"),
+                prefs.getStringSet("onLocal", Collections.emptySet()),
+                prefs.getStringSet("onRu", Collections.emptySet()));
         if (b != null) {
             expanded = b.getInt("section", NONE);
             pendingDocument = b.getString("pending");
             String picked=b.getString("sourceXapk");
             if(picked!=null) sourceXapk=Uri.parse(picked);
+            sourceStep=SourceStep.restore(sourceXapk!=null,b.getString("sourceStep"));
         }
-        try {
-            bundledLocal.addAll(
-                    Catalogs.parse(Catalogs.read(getAssets().open("local.json")), "local"));
-            for (Catalogs.Item i : bundledLocal)
-                if (i.supports(VERSION)) readyLocal.add(i.id);
-            for (Catalogs.Item i :
-                    Catalogs.parse(
-                            Catalogs.read(getAssets().open("translations.json")), "translations"))
-                readyRu.add(i.id);
-        } catch (Exception ignored) {
-        }
-        try {
-            local = Catalogs.parse(Catalogs.read(getAssets().open("local.json")), "local");
-            ru = Catalogs.parse(Catalogs.read(getAssets().open("translations.json")), "translations");
-        } catch (Exception ignored) {}
-        linkCatalogs();
         custom = CustomBots.list(this);
         LinearLayout root = column();
         root.setPadding(dp(18), dp(10), dp(18), dp(8));
@@ -138,7 +130,10 @@ public final class SelectorActivity extends Activity {
         root.addView(searchTools, more);
         search = new EditText(this);
         search.setSingleLine(true);
-        search.setId(View.generateViewId());
+        if (b != null) {
+            search.setText(b.getString("searchQuery", ""));
+            search.setSelection(search.length());
+        }
         search.setHint(R.string.search);
         palette.field(search);
         searchTools.addView(search, new LinearLayout.LayoutParams(-1, dp(50)));
@@ -232,6 +227,8 @@ public final class SelectorActivity extends Activity {
         setContentView(root);
         palette.window();
         refresh();
+        if (b != null && b.getBundle("newBot") != null)
+            showNewBot(b.getBundle("newBot"), (Bitmap) getLastNonConfigurationInstance());
     }
 
     private void showState(int res) {
@@ -243,7 +240,7 @@ public final class SelectorActivity extends Activity {
         LinearLayout actions=new LinearLayout(this);
         actions.setGravity(Gravity.CENTER_VERTICAL);
         actions.setPadding(dp(6),0,dp(6),0);
-        button(actions,R.string.create_bot).setOnClickListener(v->createBot());
+        button(actions,R.string.create_bot).setOnClickListener(v->showNewBot(null, null));
         button(actions,R.string.bot_transfer_import).setOnClickListener(v->
                 startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
                         .setType("*/*").addCategory(Intent.CATEGORY_OPENABLE),IMPORT_BOT));
@@ -293,42 +290,26 @@ public final class SelectorActivity extends Activity {
         return v;
     }
 
-    private void linkCatalogs() {
-        Map<String, Catalogs.Item> restored = new LinkedHashMap<>();
-        for (Catalogs.Item i : local) restored.put(i.id, i);
-        for (Catalogs.Item i : bundledLocal) restored.put(i.id, i);
-        local = new ArrayList<>(restored.values());
-
-        Map<String, Catalogs.Item> translated = new LinkedHashMap<>();
-        for (Catalogs.Item i : ru) translated.put(i.id, i);
-        for (Catalogs.Item i : bundledLocal) translated.put(i.id, i);
-        ru = new ArrayList<>(translated.values());
-
-        for (String id : onRu)
-            if (readyLocal.contains(id)) onLocal.add(id);
+    private List<Item> loadCatalog(String kind) {
+        try {
+            return Catalogs.parse(Catalogs.read(getAssets().open(kind + ".json")), kind);
+        } catch (IOException | org.json.JSONException e) {
+            android.util.Log.w("Selector", "Unavailable catalog: " + kind, e);
+            return Collections.emptyList();
+        }
     }
 
-    private void choose(Catalogs.Item item, int section, boolean enabled) {
-        BotChoices.change(onLocal, onRu, item.id, section == RU,
-                readyLocal.contains(item.id), enabled);
+    private SelectorModel.Section section(int id) {
+        if (id == LOCAL) return model.local;
+        if (id == RU) return model.translations;
+        throw new IllegalArgumentException("Not a catalog section");
     }
 
     private void persist() {
         prefs.edit()
-                .putStringSet("onLocal", new HashSet<>(onLocal))
-                .putStringSet("onRu", new HashSet<>(onRu))
+                .putStringSet("onLocal", model.local.preferences())
+                .putStringSet("onRu", model.translations.preferences())
                 .apply();
-    }
-
-    private boolean isReady(Catalogs.Item i, boolean text) {
-        return (readyLocal.contains(i.id) || text && readyRu.contains(i.id)) && i.supports(VERSION);
-    }
-
-    private Set<String> compatible(List<Catalogs.Item> items, Set<String> chosen) {
-        Set<String> output = new HashSet<>();
-        for (Catalogs.Item i : items)
-            if (chosen.contains(i.id) && isReady(i, items == ru)) output.add(i.id);
-        return output;
     }
 
     private int enabledCount() {
@@ -337,59 +318,39 @@ public final class SelectorActivity extends Activity {
         return count;
     }
 
-    private boolean sameCustom(List<CustomBots.Bot> fresh) {
-        if (fresh.size() != custom.size()) return false;
-        for (int i = 0; i < fresh.size(); i++) {
-            CustomBots.Bot a = fresh.get(i), b = custom.get(i);
-            if (!a.slug.equals(b.slug)
-                    || !a.name().equals(b.name())
-                    || a.rating != b.rating
-                    || a.enabled != b.enabled) return false;
-        }
-        return true;
-    }
-
     private void refreshCount() {
-        Set<String> a = compatible(local, onLocal), b = compatible(ru, onRu);
         boolean canSave =
                 embeddedResources
                         && !building;
         save.setEnabled(canSave);
         palette.button(save, canSave ? 1 : 3);
         if (counters[LOCAL] != null)
-            counters[LOCAL].setText(getString(R.string.section_count, a.size(), local.size()));
+            counters[LOCAL].setText(getString(R.string.section_count, model.local.compatible().size(), model.local.items.size()));
         if (counters[RU] != null)
-            counters[RU].setText(getString(R.string.section_count, b.size(), ru.size()));
+            counters[RU].setText(getString(R.string.section_count, model.translations.compatible().size(), model.translations.items.size()));
         if (counters[MINE] != null)
             counters[MINE].setText(
                     getString(R.string.custom_count, enabledCount(), custom.size()));
     }
 
     private void refresh() {
-        String q = search.getText().toString().trim().toLowerCase(Locale.ROOT);
-        visible = new ArrayList<>();
-        if (expanded == RU || expanded == LOCAL)
-            for (Catalogs.Item i : (expanded == RU ? ru : local))
-                if (q.isEmpty()
-                        || i.id.toLowerCase(Locale.ROOT).contains(q)
-                        || i.en.toLowerCase(Locale.ROOT).contains(q)
-                        || i.ru.toLowerCase(Locale.ROOT).contains(q)) visible.add(i);
-        Collator sorter = Collator.getInstance(lang);
-        visible.sort((a, b) -> sorter.compare(a.title(lang), b.title(lang)));
+        visible = expanded == RU || expanded == LOCAL
+                ? section(expanded).search(search.getText().toString(), lang)
+                : Collections.emptyList();
         searchTools.setVisibility(
                 expanded == NONE || expanded == MINE ? View.GONE : View.VISIBLE);
         rows.clear();
         for (int section : new int[] {RU, LOCAL, MINE}) {
-            rows.add(new Row(0, section, (Catalogs.Item) null));
+            rows.add(new Row(0, section, (Item) null));
             if (section != expanded) continue;
             if (section == MINE) {
-                rows.add(new Row(4, section, (Catalogs.Item) null));
-                if (custom.isEmpty()) rows.add(new Row(2, section, (Catalogs.Item) null));
+                rows.add(new Row(4, section, (Item) null));
+                if (custom.isEmpty()) rows.add(new Row(2, section, (Item) null));
                 else for (CustomBots.Bot bot : custom) rows.add(new Row(3, section, bot));
                 continue;
             }
-            if (visible.isEmpty()) rows.add(new Row(2, section, (Catalogs.Item) null));
-            else for (Catalogs.Item i : visible) rows.add(new Row(1, section, i));
+            if (visible.isEmpty()) rows.add(new Row(2, section, (Item) null));
+            else for (Item i : visible) rows.add(new Row(1, section, i));
         }
         adapter.notifyDataSetChanged();
         refreshCount();
@@ -429,8 +390,8 @@ public final class SelectorActivity extends Activity {
     }
 
     private void bulk(boolean select) {
-        for (Catalogs.Item i : visible)
-            if (isReady(i, expanded == RU)) choose(i, expanded, select);
+        if (expanded != RU && expanded != LOCAL) return;
+        section(expanded).chooseVisible(visible, select);
         persist();
         refreshCount();
         adapter.notifyDataSetChanged();
@@ -476,8 +437,8 @@ public final class SelectorActivity extends Activity {
 
     private View sectionView(int sec, View recycle) {
         final boolean open = expanded == sec;
-        List<Catalogs.Item> data = sec == RU ? ru : sec == LOCAL ? local : null;
-        Set<String> chosen = sec == RU ? onRu : sec == LOCAL ? onLocal : null;
+        SelectorModel.Section catalog = sec == MINE ? null : section(sec);
+        List<Item> data = catalog == null ? null : catalog.items;
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
@@ -491,9 +452,9 @@ public final class SelectorActivity extends Activity {
                                 : sec == LOCAL ? R.string.local_tab : R.string.custom_tab);
         Bitmap art = null;
         if (data != null) {
-            for (Catalogs.Item i : data)
-                if (chosen.contains(i.id) && (art = photo(i.id)) != null) break;
-            if (art == null) for (Catalogs.Item i : data) if ((art = photo(i.id)) != null) break;
+            for (Item i : data)
+                if (catalog.selected(i) && (art = photo(i.id)) != null) break;
+            if (art == null) for (Item i : data) if ((art = photo(i.id)) != null) break;
         } else if (!custom.isEmpty()) {
             art = custom.get(0).art;
         }
@@ -514,7 +475,7 @@ public final class SelectorActivity extends Activity {
                         ? getString(R.string.custom_count, enabledCount(), custom.size())
                         : getString(
                                 R.string.section_count,
-                                compatible(data, chosen).size(),
+                                catalog.compatible().size(),
                                 data.size()));
         labels.addView(countView);
         counters[sec] = countView;
@@ -553,23 +514,23 @@ public final class SelectorActivity extends Activity {
         }
     }
 
-    private View botView(int sec, Catalogs.Item item, View recycle) {
+    private View botView(int sec, Item item, View recycle) {
         BotRow row = recycle instanceof BotRow ? (BotRow) recycle : new BotRow();
-        Set<String> choices = sec == RU ? onRu : onLocal;
+        SelectorModel.Section catalog = section(sec);
         String title = item.title(lang);
-        boolean ready = isReady(item, sec == RU);
+        boolean ready = catalog.ready(item);
         row.check.setOnCheckedChangeListener(null);
         row.avatar.setArt(photo(item.id), initials(title));
         row.label.setText(ready ? title : getString(R.string.catalog_only, title));
         row.check.setContentDescription(row.label.getText());
         row.check.setEnabled(ready);
-        row.check.setChecked(choices.contains(item.id));
+        row.check.setChecked(catalog.selected(item));
         row.setBackground(
-                background(choices.contains(item.id) ? palette.active : Color.TRANSPARENT, 16));
+                background(catalog.selected(item) ? palette.active : Color.TRANSPARENT, 16));
         row.setOnClickListener(ready ? v -> row.check.toggle() : null);
         row.check.setOnCheckedChangeListener(
                 (btn, on) -> {
-                    choose(item, sec, on);
+                    catalog.choose(item, on);
                     row.setBackground(background(on ? palette.active : Color.TRANSPARENT, 16));
                     persist();
                     refreshCount();
@@ -652,23 +613,6 @@ public final class SelectorActivity extends Activity {
                 new Intent(this, BotEditorActivity.class).putExtra(BotEditorActivity.EXTRA_SLUG, bot.slug));
     }
 
-    private EditText botField(LinearLayout form, int hint, int type, int lines) {
-        EditText field = new EditText(this);
-        field.setHint(hint);
-        field.setInputType(type);
-        if (lines > 1) {
-            field.setMinLines(lines);
-            field.setGravity(Gravity.TOP | Gravity.START);
-        } else {
-            field.setSingleLine(true);
-        }
-        palette.field(field);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.topMargin = dp(6);
-        form.addView(field, lp);
-        return field;
-    }
-
     private void importBot(android.net.Uri uri) {
         android.content.Context context = getApplicationContext();
         AlertDialog progress = new AlertDialog.Builder(this).setMessage(R.string.bot_transfer_importing)
@@ -707,103 +651,25 @@ public final class SelectorActivity extends Activity {
         }, "import-custom-bot").start();
     }
 
-    private void createBot() {
-        LinearLayout form = column();
-        form.setPadding(dp(20), dp(4), dp(20), dp(4));
-        EditText name =
-                botField(
-                        form,
-                        R.string.bot_name,
-                        android.text.InputType.TYPE_CLASS_TEXT
-                                | android.text.InputType.TYPE_TEXT_FLAG_CAP_WORDS,
-                        1);
-        EditText rating =
-                botField(
-                        form,
-                        R.string.bot_rating_label,
-                        android.text.InputType.TYPE_CLASS_NUMBER,
-                        1);
-        rating.setText(String.valueOf(CustomBots.DEFAULT_RATING));
-        LinearLayout art = new LinearLayout(this);
-        art.setOrientation(LinearLayout.HORIZONTAL);
-        art.setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout.LayoutParams artParams = new LinearLayout.LayoutParams(-1, -2);
-        artParams.topMargin = dp(10);
-        form.addView(art, artParams);
-        Avatar preview = new Avatar(this, palette);
-        preview.setArt(CustomBots.placeholder("?"), "?");
-        art.addView(preview, new LinearLayout.LayoutParams(dp(56), dp(56)));
-        Button photo = new Button(this);
-        photo.setText(R.string.bot_avatar);
-        palette.button(photo, 0);
-        LinearLayout.LayoutParams photoParams = new LinearLayout.LayoutParams(0, -2, 1);
-        photoParams.setMarginStart(dp(12));
-        art.addView(photo, photoParams);
-        photo.setOnClickListener(v -> pickAvatar());
-        avatarPreview = preview;
-        pendingAvatar = null;
-
-        AlertDialog dialog =
-                new AlertDialog.Builder(this)
-                        .setTitle(R.string.create_bot)
-                        .setView(form)
-                        .setNegativeButton(android.R.string.cancel, null)
-                        .setPositiveButton(R.string.create, null)
-                        .create();
-        dialog.setOnDismissListener(
-                d -> {
-                    avatarPreview = null;
-                    pendingAvatar = null;
+    private void showNewBot(Bundle draft, Bitmap retained) {
+        if (newBot != null && newBot.isShowing()) return;
+        NewBotDialog form = new NewBotDialog(this, palette, draft, retained, this::pickAvatar,
+                bot -> {
+                    custom = CustomBots.list(this);
+                    expanded = MINE;
+                    suppressSearch = true;
+                    search.setText("");
+                    search.clearFocus();
+                    suppressSearch = false;
+                    refresh();
+                    jump(MINE);
+                    Toast.makeText(this, getString(R.string.bot_created, bot.name()),
+                            Toast.LENGTH_SHORT).show();
                 });
-        dialog.setOnShowListener(
-                d ->
-                        dialog.getButton(AlertDialog.BUTTON_POSITIVE)
-                                .setOnClickListener(
-                                        v -> {
-                                            int level;
-                                            try {
-                                                level =
-                                                        Integer.parseInt(
-                                                                rating.getText()
-                                                                        .toString()
-                                                                        .trim());
-                                            } catch (RuntimeException bad) {
-                                                level = 0;
-                                            }
-                                            try {
-                                                CustomBots.Bot bot =
-                                                        CustomBots.create(
-                                                                this,
-                                                                name.getText().toString(),
-                                                                level,
-                                                                null,
-                                                                null,
-                                                                pendingAvatar);
-                                                custom = CustomBots.list(this);
-                                                dialog.dismiss();
-                                                expanded = MINE;
-                                                suppressSearch = true;
-                                                search.setText("");
-                                                search.clearFocus();
-                                                suppressSearch = false;
-                                                refresh();
-                                                jump(MINE);
-                                                Toast.makeText(
-                                                                this,
-                                                                getString(
-                                                                        R.string.bot_created,
-                                                                        bot.name()),
-                                                                Toast.LENGTH_SHORT)
-                                                        .show();
-                                            } catch (Exception ex) {
-                                                Toast.makeText(
-                                                                this,
-                                                                R.string.bot_invalid,
-                                                                Toast.LENGTH_SHORT)
-                                                        .show();
-                                            }
-                                        }));
-        dialog.show();
+        newBot = form;
+        form.show(() -> {
+            if (newBot == form) newBot = null;
+        });
     }
 
     private void confirmDelete(CustomBots.Bot bot) {
@@ -836,31 +702,6 @@ public final class SelectorActivity extends Activity {
         }
     }
 
-    private Bitmap loadAvatar(Uri uri) {
-        try (InputStream in = getContentResolver().openInputStream(uri)) {
-            if (in == null) return null;
-            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-            byte[] buffer = new byte[8192];
-            for (int n; (n = in.read(buffer)) != -1; ) {
-                if (n == 0 || bytes.size() > 16 * 1024 * 1024 - n)
-                    throw new IOException("size");
-                bytes.write(buffer, 0, n);
-            }
-            byte[] data = bytes.toByteArray();
-            BitmapFactory.Options bounds = new BitmapFactory.Options();
-            bounds.inJustDecodeBounds = true;
-            BitmapFactory.decodeByteArray(data, 0, data.length, bounds);
-            int sample = 1;
-            while (bounds.outWidth / (sample * 2) >= CustomBots.SIZE
-                    && bounds.outHeight / (sample * 2) >= CustomBots.SIZE) sample *= 2;
-            BitmapFactory.Options options = new BitmapFactory.Options();
-            options.inSampleSize = sample;
-            return BitmapFactory.decodeByteArray(data, 0, data.length, options);
-        } catch (Exception | OutOfMemoryError ex) {
-            return null;
-        }
-    }
-
     private void openRepository() {
         Intent link = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(PROJECT_REPOSITORY));
         try {
@@ -870,16 +711,22 @@ public final class SelectorActivity extends Activity {
         }
     }
 
+    private void clearSource() {
+        sourceXapk=null;
+        sourceStep=SourceStep.NONE;
+    }
+
     private void outputOptions() {
-        new AlertDialog.Builder(this).setTitle(R.string.local_xapk_action_title)
+        sourceStep=SourceStep.CHOOSE;
+        sourceDialog=new AlertDialog.Builder(this).setTitle(R.string.local_xapk_action_title)
                 .setItems(new CharSequence[]{getString(R.string.install),getString(R.string.local_xapk_save)},(d,index)->{
                     if(index==0) startLocalInstall();
                     else {
                         Uri selected=sourceXapk;
-                        sourceXapk=null;
-                        if(selected!=null) ExportFlow.start(this,selected,true,compatible(local,onLocal),compatible(ru,onRu));
+                        clearSource();
+                        if(selected!=null) ExportFlow.start(this,selected,true,model.local.compatible(), model.translations.compatible());
                     }
-                }).setOnCancelListener(d->sourceXapk=null).show();
+                }).setOnCancelListener(d->clearSource()).show();
     }
 
     private AlertDialog partialDialog;
@@ -909,26 +756,29 @@ public final class SelectorActivity extends Activity {
     private void startLocalInstall() {
         if(sourceXapk==null) return;
         if(!getPackageManager().canRequestPackageInstalls()) {
-            new AlertDialog.Builder(this).setTitle(R.string.enable_installs)
+            sourceStep=SourceStep.ACCESS;
+            sourceDialog=new AlertDialog.Builder(this).setTitle(R.string.enable_installs)
                     .setMessage(R.string.local_xapk_install_access)
-                    .setNegativeButton(android.R.string.cancel,(d,w)->sourceXapk=null)
+                    .setNegativeButton(android.R.string.cancel,(d,w)->clearSource())
+                    .setOnCancelListener(d->clearSource())
                     .setPositiveButton(android.R.string.ok,(d,w)->{
                         Intent settings=new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                                 Uri.parse("package:"+getPackageName()));
+                        sourceStep=SourceStep.SETTINGS;
                         try { startActivityForResult(settings,INSTALL_ACCESS); }
-                        catch(RuntimeException e) { showState(R.string.install_failed); }
+                        catch(RuntimeException e) { clearSource(); showState(R.string.install_failed); }
                     }).show();
             return;
         }
         Uri selected=sourceXapk;
-        sourceXapk=null;
-        ExportFlow.start(this,selected,false,compatible(local,onLocal),compatible(ru,onRu));
+        clearSource();
+        ExportFlow.start(this,selected,false,model.local.compatible(), model.translations.compatible());
     }
 
     private void exportProfile() {
         try {
             pendingDocument =
-                    Catalogs.export(VERSION, compatible(local, onLocal), compatible(ru, onRu))
+                    Catalogs.export(VERSION, model.local.compatible(), model.translations.compatible())
                                     .toString(2)
                             + "\n";
             Intent i =
@@ -953,8 +803,9 @@ public final class SelectorActivity extends Activity {
             return;
         }
         if (requestCode == INSTALL_ACCESS) {
+            if(sourceStep!=SourceStep.SETTINGS || sourceXapk==null) return;
             if(getPackageManager().canRequestPackageInstalls()) startLocalInstall();
-            else { sourceXapk=null; showState(R.string.install_cancelled); }
+            else { clearSource(); showState(R.string.install_cancelled); }
             return;
         }
         if (requestCode == EXPORT_XAPK) {
@@ -967,15 +818,9 @@ public final class SelectorActivity extends Activity {
             return;
         }
         if (requestCode == PICK_AVATAR) {
-            if (resultCode == RESULT_OK && data != null && data.getData() != null) {
-                Bitmap art = loadAvatar(data.getData());
-                if (art == null) {
-                    Toast.makeText(this, R.string.bot_avatar_failed, Toast.LENGTH_SHORT).show();
-                } else {
-                    pendingAvatar = art;
-                    if (avatarPreview != null) avatarPreview.setArt(art, "?");
-                }
-            }
+            if (newBot != null && newBot.isShowing() && resultCode == RESULT_OK
+                    && data != null && data.getData() != null)
+                newBot.setAvatar(data.getData());
             return;
         }
         if (requestCode != SAVE) return;
@@ -1001,6 +846,7 @@ public final class SelectorActivity extends Activity {
     }
     @Override protected void onStop() {
         ExportFlow.forget(exportState);
+        if(sourceDialog!=null) { sourceDialog.dismiss(); sourceDialog=null; }
         if(partialDialog!=null) { partialDialog.dismiss(); partialDialog=null; }
         if(isFinishing() && ExportFlow.ready()) ExportFlow.cancel(false);
         super.onStop();
@@ -1010,14 +856,36 @@ public final class SelectorActivity extends Activity {
         if (!building) {
             custom=CustomBots.list(this);
             refresh();
+            if(sourceXapk!=null && (sourceDialog==null || !sourceDialog.isShowing())) {
+                if(sourceStep==SourceStep.CHOOSE) outputOptions();
+                else if(sourceStep==SourceStep.ACCESS) {
+                    // A permission change outside this dialog must not trigger installation.
+                    if(getPackageManager().canRequestPackageInstalls()) outputOptions();
+                    else startLocalInstall();
+                }
+            }
         }
+    }
+
+    @Override public Object onRetainNonConfigurationInstance() {
+        return newBot != null && newBot.isShowing() ? newBot.avatar() : null;
+    }
+
+    @Override protected void onDestroy() {
+        if (newBot != null) newBot.dismiss();
+        super.onDestroy();
     }
 
     @Override
     protected void onSaveInstanceState(Bundle b) {
         super.onSaveInstanceState(b);
         b.putInt("section", expanded);
+        b.putString("searchQuery", search.getText().toString());
+        if (newBot != null && newBot.isShowing()) b.putBundle("newBot", newBot.snapshot());
         b.putString("pending", pendingDocument);
-        if(sourceXapk!=null) b.putString("sourceXapk",sourceXapk.toString());
+        if(sourceXapk!=null) {
+            b.putString("sourceXapk",sourceXapk.toString());
+            b.putString("sourceStep",sourceStep.name());
+        }
     }
 }

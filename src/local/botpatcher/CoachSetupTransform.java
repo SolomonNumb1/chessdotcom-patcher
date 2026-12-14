@@ -58,7 +58,7 @@ final class CoachSetupTransform {
                     ||!COACH.equals(((FieldReference)field).getType())
                     ||!(code.get(i-3) instanceof TwoRegisterInstruction)
                     ||((TwoRegisterInstruction)code.get(i-3)).getRegisterA()!=str.getRegisterC())continue;
-            if(anchor!=-1)throw new IOException("ambiguous coach setup renderer");
+            if(anchor!=-1)throw new FeatureOperations.UnsupportedLayout("ambiguous coach setup renderer");
             anchor=i;
         }
         if(anchor<0)return m;
@@ -93,7 +93,7 @@ final class CoachSetupTransform {
                         if(edit!=m)n++;
                     }
                     if(n==0)continue;
-                    if(n!=1||changed!=null||slot!=null)throw new IOException("ambiguous setup hook");
+                    if(n!=1||changed!=null||slot!=null)throw new FeatureOperations.UnsupportedLayout("ambiguous setup hook");
                     changed=new ImmutableClassDef(c.getType(),c.getAccessFlags(),c.getSuperclass(),c.getInterfaces(),
                             c.getSourceFile(),c.getAnnotations(),c.getFields(),members);
                 }

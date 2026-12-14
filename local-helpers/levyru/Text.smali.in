@@ -1,0 +1,82 @@
+.class public final Llocal/levyru/Text;
+.super Ljava/lang/Object;
+
+
+# direct methods
+.method public static select(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    .registers 6
+
+    const-string v0, "Levy_coach"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1a6
+
+    const-string v0, "en-US"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1a6
+
+    if-eqz p2, :cond_1a6
+
+    :try_start_12
+    const-string v0, "SHA-256"
+
+    invoke-static {v0}, Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;
+
+    move-result-object v0
+
+    invoke-virtual {p2}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v1
+
+    sget-object v2, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/security/MessageDigest;->digest([B)[B
+
+    move-result-object v1
+
+    const/4 v2, 0x2
+
+    invoke-static {v1, v2}, Landroid/util/Base64;->encodeToString([BI)Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v0, "HVba9NACHNgwVvWN/mn0jOQ96dhBg9O6Sy8MvfEU0ZE="
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1a6
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    # Pinned Russian translations; populated at build time.
+@RU_CHUNKS@
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+    :try_end_1a4
+    .catch Ljava/lang/Exception; {:try_start_12 .. :try_end_1a4} :catch_1a5
+
+    return-object v0
+
+    :catch_1a5
+    move-exception v0
+
+    :cond_1a6
+    return-object p2
+.end method

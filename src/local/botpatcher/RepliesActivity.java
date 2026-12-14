@@ -45,6 +45,7 @@ public final class RepliesActivity extends Activity {
             Pattern.compile("botchat-(computer|player)_(.+)");
     private static final Pattern VARIANT = Pattern.compile("(\\d{1,3})");
 
+    private final DialogDraft replyDraft = new DialogDraft(this);
     private Palette palette;
     private CustomBots.Bot bot;
     private Dialogue pack;
@@ -158,6 +159,17 @@ public final class RepliesActivity extends Activity {
         setContentView(root);
         palette.window();
         reload();
+        ArrayList<String> draft = replyDraft.restore(state);
+        if (draft != null && draft.size() >= 6 && draft.size() % 2 == 0
+                && (Dialogue.COMPUTER.equals(draft.get(0)) || Dialogue.PLAYER.equals(draft.get(0)))
+                && (catalog.find(draft.get(0), draft.get(1)) != null || EventCatalog.positionKey(draft.get(1)))
+                && draft.get(5).matches("[0-9]{1,4}") && Integer.parseInt(draft.get(5)) <= (draft.size() - 6) / 2)
+            edit(new Configured(draft.get(0), draft.get(1)), null, false, draft);
+    }
+
+    @Override protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        replyDraft.save(state);
     }
 
     private int dp(int px) {
@@ -286,7 +298,8 @@ public final class RepliesActivity extends Activity {
         view.title.setText(eventLabel(value));
         TreeMap<Integer, String> replies = replies(value, false);
         int alternate = replies(value, true).size();
-        view.note.setText(getString(R.string.reply_count, replies.size() + alternate));
+        view.note.setText(getString(R.string.reply_count, replies.size() + alternate)
+                + (EventCatalog.positionKey(value.id) ? "\n" + value.id : ""));
         return view;
     }
 
@@ -315,11 +328,6 @@ public final class RepliesActivity extends Activity {
 
     private final class Picker extends BaseAdapter {
         final List<EventCatalog.Event> shown = new ArrayList<>();
-        final String configuredPrefix;
-
-        Picker() {
-            configuredPrefix = null;
-        }
 
         void filter(String query) {
             String q = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
@@ -368,7 +376,8 @@ public final class RepliesActivity extends Activity {
                 if (value.side.equals(event.side) && value.id.equals(event.id)) already = true;
             title.setText(eventTitle(event.id));
             note.setText(sideName(event.side) + (already
-                    ? "  \u00b7  " + getString(R.string.ux_already) : ""));
+                    ? "  \u00b7  " + getString(R.string.ux_already) : "")
+                    + (event.position ? "\n" + event.id : ""));
             return box;
         }
     }
@@ -423,6 +432,10 @@ public final class RepliesActivity extends Activity {
             Configured value,
             Dialogue.Trigger defaultTrigger,
             boolean fresh) {
+        edit(value, defaultTrigger, fresh, null);
+    }
+
+    private void edit(Configured value, Dialogue.Trigger defaultTrigger, boolean fresh, List<String> draft) {
         TreeMap<Integer, String> existing = replies(value, false);
         TreeMap<Integer, String> alternate = replies(value, true);
         ScrollView scroll = new ScrollView(this);
@@ -443,7 +456,9 @@ public final class RepliesActivity extends Activity {
 
         LinearLayout advanced = column();
         advanced.setVisibility(View.GONE);
-        List<ReplyField> regularRows = replyGroup(content, existing, false, advanced);
+        int split = draft == null ? 0 : 6 + 2 * Integer.parseInt(draft.get(5));
+        List<ReplyField> regularRows = replyGroup(content, existing, false, advanced,
+                draft == null ? null : draft.subList(6, split));
         Button toggle = new Button(this);
         toggle.setText(R.string.ux_advanced);
         palette.button(toggle, 3);
@@ -465,7 +480,13 @@ public final class RepliesActivity extends Activity {
         }
         explanation(advanced, R.string.ux_slot_help);
         explanation(advanced, R.string.ux_alternate_help);
-        List<ReplyField> alternateRows = replyGroup(advanced, alternate, true, advanced);
+        List<ReplyField> alternateRows = replyGroup(advanced, alternate, true, advanced,
+                draft == null ? null : draft.subList(split, draft.size()));
+        if (draft != null) {
+            ply.setText(draft.get(2));
+            tier.setText(draft.get(3));
+            if (Boolean.parseBoolean(draft.get(4))) toggle.performClick();
+        }
 
         AlertDialog dialog =
                 new AlertDialog.Builder(this)
@@ -499,7 +520,27 @@ public final class RepliesActivity extends Activity {
                                                             }).show();
                                         });
                 });
+        replyDraft.watch(dialog, () -> {
+            if (!dialog.isShowing()) return null;
+            ArrayList<String> values = new ArrayList<>();
+            values.add(value.side);
+            values.add(value.id);
+            values.add(ply.getText().toString());
+            values.add(tier.getText().toString());
+            values.add(Boolean.toString(advanced.getVisibility() == View.VISIBLE));
+            values.add(Integer.toString(regularRows.size()));
+            appendRows(values, regularRows);
+            appendRows(values, alternateRows);
+            return values;
+        });
         dialog.show();
+    }
+
+    private static void appendRows(List<String> values, List<ReplyField> rows) {
+        for (ReplyField row : rows) {
+            values.add(row.slot.getText().toString());
+            values.add(row.message.getText().toString());
+        }
     }
 
     private EditText triggerField(LinearLayout parent, int label, int detail) {
@@ -527,13 +568,21 @@ public final class RepliesActivity extends Activity {
     }
 
     private List<ReplyField> replyGroup(LinearLayout parent, TreeMap<Integer, String> saved,
-            boolean alternate, View advanced) {
+            boolean alternate, View advanced, List<String> draft) {
         LinearLayout box = column();
         parent.addView(box);
         List<ReplyField> fields = new ArrayList<>();
-        for (Map.Entry<Integer, String> entry : saved.entrySet())
-            addReply(box, fields, entry.getKey(), entry.getValue(), alternate);
-        if (!alternate && fields.isEmpty()) addReply(box, fields, 1, "", false);
+        if (draft == null) {
+            for (Map.Entry<Integer, String> entry : saved.entrySet())
+                addReply(box, fields, entry.getKey(), entry.getValue(), alternate);
+            if (!alternate && fields.isEmpty()) addReply(box, fields, 1, "", false);
+        } else {
+            // Preserve row order, blanks and even temporarily invalid variant numbers.
+            for (int i = 0; i < draft.size(); i += 2) {
+                addReply(box, fields, 1, draft.get(i + 1), alternate);
+                fields.get(fields.size() - 1).slot.setText(draft.get(i));
+            }
+        }
 
         Button more = new Button(this);
         more.setText(R.string.add_reply);

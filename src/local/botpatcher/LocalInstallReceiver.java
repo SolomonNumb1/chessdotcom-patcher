@@ -9,7 +9,7 @@ public final class LocalInstallReceiver extends BroadcastReceiver {
         if(!LocalInstallSession.ACTION.equals(intent.getAction())) return;
         SharedPreferences prefs=app.getSharedPreferences(LocalInstallSession.STATE,Context.MODE_PRIVATE);
         int session=intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID,-1);
-        if(session<0||session!=prefs.getInt("session",-1)) return;
+        if(!ExportFlow.acceptsInstall(session,prefs.getInt("session",-1))) return;
         int code=intent.getIntExtra(PackageInstaller.EXTRA_STATUS,PackageInstaller.STATUS_FAILURE);
         ExportFlow.Outcome message;
         if(code==PackageInstaller.STATUS_PENDING_USER_ACTION) {

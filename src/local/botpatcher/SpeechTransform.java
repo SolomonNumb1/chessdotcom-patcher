@@ -25,11 +25,18 @@ final class SpeechTransform {
     private static final String BOT=PKG+"Bot;", PERSON=PKG+"Bot$PersonalityBot;", COACH=PKG+"Bot$CoachBot;";
     private static final String OVER="Llocal/botru/Overlay;", STR="Ljava/lang/String;", OBJ="Ljava/lang/Object;", CTX="Landroid/content/Context;";
     private static final Pattern SLOT=Pattern.compile("classes([2-9]|[1-9][0-9])?[.]dex");
+    // The pinned legacy and source-assembled DEX differ only in serialization.
+    private static final String ASSEMBLED_HELPER="56c44aa776ede68c7ac38e5373a536195c5a74e19e18a85e37ee4f5c587981cb";
     private static final String HELPER="4a7991483d40667b7cf822d6c6a97fa5b13dc0d9db4d28c5bca0d82500b2e84a";
     private static final String SPEECH_METHOD="856dab637dc72816feb90cf13454c0da0c5791f296a2ec8f7601eba86f094f65";
     private static final Opcodes API=Opcodes.forApi(28);
     private static IOException bad(String s){return new IOException("incompatible speech: "+s);}
     private static void must(boolean b,String why)throws IOException{if(!b)throw bad(why);}
+    // A changed target shape may omit dialogue. Malformed input, duplicate classes,
+    // a bad helper, output validation and I/O must still fail the entire build.
+    private static void compatible(boolean matches,String reason) throws IOException {
+        if (!matches) throw new AdaptiveFeatures.UnsupportedSpeech(reason);
+    }
     static String hex(byte[] b)throws Exception{
         byte[] h=MessageDigest.getInstance("SHA-256").digest(b);char[] v=new char[64];
         for(int i=0;i<32;i++){v[2*i]=Character.forDigit((h[i]&255)>>>4,16); v[2*i+1]=Character.forDigit(h[i]&15,16);}
@@ -64,7 +71,7 @@ final class SpeechTransform {
                 must(result==null,"multiple cache owners");result=f.getDefiningClass();
             }
         }
-        must(result!=null,"missing cache owner");return result;
+        compatible(result!=null,"missing cache owner");return result;
     }
     private static Method anchor(ClassDef c,boolean speech)throws IOException {
         Method match=null;
@@ -73,7 +80,7 @@ final class SpeechTransform {
                     m.getName().equals("<init>")&&m.getParameterTypes().contains(CTX);
             if(yes){must(match==null&&m.getImplementation()!=null,"nonunique method");match=m;}
         }
-        must(match!=null,"missing method");return match;
+        compatible(match!=null,"missing method");return match;
     }
     private static Method with(Method m,MethodImplementation impl){
         return new ImmutableMethod(m.getDefiningClass(),m.getName(),m.getParameters(),m.getReturnType(),
@@ -101,12 +108,12 @@ final class SpeechTransform {
     }
     private static Method speech(Method m)throws IOException {
         int regs=m.getImplementation().getRegisterCount(),self=regs-2,arg=regs-1;
-        must(self>=3&&arg<=15,"registers");
+        compatible(self>=3&&arg<=15,"registers");
         List<Instruction> a=instructions(m);int branch=0,at=-1;MethodReference username=null;
         for(int i=0;i<a.size();i++){
             Instruction ins=a.get(i);Reference r=ref(ins);
             if(ins.getOpcode()==Opcode.INSTANCE_OF && type(ins).equals(COACH))branch=1;
-            if(ins.getOpcode()==Opcode.INSTANCE_OF && type(ins).equals(PERSON)){must(branch==1,"personality branch");branch=2;}
+            if(ins.getOpcode()==Opcode.INSTANCE_OF && type(ins).equals(PERSON)){compatible(branch==1,"personality branch");branch=2;}
             if(branch==2&&ins.getOpcode()==Opcode.INVOKE_VIRTUAL && r instanceof MethodReference){
                 MethodReference call=(MethodReference)r;
                 if(call.getDefiningClass().equals(BOT)&&call.getParameterTypes().isEmpty()&&call.getReturnType().equals(STR)){
@@ -114,15 +121,15 @@ final class SpeechTransform {
                 }
             }
             if(branch==2 && ins.getOpcode()==Opcode.CHECK_CAST && type(ins).equals(STR)){
-                must(at<0&&i+3<a.size()&&((OneRegisterInstruction)ins).getRegisterA()==arg
+                compatible(at<0&&i+3<a.size()&&((OneRegisterInstruction)ins).getRegisterA()==arg
                         &&a.get(i+1).getOpcode()==Opcode.NEW_INSTANCE&&((OneRegisterInstruction)a.get(i+1)).getRegisterA()==0
                         &&a.get(i+2).getOpcode()==Opcode.INVOKE_DIRECT&&a.get(i+3).getOpcode()==Opcode.RETURN_OBJECT,"return seam");
                 MethodReference wrapper=(MethodReference)ref(a.get(i+2));
-                must(wrapper.getDefiningClass().equals(type(a.get(i+1)))&&signature(wrapper,"<init>","V",OBJ),"result wrapper");
+                compatible(wrapper.getDefiningClass().equals(type(a.get(i+1)))&&signature(wrapper,"<init>","V",OBJ),"result wrapper");
                 at=i+1;
             }
         }
-        must(at>0&&username!=null,"speech seam absent");
+        compatible(at>0&&username!=null,"speech seam absent");
         MutableMethodImplementation mut=new MutableMethodImplementation(m.getImplementation());
         Label next=mut.newLabelForIndex(at);
         BuilderInstruction[] add={
@@ -140,33 +147,33 @@ final class SpeechTransform {
         List<Instruction> a=instructions(m);int at=-1,ctx=-1;int words=0,offset=-1;
         for(CharSequence seq:m.getParameterTypes()){String t=seq.toString();if(t.equals(CTX)){must(offset<0,"duplicate Context parameter");offset=words;}words+=(t.equals("D")||t.equals("J"))?2:1;}
         int self=m.getImplementation().getRegisterCount()-words-1;
-        must(words==2 && self==1 && offset==1 && a.size()==14
+        compatible(words==2 && self==1 && offset==1 && a.size()==14
                 && m.getImplementation().getTryBlocks().isEmpty(),"context constructor shape");
         String[] ops={"const-string","invoke-static","const-string","invoke-static","invoke-direct",
                 "iput-object","iput-object","new-instance","","invoke-direct",
                 "invoke-static","move-result-object","iput-object","return-void"};
-        for(int i=0;i<ops.length;i++) if(i!=8)must(a.get(i).getOpcode().name.equals(ops[i]),"context op sequence");
-        must(a.get(8).getOpcode()==Opcode.CONST_4 || a.get(8).getOpcode()==Opcode.CONST_16 || a.get(8).getOpcode()==Opcode.CONST,"closure tag");
+        for(int i=0;i<ops.length;i++) if(i!=8)compatible(a.get(i).getOpcode().name.equals(ops[i]),"context op sequence");
+        compatible(a.get(8).getOpcode()==Opcode.CONST_4 || a.get(8).getOpcode()==Opcode.CONST_16 || a.get(8).getOpcode()==Opcode.CONST,"closure tag");
         for(int i=0;i<=2;i+=2){
-            must(((StringReference)ref(a.get(i))).getString().equals(i==0?"fileManager":"context")
+            compatible(((StringReference)ref(a.get(i))).getString().equals(i==0?"fileManager":"context")
                     && ((OneRegisterInstruction)a.get(i)).getRegisterA()==0,"parameter guards");
             MethodReference f=(MethodReference)ref(a.get(i+1));
             FiveRegisterInstruction call=(FiveRegisterInstruction)a.get(i+1);
-            must(f.getDefiningClass().equals("Lkotlin/jvm/internal/Intrinsics;")
+            compatible(f.getDefiningClass().equals("Lkotlin/jvm/internal/Intrinsics;")
                     && signature(f,"checkNotNullParameter","V",OBJ,STR)
                     && call.getRegisterCount()==2&&call.getRegisterC()==(i==0?2:3)&&call.getRegisterD()==0,"Kotlin parameter guard");
         }
         MethodReference superInit=(MethodReference)ref(a.get(4)); FiveRegisterInstruction sup=(FiveRegisterInstruction)a.get(4);
-        must(superInit.getDefiningClass().equals(OBJ)&&signature(superInit,"<init>","V")
+        compatible(superInit.getDefiningClass().equals(OBJ)&&signature(superInit,"<init>","V")
                 &&sup.getRegisterC()==self&&sup.getRegisterCount()==1,"context super constructor");
         FieldReference manager=(FieldReference)ref(a.get(5));TwoRegisterInstruction write=(TwoRegisterInstruction)a.get(5);
-        must(manager.getDefiningClass().equals(m.getDefiningClass())
+        compatible(manager.getDefiningClass().equals(m.getDefiningClass())
                 && manager.getType().contentEquals(m.getParameterTypes().get(0))
                 && write.getRegisterA()==2&&write.getRegisterB()==1,"file manager owner");
         MethodReference closure=(MethodReference)ref(a.get(9));
         MethodReference lazy=(MethodReference)ref(a.get(10));
         FieldReference last=(FieldReference)ref(a.get(12));
-        must(closure.getDefiningClass().equals(type(a.get(7)))&&signature(closure,"<init>","V",OBJ,"I")
+        compatible(closure.getDefiningClass().equals(type(a.get(7)))&&signature(closure,"<init>","V",OBJ,"I")
                 &&lazy.getReturnType().equals("Lkotlin/Lazy;")&&lazy.getParameterTypes().size()==1
                 &&"Lkotlin/jvm/functions/Function0;".contentEquals(lazy.getParameterTypes().get(0))
                 &&last.getType().equals("Lkotlin/Lazy;")&&last.getDefiningClass().equals(m.getDefiningClass()),"lazy initializer");
@@ -176,10 +183,10 @@ final class SpeechTransform {
             FieldReference f=(FieldReference)r;
             if(!f.getDefiningClass().equals(m.getDefiningClass())||!f.getType().equals(CTX))continue;
             TwoRegisterInstruction regs=(TwoRegisterInstruction)x;
-            must(at<0 && regs.getRegisterB()==self && regs.getRegisterA()==self+1+offset,"context assignment");
+            compatible(at<0 && regs.getRegisterB()==self && regs.getRegisterA()==self+1+offset,"context assignment");
             at=i+1;ctx=regs.getRegisterA();
         }
-        must(at>0&&offset>=0&&ctx<=15,"context seam absent");
+        compatible(at>0&&offset>=0&&ctx<=15,"context seam absent");
         MutableMethodImplementation mut=new MutableMethodImplementation(m.getImplementation());
         mut.addInstruction(at,invoke(Opcode.INVOKE_STATIC,callee("attach","V",CTX),ctx));
         return with(m,mut);
@@ -221,9 +228,9 @@ final class SpeechTransform {
                     if(signature(call,"<init>","V",STR))bind(3,t);
                 }
             }
-            must(Arrays.equals(seen,new int[]{2,2,1,1}),"incomplete speech type roles");
+            compatible(Arrays.equals(seen,new int[]{2,2,1,1}),"incomplete speech type roles");
             String prefix=actual[1].substring(0,actual[1].length()-1)+"$";
-            for(int i=2;i<4;i++)must(actual[i].startsWith(prefix)
+            for(int i=2;i<4;i++)compatible(actual[i].startsWith(prefix)
                     && actual[i].substring(prefix.length()).matches("[a-z][a-z0-9]{0,5};"),"speech key family");
             for(int i=0;i<4;i++)must(aliases.put(actual[i],CANONICAL[i])==null,"overlapping speech type roles");
             names=new DexRewriter(new RewriterModule(){
@@ -241,16 +248,16 @@ final class SpeechTransform {
         String digest(Method m)throws Exception {return fingerprint(names.getMethodRewriter().rewrite(m));}
         void verify(ClassDef c,int i)throws Exception {
             String[] params= i==0?new String[]{OBJ}:i==1?new String[]{}:i==2?new String[]{STR,STR}:new String[]{STR};
-            must((i<2?OBJ:actual[1]).equals(c.getSuperclass()),"speech role hierarchy");
+            compatible((i<2?OBJ:actual[1]).equals(c.getSuperclass()),"speech role hierarchy");
             int flags=c.getAccessFlags();
-            must((flags&1)!=0&&(i==1?(flags&0x400)!=0:(flags&0x10)!=0),"speech role type flags");
+            compatible((flags&1)!=0&&(i==1?(flags&0x400)!=0:(flags&0x10)!=0),"speech role type flags");
             Method chosen=null;
             for(Method m:c.getDirectMethods())if(signature(m,"<init>","V",params)){
                 must(chosen==null&&m.getImplementation()!=null,"nonunique speech role constructor");chosen=m;
             }
-            must(chosen!=null,"missing speech role constructor");
+            compatible(chosen!=null,"missing speech role constructor");
             String got=digest(chosen);
-            must(ROLE_PROOFS[i].equals(got),"changed speech role constructor");
+            compatible(ROLE_PROOFS[i].equals(got),"changed speech role constructor");
         }
     }
 
@@ -278,10 +285,10 @@ final class SpeechTransform {
                 if(t.equals(SPEECH)){must(p.speechSlot==null,"duplicate speech");p.speechSlot=slot;Method m=anchor(c,true);p.roles=new Roles(m);p.first=p.roles.digest(m);}
             }
         }
-        p.ctxSlot=owners.get(p.ctx);must(p.speechSlot!=null&&p.ctxSlot!=null,"missing speech/store");
+        p.ctxSlot=owners.get(p.ctx);compatible(p.speechSlot!=null&&p.ctxSlot!=null,"missing speech/store");
         Map<String,List<Integer>> checks=new LinkedHashMap<>();
         for(int i=0;i<4;i++){
-            String slot=roleSlots.get(p.roles.actual[i]);must(slot!=null,"missing speech role");
+            String slot=roleSlots.get(p.roles.actual[i]);compatible(slot!=null,"missing speech role");
             List<Integer> ids=checks.get(slot);
             if(ids==null){ids=new ArrayList<>();checks.put(slot,ids);}ids.add(i);
         }
@@ -295,7 +302,7 @@ final class SpeechTransform {
         }
         DexBackedDexFile d=dex(read(z,z.getEntry(p.ctxSlot)));
         for(ClassDef c:d.getClasses())if(c.getType().equals(p.ctx))p.second=fingerprint(anchor(c,false));
-        must(p.second!=null,"context method absent");
+        compatible(p.second!=null,"context method absent");
         return p;
     }
     static String inspect(File apk)throws Exception {
@@ -303,12 +310,13 @@ final class SpeechTransform {
     }
     static Map<String,byte[]> transform(File officialBase,File cacheDir,byte[] helper)throws Exception {
         must(cacheDir.isDirectory(),"missing private work directory");
-        must(helper!=null&&HELPER.equals(hex(helper)),"unrecognized overlay");
+        String helperDigest = helper == null ? null : hex(helper);
+        must(HELPER.equals(helperDigest) || ASSEMBLED_HELPER.equals(helperDigest),"unrecognized overlay");
         DexBackedDexFile hd=dex(helper);must(hd.getClasses().size()==1&&hd.getClasses().iterator().next().getType().equals(OVER),"overlay descriptor");
         Map<String,byte[]> changes=new LinkedHashMap<>();
         try(ZipFile z=new ZipFile(officialBase)){
             Location p=locate(z);
-            must(SPEECH_METHOD.equals(p.first),"unknown speech method");
+            compatible(SPEECH_METHOD.equals(p.first),"unknown speech method");
             Set<String> selectedSlots=new LinkedHashSet<>(Arrays.asList(p.speechSlot,p.ctxSlot));
             Set<ClassDef> tail=new LinkedHashSet<>();
             tail.add(hd.getClasses().iterator().next());

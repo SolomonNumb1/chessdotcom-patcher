@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -9,6 +10,12 @@ import tempfile
 import zipfile
 
 from update_build_inputs import INPUTS, ROOT, verify
+from tools import beta_profile, main_profile
+from tools.build_beta9_helpers import build as build_beta9_helpers
+from tools.build_chat_helper import build as build_chat_helper
+from tools.build_levy_helper import build as build_levy_helper
+from tools.build_local_helpers import stage as stage_local_helpers
+from tools.build_fan_catalog import build as build_fan_catalog, compile_registry
 
 
 def run(*args, capture=False):
@@ -69,6 +76,29 @@ def main():
             shutil.copyfile(file, assets / "oss-licenses" / file.name)
         dexlib, apksig = work / "speech-dexlib.jar", work / "apksig.jar"
         run(sys.executable, ROOT / "prepare_dexlib.py", required(Path(jadx)), dexlib)
+        # Merge our source-built class into both temporary profiles; verify the other classes.
+        registry = compile_registry(jdk("java"), jdk("javac"), d8, android, work)
+        build_fan_catalog(jdk("java"), jadx, work, assets, stage=True, registry=registry)
+        stage_local_helpers(jdk("java"), jadx, work, assets)
+        beta_stock = os.getenv("BETA_STOCK_XAPK")
+        rebuilt_beta = None
+        if beta_stock:
+            output = work / "source-classes9.dex"
+            run(sys.executable, ROOT / "tests/beta-slot9/rebuild.py", required(Path(beta_stock)), "--out", output)
+            rebuilt_beta = output.read_bytes()
+        beta_profile.stage(work, assets, rebuilt_beta)
+        beta_helpers = build_beta9_helpers(jdk("java"), jadx, work, work / "FanCatalog.dex", registry)
+        shutil.copyfile(beta_helpers, assets / "beta9-helpers.dex")
+        main_profile.stage(work, assets)
+        shutil.copyfile(work / "FanCatalog.dex", assets / "fan-280171-helper.dex")
+        mittens = (work / "helper-dex/Mittens.dex").read_bytes()
+        if len(mittens) != 47204 or hashlib.sha256(mittens).hexdigest() != "8244881b59a1db37cdc760ccca320a4957789af991b84514c028fef26a659905":
+            raise ValueError("Unexpected assembled Mittens helper")
+        (assets / "mittens-280171-helper.dex").write_bytes(mittens)
+        levy = build_levy_helper(jdk("java"), jadx, work)
+        shutil.copyfile(levy, assets / "levy-280171-helper.dex")
+        chat = build_chat_helper(jdk("java"), jadx, work)
+        shutil.copyfile(chat, assets / "gotham-280171-helper.dex")
         with zipfile.ZipFile(signer) as sdk_jar, zipfile.ZipFile(apksig, "w") as subset:
             for name in sdk_jar.namelist():
                 if name.startswith("com/android/apksig/") and name.endswith(".class"):
@@ -127,6 +157,16 @@ def main():
             portraits = {"assets/avatars/" + p.name for p in (assets / "avatars").glob("*.png")}
             if not expected <= names or {n for n in names if n.startswith("assets/avatars/") and n.endswith(".png")} != portraits:
                 raise RuntimeError("APK is missing build inputs")
+            for profile in (main_profile.PACK, main_profile.RECEIPT,
+                            beta_profile.PACK, beta_profile.RECEIPT, "levy-280171-helper.dex", "gotham-280171-helper.dex",
+                            "beta9-helpers.dex",
+                            "fan-280171-helper.dex", "mittens-280171-helper.dex", bundle):
+                if archive.read("assets/" + profile) != (assets / profile).read_bytes():
+                    raise RuntimeError("APK profile does not match the verified FanCatalog build")
+            main_profile.verify_profile(archive.read("assets/" + main_profile.PACK),
+                                        archive.read("assets/" + main_profile.RECEIPT))
+            beta_profile.verify_profile(archive.read("assets/" + beta_profile.PACK),
+                                        archive.read("assets/" + beta_profile.RECEIPT))
         info = run(aapt, "dump", "badging", apk, capture=True)
         for line in info.splitlines():
             if line.startswith(("package:", "locales:")):

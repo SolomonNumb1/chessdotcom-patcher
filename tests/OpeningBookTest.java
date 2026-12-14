@@ -32,6 +32,20 @@ public final class OpeningBookTest {
         check(initial(white).get(796) == 1, "uniform");
         byte[] black = OpeningBook.fromPgn(PGN, OpeningBook.BLACK, 2, false);
         check(initial(black).isEmpty(), "black-only excludes first white move");
+        try {
+            OpeningBook.fromPgn("\ufeff% ignored long comment\r\n1. e4 e5\r2. e6 *", 0, 12, false);
+            throw new AssertionError("invalid PGN after escape line");
+        } catch (IOException expected) {
+            check(expected.getMessage().contains("line 3:"), "error line after escape line");
+        }
+        rejects(() -> OpeningBook.fromPgn("1. e4# e5 *", 0, 12, false));
+        rejects(() -> OpeningBook.fromPgn("1. e4+!? e5 *", 0, 12, false));
+        rejects(() -> OpeningBook.fromPgn("1. e4 d5 2. Bb5# *", 0, 12, false));
+        check(OpeningBook.records(OpeningBook.fromPgn("1. e4 d5 2. Bb5+! c6 *", 0, 12, false)) == 4,
+                "legal check and its block");
+        check(OpeningBook.records(OpeningBook.fromPgn("% escape line\n1. f3 e5 2. g4 Qh4#! 0-1", 0, 12, false)) == 4,
+                "valid mate");
+        rejects(() -> OpeningBook.fromPgn("[FEN \"4k3/8/8/4P3/8/8/8/4K3 w - d6 0 1\"]\n1. e6 *", 0, 12, false));
         rejects(() -> OpeningBook.fromPgn("1. e5 *", OpeningBook.BOTH, 12, false));
         rejects(() -> OpeningBook.fromPgn("1. e4 (1. d4", OpeningBook.BOTH, 12, false));
         rejects(() -> OpeningBook.fromPgn("1. e4 *", OpeningBook.BLACK, 12, false));

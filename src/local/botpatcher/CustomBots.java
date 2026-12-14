@@ -13,7 +13,6 @@ import android.net.Uri;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -54,7 +53,7 @@ import org.json.JSONObject;
 final class CustomBots {
     static final int SIZE = 384;
     static final int MAX_BOTS = 32;
-    static final int MIN_RATING = 200, MAX_RATING = 3200;
+    static final int MIN_RATING = BotFormValidator.MIN_RATING, MAX_RATING = BotFormValidator.MAX_RATING;
     static final int DEFAULT_RATING = 1500;
     static final int MAX_REPLIES = 20;
     static final int MAX_LOCALES = 24;
@@ -153,10 +152,9 @@ final class CustomBots {
 
     static List<Bot> list(Context c) {
         List<Bot> out = new ArrayList<>();
-        File[] dirs = root(c).listFiles();
+        File[] dirs = ProfileStorage.profileDirectories(root(c));
         if (dirs == null) return out;
         for (File dir : dirs) {
-            if (!dir.isDirectory()) continue;
             try {
                 out.add(load(c, dir));
             } catch (Exception ignored) {
@@ -184,7 +182,8 @@ final class CustomBots {
         }
     }
 
-    private static Bot load(Context c, File dir) throws Exception {
+    private static synchronized Bot load(Context c, File dir) throws Exception {
+        new BotProfileFiles(dir).recover();
         JSONObject o =
                 new JSONObject(
                         new String(
@@ -323,6 +322,31 @@ final class CustomBots {
         save(bot, new File(root(c), bot.slug));
     }
 
+    // Reload under the same lock as selectBook. The form does not own dialogue,
+    // extra locales, enablement or book choices, which may have changed separately.
+    static synchronized Bot saveEditor(Context c, String slug, BotFormValidator.Values values,
+            Bitmap avatar, byte[] png) throws IOException {
+        Bot updated = find(c, slug);
+        if (updated == null) throw new IOException("bot not found");
+        updated.texts.put(EN, new Text(values.name, values.aboutEn));
+        updated.texts.put(RU, new Text(values.ruName, values.aboutRu));
+        updated.rating = values.rating;
+        updated.skillOverride = values.skill;
+        updated.style = values.style;
+        updated.adapt = values.adapt;
+        updated.fenAsWhite = values.white;
+        updated.fenAsBlack = values.black;
+        updated.ratingText = values.label;
+        updated.countryCode = values.country;
+        if (avatar != null) {
+            if (png == null) throw new IOException("missing avatar data");
+            updated.art = avatar;
+            updated.png = png;
+        }
+        save(updated, new File(root(c), slug), avatar != null);
+        return updated;
+    }
+
     static synchronized void selectBook(Context c, String slug, String book) throws IOException {
         Bot saved = find(c, slug);
         if (saved == null) throw new IOException("bot not found");
@@ -342,8 +366,7 @@ final class CustomBots {
                 && !OpeningBooks.presentIn(dir.getParentFile().getParentFile(), bot.book))
             throw new IOException("opening book not found");
         if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("storage");
-        write(new File(dir, "spec.json"), encodeBot(bot));
-        if (saveImage && bot.png != null) write(new File(dir, "avatar.png"), bot.png);
+        new BotProfileFiles(dir).save(encodeBot(bot), saveImage ? bot.png : null);
     }
 
     private static byte[] encodeBot(Bot bot) throws IOException {
@@ -459,27 +482,43 @@ final class CustomBots {
             if (bot.art == null) throw new IOException("invalid avatar");
             bot.png = picture;
 
-            if (customBook) {
-                String title = StandardCharsets.UTF_8.newDecoder()
-                        .decode(java.nio.ByteBuffer.wrap(files.get(BotArchive.BOOK_NAME))).toString();
-                byte[] bin = files.get(BotArchive.BOOK), sourceBytes = files.get(BotArchive.SOURCE);
-                OpeningBooks.Source source = sourceBytes == null ? null : OpeningBooks.parseSource(sourceBytes);
-                if (source != null && !java.util.Arrays.equals(bin,
-                        OpeningBook.fromPgn(source.pgn, source.side, source.plies, source.uniform)))
-                    throw new IOException("opening book and source do not match");
-                bot.book = OpeningBooks.save(c, title, bin, source).id;
-            }
             File root = root(c);
             if (!root.isDirectory() && !root.mkdirs()) throw new IOException("storage");
             File dir = new File(root, slug);
+            if (dir.exists()) throw new IOException("bot already exists");
             File stage = new File(root, ".import-" + uuid);
             if (!stage.mkdir()) throw new IOException("import staging");
             try {
-                save(bot, stage);
-                if (dir.exists() || !stage.renameTo(dir)) throw new IOException("could not finish importing");
+                if (customBook) {
+                    String title = StandardCharsets.UTF_8.newDecoder()
+                            .decode(java.nio.ByteBuffer.wrap(files.get(BotArchive.BOOK_NAME))).toString();
+                    byte[] bin = files.get(BotArchive.BOOK), sourceBytes = files.get(BotArchive.SOURCE);
+                    OpeningBooks.Source source = sourceBytes == null ? null : OpeningBooks.parseSource(sourceBytes);
+                    if (source != null && !java.util.Arrays.equals(bin,
+                            OpeningBook.fromPgn(source.pgn, source.side, source.plies, source.uniform)))
+                        throw new IOException("opening book and source do not match");
+                    // importBot holds CustomBots.class. Keep the same bots -> books lock
+                    // order as deleteUnused so no concurrent save can adopt this new book.
+                    synchronized (OpeningBooks.class) {
+                        OpeningBooks.Entry importedBook = OpeningBooks.save(c, title, bin, source);
+                        bot.book = importedBook.id;
+                        try {
+                            publishImport(bot, stage, dir);
+                        } catch (IOException | RuntimeException failure) {
+                            if (importedBook.created) {
+                                try { OpeningBooks.deleteUnused(c, importedBook.id); }
+                                catch (IOException | RuntimeException rollback) { failure.addSuppressed(rollback); }
+                            }
+                            throw failure;
+                        }
+                    }
+                } else {
+                    publishImport(bot, stage, dir);
+                }
             } finally {
                 if (stage.isDirectory()) {
-                    for (String part : new String[] {"spec.json", "avatar.png", "spec.json.tmp", "avatar.png.tmp"})
+                    for (String part : new String[] {"spec.json", "avatar.png", "spec.json.tmp", "avatar.png.tmp",
+                            ".spec.next", ".avatar.next", ".avatar.previous", ".avatar.absent"})
                         new File(stage, part).delete();
                     stage.delete();
                 }
@@ -492,16 +531,20 @@ final class CustomBots {
         }
     }
 
+    private static void publishImport(Bot bot, File stage, File dir) throws IOException {
+        save(bot, stage);
+        if (dir.exists() || !stage.renameTo(dir)) throw new IOException("could not finish importing");
+    }
+
     // Unlike list(), do not silently skip disabled bots or a spec with a broken avatar.
     // Fail closed on unreadable profiles, since their references cannot be ruled out.
     static synchronized java.util.Set<String> usedBooks(Context c) throws IOException {
         java.util.Set<String> used = new java.util.HashSet<>();
         File directory = root(c);
         if (!directory.exists()) return used;
-        File[] dirs = directory.listFiles();
+        File[] dirs = ProfileStorage.profileDirectories(directory);
         if (dirs == null) throw new IOException("cannot list bot profiles");
         for (File dir : dirs) {
-            if (!dir.isDirectory()) continue;
             byte[] data = read(new File(dir, "spec.json"), MAX_SPEC_BYTES);
             try {
                 JSONObject spec = new JSONObject(StandardCharsets.UTF_8.newDecoder()
@@ -791,16 +834,6 @@ final class CustomBots {
                 out.write(buffer, 0, n);
             }
             return out.toByteArray();
-        }
-    }
-
-    private static void write(File file, byte[] data) throws IOException {
-        File temp = new File(file.getParentFile(), file.getName() + ".tmp");
-        try (FileOutputStream out = new FileOutputStream(temp)) {
-            out.write(data);
-        }
-        if (!temp.renameTo(file)) {
-            if (!file.delete() || !temp.renameTo(file)) throw new IOException("write");
         }
     }
 }

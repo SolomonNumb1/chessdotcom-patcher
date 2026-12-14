@@ -56,7 +56,9 @@ public final class OpeningBook {
                 || side < BOTH || side > BLACK) throw new IOException("invalid PGN or book limits");
         TreeMap<Long, TreeMap<Integer, Integer>> entries = new TreeMap<>(Long::compareUnsigned);
         ArrayDeque<Frame> branches = new ArrayDeque<>();
-        Matcher words = TOKENS.matcher(pgn.replace("\ufeff", ""));
+        pgn = pgn.replace("\ufeff", "").replace("\r\n", "\n").replace('\r', '\n')
+                .replaceAll("(?m)^%[^\\r\\n]*", "");
+        Matcher words = TOKENS.matcher(pgn);
         Board gameStart = new Board(START), board = gameStart, before = null;
         int depth = 0, count = 0;
         while (words.find()) {
@@ -112,8 +114,17 @@ public final class OpeningBook {
             if (tok.length() > 80) throw new IOException("invalid long PGN token");
             if ("e.p.".equalsIgnoreCase(tok)) continue;
             Move move;
+            Board next;
             try {
                 move = board.parse(tok);
+                next = board.play(move);
+                String annotated = tok.replaceFirst("[!?]+$", "");
+                if (annotated.endsWith("+") || annotated.endsWith("#")) {
+                    if (!next.inCheck(next.white))
+                        throw new IllegalArgumentException("false check marker");
+                    if (annotated.endsWith("#") && next.hasCheckEscape())
+                        throw new IllegalArgumentException("false mate marker");
+                }
             } catch (IllegalArgumentException ex) {
                 int line = 1;
                 for (int i = 0; i < words.start() && i < pgn.length(); i++) if (pgn.charAt(i) == '\n') line++;
@@ -128,7 +139,7 @@ public final class OpeningBook {
                 moves.put(mv, uniform ? 1 : Math.min(65535, moves.getOrDefault(mv, 0) + 1));
             }
             before = board;
-            board = board.play(move);
+            board = next;
             depth++;
         }
         if (!branches.isEmpty()) throw new IOException("unclosed PGN variation");
@@ -265,6 +276,32 @@ public final class OpeningBook {
             int flags = rights & ~((type == 'k' ? white ? 3 : 12 : 0)
                     | cornerFlag(m.from) | cornerFlag(m.to));
             return new Board(next, !white, flags, newEp);
+        }
+
+        // Only called while in check, so castling cannot be an escape. A pawn promotion
+        // blocks the same squares for our king regardless of the promoted piece.
+        boolean hasCheckEscape() {
+            int step = white ? 1 : -1;
+            for (int from = 0; from < 64; from++) {
+                char piece = squares[from];
+                if (piece == 0 || Character.isUpperCase(piece) != white) continue;
+                for (int to = 0; to < 64; to++) {
+                    char target = squares[to];
+                    if (target != 0 && (Character.isUpperCase(target) == white
+                            || Character.toUpperCase(target) == 'K')) continue;
+                    if (Character.toUpperCase(piece) == 'P') {
+                        int df = Math.abs(to % 8 - from % 8);
+                        int dr = to / 8 - from / 8;
+                        if (df == 0) {
+                            if (target != 0 || (dr != step && (dr != step * 2
+                                    || from / 8 != (white ? 1 : 6) || squares[from + 8 * step] != 0)))
+                                continue;
+                        } else if (df != 1 || dr != step || (target == 0 && to != ep)) continue;
+                    } else if (!reaches(from, to)) continue;
+                    if (!play(new Move(from, to, ' ', false)).inCheck(white)) return true;
+                }
+            }
+            return false;
         }
 
         boolean inCheck(boolean who) {

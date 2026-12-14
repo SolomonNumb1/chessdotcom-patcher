@@ -14,10 +14,15 @@ public final class CoachForwardAcceptance {
         File[] source={new File(root,"com.chess.apk"),new File(root,"config.arm64_v8a.apk"),new File(root,"config.xxhdpi.apk")};
         if(XapkInput.extract(new FileInputStream(args[1]),root,source)!=280179) throw new AssertionError("wrong archive");
         OnDeviceBuilder.verifyVendor(source);
+        if(!BetaProfile.matches(280179,source)) throw new AssertionError("unverified beta");
         if(!OnDeviceBuilder.sameCoachEngine(source[1])) throw new AssertionError("changed engine");
-        Map<String,byte[]> code=BetaProfile.replacements(new FileInputStream(args[2]));
+        Map<String,byte[]> code=BetaFixture.load(args[2], source[0]);
+        Set<String> expected = new HashSet<>();
         try(ZipFile coach=new ZipFile(args[3])) {
             byte[] helper=coach.getInputStream(coach.getEntry("classes16.dex")).readAllBytes();
+            for (var c : new DexBackedDexFile(null, helper).getClasses()) expected.add(c.getType());
+            if (!expected.containsAll(List.of("Llocal/chesscoach/LocalCoach;", "Llocal/chesscoach/StockCoachRu;")))
+                throw new AssertionError("missing coach entry point or Russian helper");
             CoachCardTransform.apply(source[0],code,helper);
             for(Enumeration<? extends ZipEntry> it=coach.entries();it.hasMoreElements();) {
                 ZipEntry e=it.nextElement();
@@ -50,7 +55,7 @@ public final class CoachForwardAcceptance {
                     }
             }
         }
-        if(!req||relevant.size()!=2||hooks.getOrDefault("cards",0)!=4
+        if(!req||!relevant.equals(expected)||hooks.getOrDefault("cards",0)!=4
             ||hooks.getOrDefault("speech",0)!=3||hooks.getOrDefault("serviceId",0)<6) throw new AssertionError(hooks);
         System.out.println("Verified 280179 combined hooks: "+hooks);
         KeyStore ks=KeyStore.getInstance("PKCS12");

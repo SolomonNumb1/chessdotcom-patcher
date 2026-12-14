@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.regex.Pattern;
+import local.botpatcher.SelectorModel.Item;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -17,26 +18,6 @@ import org.json.JSONObject;
 final class Catalogs {
     static final int CAP = 512 * 1024;
     private static final Pattern ID = Pattern.compile("[A-Za-z0-9][A-Za-z0-9._-]{0,80}");
-
-    static final class Item {
-        final String id, en, ru;
-        final Set<Long> builds;
-
-        Item(String id, String en, String ru, Set<Long> builds) {
-            this.id = id;
-            this.en = en;
-            this.ru = ru;
-            this.builds = builds;
-        }
-
-        String title(Locale lang) {
-            return "ru".equals(lang.getLanguage()) ? ru : en;
-        }
-
-        boolean supports(long build) {
-            return builds.contains(build);
-        }
-    }
 
     static String read(InputStream is) throws IOException {
         try (InputStream input = is;

@@ -128,13 +128,7 @@ final class CoachMedia {
         retain(name);
         File dest=file(c,name), parent=dest.getParentFile();
         if(!parent.isDirectory()&&!parent.mkdirs()) throw new IOException("media directory");
-        if(!dest.isFile()) {
-            File tmp=File.createTempFile("coach-media-",".tmp",parent);
-            try {
-                try(FileOutputStream out=new FileOutputStream(tmp)){out.write(content);out.getFD().sync();}
-                if(!tmp.renameTo(dest)&&!dest.isFile()) throw new IOException("save media");
-            } finally { if(tmp.exists())tmp.delete(); }
-        }
+        ProfileStorage.storeMedia(dest,content);
         return name;
     }
     static byte[] verified(Context c,String name) throws Exception {

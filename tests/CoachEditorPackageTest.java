@@ -14,8 +14,9 @@ public final class CoachEditorPackageTest {
         File[] source={new File(root,"com.chess.apk"),new File(root,"config.arm64_v8a.apk"),new File(root,"config.xxhdpi.apk")};
         if(XapkInput.extract(new FileInputStream(args[1]),root,source)!=280179) throw new AssertionError("wrong archive");
         OnDeviceBuilder.verifyVendor(source);
+        if(!BetaProfile.matches(280179,source)) throw new AssertionError("unverified beta");
         if(!OnDeviceBuilder.sameCoachEngine(source[1])) throw new AssertionError("changed engine");
-        Map<String,byte[]> code=BetaProfile.replacements(new FileInputStream(args[2]));
+        Map<String,byte[]> code=BetaFixture.load(args[2], source[0]);
         try(ZipFile coach=new ZipFile(args[3])) {
             byte[] helper=coach.getInputStream(coach.getEntry("classes16.dex")).readAllBytes();
             CoachCardTransform.apply(source[0],code,helper);

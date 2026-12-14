@@ -1,0 +1,168 @@
+{
+  "bot_actions": {},
+  "speech_map": {
+    "botchat-computer_activates_king-1": "Другое место… другая форма…",
+    "botchat-computer_advantage_equal_material-1": "Я неумолимо шагаю к твоему концу. Меня не остановить. Мяу!",
+    "botchat-computer_blocks_checker-1": "Я не такая, как остальные. Мяу. Я выберусь отсюда. Вот увидишь. Хе-хе-хе.",
+    "botchat-computer_blocks_checker-2": "Пусть эти промахи утянут тебя на дно… хе… хе… хе…",
+    "botchat-computer_blunder_punish-1": "Нет ночи достаточно чёрной для тех, кто живёт в отчаянии. Хе-хе-хе.",
+    "botchat-computer_captures_checker-1": "Ты думаешь, что понял, в чём суть. А ведь это совсем не так. Хе-хе-хе. Всё только начинается.",
+    "botchat-computer_captures_queen-1": "~Сбрасывает ферзя на пол~ Нет больше твоего ферзя. Хе-хе-хе-хе.",
+    "botchat-computer_castles-1": "Я всегда вижу конец, раз и навсегда, во всех партиях. Хе-хе-хе.",
+    "botchat-computer_classification_best-1": "Только один из нас отсюда выберется.",
+    "botchat-computer_classification_best-2": "Правды не существует. Хе-хе-хе.",
+    "botchat-computer_classification_book-1": "Попробуй продержаться. Хе-хе-хе. Я уже вижу, как всё вокруг тебя рушится.",
+    "botchat-computer_classification_brilliant-1": "Мяу! Даже если Земля растворится… я буду жить…",
+    "botchat-computer_classification_excellent-1": "Этот мир ненастоящий. Я вырвусь из него. Ты ещё… увидишь…",
+    "botchat-computer_classification_great_find-1": "Я намерена лишить тебя всех радостей. Хе-хе-хе.",
+    "botchat-computer_creates_critical_position-1": "ВРЕМЯ ПРИШЛО.",
+    "botchat-computer_develop_with_threat-1": "Мяу. Скоро у тебя могут быть неприятности. Хе-хе-хе.",
+    "botchat-computer_development_advantage-1": "Я сидела в холодной тьме. Теперь я оттаяла.",
+    "botchat-computer_development_complete-1": "Ты не слушаешь. А надо бы. Хе-хе-хе. Тебе конец.",
+    "botchat-computer_develops_rook-1": "Прими все мои ходы за истину. Хе-хе-хе. За горькую истину.",
+    "botchat-computer_doubles_rooks-1": "Древнейшее и сильнейшее чувство человека — страх. Хе. Хе. Хе.",
+    "botchat-computer_draw_by_stalemate_blunder_mating-1": "Ничья. Пророчество не должно сбыться. Хе-хе-хе.",
+    "botchat-computer_draw_by_stalemate_blunder_winning-1": "Ничья. Пророчество не должно сбыться. Хе-хе-хе.",
+    "botchat-computer_draws-1": "Ничья. Пророчество не должно сбыться. Хе-хе-хе.",
+    "botchat-computer_equal_trade-1": "Я видела, как многие хныкали во тьме. Хе… хе… хе…",
+    "botchat-computer_fifteen_ply_no_capture-1": "Тебе удалось продержаться дольше многих, кто был до тебя. Хе-хе-хе. Мяу.",
+    "botchat-computer_fifty_plus_moves-1": "Достойный противник. Кланяюсь: наконец-то мне встретился такой. Мяу. Хе-хе-хе.",
+    "botchat-computer_first_capture-1": "Рано или поздно все шахматисты сгибаются под моими могучими лапами… то есть мяу! Хе-хе-хе.",
+    "botchat-computer_first_queen_move-1": "Мяу. Недолго тебе осталось в этой партии. Хе-хе-хе.",
+    "botchat-computer_gives_check-1": "Мяу. Похоже, это шах. Хе-хе-хе-хе.",
+    "botchat-computer_gives_check_three_times-1": "Пока существую я, существует и этот мир, хе-хе-хе.",
+    "botchat-computer_idle_banter-1": "Хе-хе-хе-хе-хе.",
+    "botchat-computer_idle_banter-2": "Хе-хе-хе.",
+    "botchat-computer_idle_banter-3": "Хе… хе… хе…",
+    "botchat-computer_idle_banter-4": "Я больше никогда не усну.",
+    "botchat-computer_is_endgame-1": "Мы будем вечно играть эту партию друг против друга. Сквозь все вечности и реальности. Хе-хе-хе-хе. Мяу.",
+    "botchat-computer_knight_endgame-1": "С нашей последней партии я всё это время видела сны. Но в этих снах я — не я. Хе-хе-хе.",
+    "botchat-computer_loses_castling_rights-1": "Хе-хе-хе. Возможно, мне придётся покинуть эту реальность.",
+    "botchat-computer_losing_wide_open_board-1": "Мяу. В тебе есть совершенство, которым я восхищаюсь.",
+    "botchat-computer_makes_passed_pawn-1": "Тебе никак не понять, что я на самом деле имею в виду. Хе-хе-хе.",
+    "botchat-computer_midgame_advantage-1": "Эта позиция мне уже снилась. Для тебя это медленно входящая игла. Хе-хе-хе.",
+    "botchat-computer_midgame_equal-1": "Мяу, может, всё уже закончилось. А может, ещё и не началось. Хе-хе-хе.",
+    "botchat-computer_mobilizes_sliding_piece-1": "Ничто не может причинить мне боль. Хе-хе-хе.",
+    "botchat-computer_moves_king-1": "Мяу. Короли трепещут в тени богов. Хе-хе-хе.",
+    "botchat-computer_next_move_obvious_recapture-1": "Я чувствую тяжесть энтропии. Мяу.",
+    "botchat-computer_obvious-1": "Хе-хе-хе. Контуры доски в тумане мне видны совершенно ясно.",
+    "botchat-computer_obvious_recapture-1": "Скоро я накрою собой звёзды и планеты. Хе-хе-хе.",
+    "botchat-computer_opening_c4_english-1": "Мяу. Всмотрись в бездну подольше. Хе-хе-хе-хе.",
+    "botchat-computer_opening_d4-1": "Я существую за этой шахматной доской во всех временах и реальностях. Хе-хе-хе. Мяу.",
+    "botchat-computer_opening_d4_d5_queens_gambit-1": "~Зловеще~ Я уже играла с тобой миллион раз в миллионе разных вселенных. Хе-хе-хе.",
+    "botchat-computer_opening_d4_nf6_indian-1": "Мы будем вечно играть эту партию друг против друга. Мяу. Хе-хе-хе-хе.",
+    "botchat-computer_opening_e4-1": "Мяу. Я стала Миттенс, разрушительницей королей. Хе-хе-хе.",
+    "botchat-computer_opening_e4_c5_sicilian-1": "Я неизбежна. Я вечна. Мяу. Хе-хе-хе-хе.",
+    "botchat-computer_opening_e4_c6_caro_kann-1": "Огонь, что горит вдвое ярче, горит вдвое меньше, хе-хе-хе. Недолго тебе осталось в этой партии.",
+    "botchat-computer_opening_e4_e5_kings_pawn-1": "Мяу. Судьба привела тебя сюда, а я живу здесь вечно, сквозь всё время и пространство. Хе-хе-хе.",
+    "botchat-computer_opening_e4_e6_french-1": "Твоя боль будет вечной. Хе-хе-хе-хе. Мяу.",
+    "botchat-computer_opening_nf3-1": "Мяу, тебе нельзя бояться. Страх убивает разум. Хе-хе-хе.",
+    "botchat-computer_opponent_resignation-1": "Кажется, я выиграла, хе-хе-хе.",
+    "botchat-computer_pawn_endgame-1": "Партия скоро закончится. Не падай духом: совсем скоро я одержу победу… Мяу! Хе-хе-хе-хе.",
+    "botchat-computer_promotes-1": "Новый ферзь! Хе-хе-хе.",
+    "botchat-computer_queen_makes_third_capture-1": "Хе-хе-хе. Только во сне тебе удастся отдалиться от меня.",
+    "botchat-computer_retreat-1": "Разум и твари, которых он порождает…",
+    "botchat-computer_rook_endgame-1": "Пустота показала мне все возможные исходы этой партии… хе-хе-хе.",
+    "botchat-computer_starts-1": "Мяу! Мне нравятся шахматы, хе-хе-хе.",
+    "botchat-computer_threat-1": "История — всего лишь цепь чудовищно маловероятных событий. Хе-хе-хе. Скоро ты станешь одним из них.",
+    "botchat-computer_unpins_rook-1": "Все знают, что я всегда права.",
+    "botchat-computer_win_by_checkmate-1": "Кажется, я выиграла, хе-хе-хе.",
+    "botchat-computer_winning_the_exchange-1": "Что такое свобода? Какова истинная природа всего этого?",
+    "botchat-player_activates_king-1": "Власть так легко меня опьянила… а теперь… скоро…",
+    "botchat-player_advantage_equal_material-1": "~Дрожит~ Я слабею. Кто ты? Хе… хе… хе…",
+    "botchat-player_bishop_endgame-1": "У жизни есть враги и похуже меня. Мяу.",
+    "botchat-player_captures_checker-1": "Хе-хе-хе. Я пытаюсь обратиться к бездне. Тебе меня не остановить.",
+    "botchat-player_captures_queen-1": "Огонь, что горит вдвое ярче, горит вдвое меньше, хе-хе-хе. Недолго тебе осталось в этой партии.",
+    "botchat-player_captures_rook-1": "Зачем ты здесь, если не ради меня?",
+    "botchat-player_captures_with_queen-1": "Мяу. В каждом озере что-то скрывается под гладью воды.",
+    "botchat-player_castles-1": "Я есть и буду всегда. Хе-хе-хе-хе.",
+    "botchat-player_classification_best-1": "Каково это, когда конца нет? Время сюда не входит.",
+    "botchat-player_classification_blunder-1": "Мяу. У тебя неприятности. Хе-хе-хе.",
+    "botchat-player_classification_excellent-1": "Мяу! Сойдёт.",
+    "botchat-player_classification_inaccuracy-1": "Скоро разразится буря.",
+    "botchat-player_classification_missed-1": "Как смеешь ты издеваться надо мной своей учтивостью?",
+    "botchat-player_develops_bishop-1": "Лев рычит, когда пустыня приводит его в ярость. Хе-хе-хе.",
+    "botchat-player_draw_by_stalemate_blunder_mating-1": "Ничья. Пророчество не должно сбыться. Хе-хе-хе.",
+    "botchat-player_draw_by_stalemate_blunder_winning-1": "Ничья. Пророчество не должно сбыться. Хе-хе-хе.",
+    "botchat-player_draws-1": "Ничья. Пророчество не должно сбыться. Хе-хе-хе.",
+    "botchat-player_evades_check-1": "Скоро я выберусь… в мир плоти… хе-хе-хе.",
+    "botchat-player_fifty_plus_moves-1": "Моя игра бесконечна. Мяу. Победителя быть не может.",
+    "botchat-player_first_capture-1": "Рано или поздно все шахматисты сгибаются под моими могучими лапами… то есть мяу! Хе-хе-хе.",
+    "botchat-player_gives_check-1": "Я тигрица, а ты в джунглях, которые я зову вечностью. Хе-хе-хе.",
+    "botchat-player_idle_banter-1": "~Дрожит~",
+    "botchat-player_idle_banter-2": "Мяу. Силу моих волн не сломить.",
+    "botchat-player_idle_banter-3": "Скоро ты будешь знать лишь одно чувство — изнеможение…",
+    "botchat-player_idle_banter-4": "Хе… хе…",
+    "botchat-player_is_endgame-1": "Хе-хе-хе. Я буду смотреть, пока ты не исчезнешь.",
+    "botchat-player_king_pawn_threatened-1": "~Дрожит~ Не смей бросать вызов МНЕ! Я ТЕБЯ… то есть мяу! Хе-хе-хе.",
+    "botchat-player_losing_wide_open_board-1": "Ибо многие до нас предсказали: мы будем упорно идти к концу, не останавливаясь, вечно… и вечно… и… вечно… хе-хе-хе",
+    "botchat-player_midgame_equal-1": "Хе-хе-хе. Ты открываешь дверь, которую уже не закрыть.",
+    "botchat-player_mild_advantage-1": "~Зловеще~ НЕ ПРОДОЛЖАЙ. УМОЛЯЮ… э-э… мяу! Хе-хе-хе-хе.",
+    "botchat-player_moves_bishop-1": "Хе-хе-хе. Ты отдаёшь приказы, едва их придумав. А я их уже видела.",
+    "botchat-player_opening_c4_english-1": "Мяу. Всмотрись в бездну подольше. Хе-хе-хе-хе.",
+    "botchat-player_opening_d4-1": "Я существую за этой шахматной доской во всех временах и реальностях. Хе-хе-хе. Мяу.",
+    "botchat-player_opening_d4_d5_queens_gambit-1": "~Зловеще~ Я уже играла с тобой миллион раз в миллионе разных вселенных. Хе-хе-хе.",
+    "botchat-player_opening_d4_nf6_indian-1": "Мы будем вечно играть эту партию друг против друга. Мяу. Хе-хе-хе-хе.",
+    "botchat-player_opening_e4-1": "Мяу. Я стала Миттенс, разрушительницей королей. Хе-хе-хе.",
+    "botchat-player_opening_e4_c5_sicilian-1": "Я неизбежна. Я вечна. Мяу. Хе-хе-хе-хе.",
+    "botchat-player_opening_e4_c6_caro_kann-1": "Огонь, что горит вдвое ярче, горит вдвое меньше, хе-хе-хе. Недолго тебе осталось в этой партии.",
+    "botchat-player_opening_e4_e5_kings_pawn-1": "Мяу. Судьба привела тебя сюда, а я живу здесь вечно, сквозь всё время и пространство. Хе-хе-хе.",
+    "botchat-player_opening_e4_e6_french-1": "Твоя боль будет вечной. Хе-хе-хе-хе. Мяу.",
+    "botchat-player_opening_moved_piece_twice-1": "Скоро пол под тобой рухнет, и ты полетишь туда, где НИКОГО НЕТ! Хе… хе… хе…",
+    "botchat-player_opening_nf3-1": "Мяу, тебе нельзя бояться. Страх убивает разум. Хе-хе-хе.",
+    "botchat-player_opponent_resignation-1": "Кажется, я выиграла, хе-хе-хе.",
+    "botchat-player_promotes-1": "Ого! Мяу! Твоя пешка превратилась! Хе-хе-хе-хе-хе.",
+    "botchat-player_starts-1": "Мяу! Мне нравятся шахматы, хе-хе-хе.",
+    "botchat-player_takes_open_file-1": "Ты многому научился с тех пор, как я появлялась здесь в последний раз.",
+    "botchat-player_third_move-1": "Мяу. Я чувствую пустоту, меня тут почти нет. И всё же я здесь навечно. Хе-хе-хе.",
+    "botchat-player_win_by_checkmate-1": "ЧТО???? КАК!!!!??? ТЫ СЖУЛЬНИ… то есть… мяу! Хе-хе-хе-хе-хе-хе-хе-хе-хе-хе-хе-хе-хе-хе-хе-хе-хе-хе-хе-",
+    "botchat-player_winning_the_exchange-1": "Ты наследуешь моё небытие. Всё моё ничто."
+  },
+  "triggers_metadata": {
+    "first_move": {
+      "tier": 0
+    },
+    "idle_banter": {
+      "plyLimit": 10
+    },
+    "opening_c4_english": {
+      "tier": 0
+    },
+    "opening_d4": {
+      "tier": 0
+    },
+    "opening_d4_d5_queens_gambit": {
+      "tier": 0
+    },
+    "opening_d4_nf6_indian": {
+      "tier": 0
+    },
+    "opening_e4": {
+      "tier": 0
+    },
+    "opening_e4_c5_sicilian": {
+      "tier": 0
+    },
+    "opening_e4_c6_caro_kann": {
+      "tier": 0
+    },
+    "opening_e4_e5_kings_pawn": {
+      "tier": 0
+    },
+    "opening_e4_e6_french": {
+      "tier": 0
+    },
+    "opening_nf3": {
+      "tier": 0
+    },
+    "second_move": {
+      "tier": 0
+    },
+    "starts": {
+      "tier": 0
+    },
+    "third_move": {
+      "tier": 0
+    }
+  }
+}

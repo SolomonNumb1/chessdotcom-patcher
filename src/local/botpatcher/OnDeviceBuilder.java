@@ -32,8 +32,7 @@ final class OnDeviceBuilder {
     private static final long VERSION = 280171;
     private static final long LIMIT = 250_000_000L;
     private static final String ALIAS = "LocalBotPatcherV1";
-    private static final String SPEECH = "assets/bot-ru-overlay/v1/manifest.tsv";
-    private static final String MASK = "assets/patcher-selection/v1/retired.tsv";
+    private static final String SPEECH = SpeechAssets.MANIFEST;
     private static final Pattern ID = Pattern.compile("[A-Za-z0-9][A-Za-z0-9._-]{0,80}");
     private static final Pattern HEX = Pattern.compile("[a-f0-9]{64}");
     private static final Pattern UUID =
@@ -53,17 +52,17 @@ final class OnDeviceBuilder {
         final File[] files;
         final String signer;
         final String[] hashes;
-        final boolean speechOnly, beta, coaches;
+        final BotPatchProfile botProfile;
+        final boolean coaches;
         final int translated;
         final Set<Omitted> omitted;
 
         Prepared(File dir, File[] files, String signer, String[] hashes, long version,
-                String versionName, boolean speechOnly, boolean beta, boolean coaches, int translated, Set<Omitted> omitted) {
+                String versionName, BotPatchProfile botProfile, boolean coaches, int translated, Set<Omitted> omitted) {
             this.omitted = Collections.unmodifiableSet(omitted);
             this.version = version;
             this.versionName = versionName;
-            this.speechOnly = speechOnly;
-            this.beta = beta;
+            this.botProfile = botProfile;
             this.coaches = coaches;
             this.translated = translated;
             this.dir = dir;
@@ -73,7 +72,7 @@ final class OnDeviceBuilder {
         }
     }
 
-    enum Omitted { LOCAL, CUSTOM, COACHES, SETUP, GALLERY }
+    enum Omitted { LOCAL, CUSTOM, SPEECH, COACHES, SETUP, GALLERY }
     private final EnumSet<Omitted> omitted = EnumSet.noneOf(Omitted.class);
     private final Context app;
 
@@ -147,43 +146,20 @@ final class OnDeviceBuilder {
         }
     }
 
-    private static boolean sameProfile(File[] files, long version) throws Exception {
-        for (int i = 0; i < files.length; i++) {
-            try {
-                ForwardProfile.sameContents(files[i], version, i);
-            } catch (IOException mismatch) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    private static final class Baseline {
-        final File[] files;
-        final boolean speechOnly, beta;
-
-        Baseline(File[] files, boolean speechOnly, boolean beta) {
-            this.files = files;
-            this.speechOnly = speechOnly;
-            this.beta = beta;
-        }
-    }
-
-    private Baseline selectProfile(File[] files, long version) throws Exception {
+    // Called only after loadSource verifies the vendor and the pinned stock fingerprint.
+    private BotPatchProfile selectProfile(File[] files, long version) throws Exception {
+        if (version == VERSION) return BotPatchProfile.FULL_280171;
         if (version >= BetaProfile.VERSION) {
             String[] assets = app.getAssets().list("");
             boolean embedded = assets != null && Arrays.asList(assets).contains(BetaProfile.ASSET);
             if (embedded) {
-                if (BetaProfile.matches(version, files)) return new Baseline(files, false, true);
-                try {
-                    for (int i = 0; i < files.length; i++) ForwardProfile.sameBetaContents(files[i], version, i);
-                    return new Baseline(files, false, true);
-                } catch (IOException mismatch) {
-                }
+                if (BetaProfile.matches(version, files)) return BotPatchProfile.STATIC_280179;
+                if (ForwardProfile.matches(files, version, true)) return BotPatchProfile.STATIC_280179;
             }
-            if (version == BetaProfile.VERSION) return new Baseline(files, true, false);
+            if (version == BetaProfile.VERSION) return BotPatchProfile.ADAPTIVE_SPEECH;
         }
-        return new Baseline(files, !sameProfile(files, version), false);
+        return ForwardProfile.matches(files, version, false)
+                ? BotPatchProfile.FULL_280171 : BotPatchProfile.ADAPTIVE_SPEECH;
     }
 
     private long loadSource(Uri source, File directory, File[] split) throws Exception {
@@ -195,6 +171,7 @@ final class OnDeviceBuilder {
                 || !VENDOR.equals(installedSigner(archive)))
             throw new IOException("stock split identity");
         long version = archive.getLongVersionCode();
+        XapkIdentity.verify(split, TARGET, version);
         if (namedVersion >= 0 && namedVersion != version)
             throw new IOException("xapk filename/version mismatch");
         if (version != VERSION && !Compatibility.canCheckSpeech(version))
@@ -214,8 +191,48 @@ final class OnDeviceBuilder {
         return o.toByteArray();
     }
 
+    private BotPatchProfile verifyRegistry(Map<String, byte[]> verifiedBeta) throws Exception {
+        byte[] receipt = null;
+        String[] names = app.getAssets().list("");
+        if (names != null && Arrays.asList(names).contains(BotPatchProfile.REGISTRY_RECEIPT)) {
+            try (InputStream input = app.getAssets().open(BotPatchProfile.REGISTRY_RECEIPT)) {
+                receipt = read(input, 64);
+            }
+        }
+        // BetaProfile.replacements has already checked the complete inventory, including classes9.
+        return BotPatchProfile.betaRegistry(receipt, ApkRepacker.digest(verifiedBeta.get("classes9.dex")));
+    }
+
+    private boolean hasMainRecipe(JSONObject expected) throws Exception {
+        String name = "main-280171-derived.tsv";
+        String[] assets = app.getAssets().list("");
+        if (assets == null || !Arrays.asList(assets).contains(name)) return false;
+        JSONObject menu = expected.getJSONObject("classes10.dex");
+        int menuSize = menu.getInt("size");
+        String menuHash = menu.getString("sha256");
+        if (menuSize < 112 || menuSize > 3_000_000 || !HEX.matcher(menuHash).matches())
+            throw new IOException("invalid main menu recipe contract");
+        String required = MainDexRecipe.NAME + "\t" + MainDexRecipe.SIZE + "\t" + MainDexRecipe.SHA + "\n"
+                + LevyDexRecipe.NAME + "\t" + LevyDexRecipe.SIZE + "\t" + LevyDexRecipe.SHA + "\n"
+                + MainSlot5Recipe.NAME + "\t" + MainSlot5Recipe.SIZE + "\t" + MainSlot5Recipe.SHA + "\n"
+                + BotSpeechDexRecipe.NAME + "\t" + BotSpeechDexRecipe.SIZE + "\t" + BotSpeechDexRecipe.SHA + "\n"
+                + "classes10.dex\t" + menuSize + "\t" + menuHash + "\n";
+        try (InputStream input = app.getAssets().open(name)) {
+            if (!required.equals(new String(read(input, 512), StandardCharsets.US_ASCII)))
+                throw new IOException("invalid main recipe receipt");
+            return true;
+        }
+    }
+
+    private static void reserveDerived(JSONObject manifest, Set<String> entries,
+            String name, int size, String sha) throws Exception {
+        JSONObject row = manifest.getJSONObject(name);
+        if (row.getInt("size") != size || !sha.equals(row.getString("sha256")) || !entries.add(name))
+            throw new IOException("invalid main recipe contract");
+    }
+
     private Map<String, byte[]> assets(Set<String> local, Set<String> translations,
-                Baseline baseline, File temporary)
+                BotPatchProfile profile, Map<String, byte[]> verifiedBeta, File base, File temporary)
             throws Exception {
         Map<String, byte[]> data = new LinkedHashMap<>();
         Set<String> entries = new HashSet<>();
@@ -231,6 +248,34 @@ final class OnDeviceBuilder {
             if (expected.length() < 10 || expected.length() > 500)
                 throw new IOException("manifest size");
             long total = 0;
+            if (hasMainRecipe(expected)) {
+                // Reserve the absent archive members. Physically present duplicates are rejected.
+                reserveDerived(expected, entries, MainDexRecipe.NAME, MainDexRecipe.SIZE, MainDexRecipe.SHA);
+                reserveDerived(expected, entries, LevyDexRecipe.NAME, LevyDexRecipe.SIZE, LevyDexRecipe.SHA);
+                JSONObject menu = expected.getJSONObject("classes10.dex");
+                int menuSize = menu.getInt("size");
+                String menuHash = menu.getString("sha256");
+                reserveDerived(expected, entries, "classes10.dex", menuSize, menuHash);
+                reserveDerived(expected, entries, BotSpeechDexRecipe.NAME, BotSpeechDexRecipe.SIZE, BotSpeechDexRecipe.SHA);
+                reserveDerived(expected, entries, MainSlot5Recipe.NAME, MainSlot5Recipe.SIZE, MainSlot5Recipe.SHA);
+                total = MainDexRecipe.SIZE + LevyDexRecipe.SIZE + MainSlot5Recipe.SIZE + menuSize + BotSpeechDexRecipe.SIZE;
+                if (profile == BotPatchProfile.FULL_280171) {
+                    data.put(MainDexRecipe.NAME, MainDexRecipe.rebuild(base));
+                    try (InputStream helper = app.getAssets().open(LevyDexRecipe.HELPER_NAME)) {
+                        data.put(LevyDexRecipe.NAME, LevyDexRecipe.rebuild(base, read(helper, LevyDexRecipe.HELPER_SIZE)));
+                    }
+                    try (InputStream chat = app.getAssets().open(MainSlot5Recipe.HELPER_NAME)) {
+                        data.put(MainSlot5Recipe.NAME, MainSlot5Recipe.rebuild(base, read(chat, MainSlot5Recipe.HELPER_SIZE)));
+                    }
+                    try (InputStream fan = app.getAssets().open("fan-280171-helper.dex");
+                         InputStream mittens = app.getAssets().open("mittens-280171-helper.dex")) {
+                        byte[] mittensDex = read(mittens, 256_000);
+                        data.put("classes10.dex", MenuDexRecipe.rebuild(base, read(fan, 2_000_000),
+                                mittensDex, menuSize, menuHash));
+                        data.put(BotSpeechDexRecipe.NAME, BotSpeechDexRecipe.rebuild(base, mittensDex));
+                    }
+                }
+            }
             for (ZipEntry e; (e = zip.getNextEntry()) != null; ) {
                 String n = e.getName();
                 if (e.isDirectory() || !PAYLOAD.matcher(n).matches() || !entries.add(n))
@@ -244,12 +289,13 @@ final class OnDeviceBuilder {
                         || !ApkRepacker.digest(bytes).equals(row.getString("sha256")))
                     throw new IOException("patch hash");
                 total += size;
-                if ((!baseline.speechOnly && (!baseline.beta || !n.endsWith(".dex")))
-                        || (baseline.speechOnly && (n.equals("classes12.dex") || n.startsWith("assets/bot-ru-overlay/v1/"))))
-                    data.put(n, bytes);
+                if (profile.includesPayload(n)) data.put(n, bytes);
                 zip.closeEntry();
             }
-            if (entries.size() != expected.length() || !entries.contains("classes15.dex"))
+            if (entries.size() != expected.length() || !entries.contains("classes15.dex")
+                    || !entries.contains(MainDexRecipe.NAME) || !entries.contains(LevyDexRecipe.NAME)
+                    || !entries.contains("classes10.dex") || !entries.contains(BotSpeechDexRecipe.NAME)
+                    || !entries.contains(MainSlot5Recipe.NAME))
                 throw new IOException("patch entries");
         }
         if (!data.containsKey(SPEECH)) throw new IOException("speech");
@@ -286,42 +332,27 @@ final class OnDeviceBuilder {
             if (x == null) throw new IOException("unsupported translation");
             sel.append(x).append('\n');
         }
-        if (baseline.speechOnly) {
+        if (!profile.supportsCustomBots() && !custom.isEmpty()) {
+            omitted.add(Omitted.CUSTOM);
+            custom = Collections.emptyList();
+            // Mask files alone do not count as a successful patch.
+            if (enabled.isEmpty() && translations.isEmpty()) return new LinkedHashMap<>();
+        }
+        if (profile == BotPatchProfile.ADAPTIVE_SPEECH) {
             boolean stockRequested=false;
             for(String id:translations) if(stock.containsKey(id)) stockRequested=true;
             // This path installs the speech overlay only, not the bot registry.
             if(!enabled.isEmpty()) omitted.add(Omitted.LOCAL);
-            if(!custom.isEmpty()) omitted.add(Omitted.CUSTOM);
             if(!stockRequested) return new LinkedHashMap<>();
             Map<String, byte[]> selected = SpeechAssets.select(data, stock, translations);
-            byte[] helper = data.get("classes12.dex");
+            byte[] helper = data.get(BotPatchProfile.SPEECH_HELPER);
             if (helper == null) throw new IOException("adaptive speech helper unavailable");
             data.clear();
-            Map<String, byte[]> dex;
-            try {
-                dex = SpeechTransform.transform(baseline.files[0], temporary, helper);
-            } catch (OutOfMemoryError e) {
-                throw new IOException("adaptive speech low memory", e);
-            } catch (Exception | LinkageError e) {
-                throw new IOException("adaptive speech hooks did not match", e);
-            }
-            if (dex.size() < 2 || dex.size() > 3) throw new IOException("adaptive speech hooks did not match");
-            for (Map.Entry<String, byte[]> e : dex.entrySet()) {
-                if (!e.getKey().matches("classes(?:[2-9]|[1-9][0-9])?[.]dex")
-                        || e.getValue() == null || e.getValue().length == 0
-                        || e.getValue().length > 32_000_000)
-                    throw new IOException("adaptive speech hooks did not match");
-                selected.put(e.getKey(), e.getValue());
-            }
-            return selected;
+            Map<String, byte[]> dex = SpeechTransform.transform(base, temporary, helper);
+            return FeatureOperations.speech(selected, dex);
         }
         CustomBots.Build customBuild = CustomBots.assets(app, custom, catalog);
-        Map<String, byte[]> customFiles = customBuild.files;
-        if (baseline.beta) data.putAll(BetaProfile.replacements(app.getAssets().open(BetaProfile.ASSET)));
-        for (Map.Entry<String, byte[]> e : customFiles.entrySet())
-            if (data.put(e.getKey(), e.getValue()) != null)
-                throw new IOException("custom bot conflict");
-        data.put(SPEECH, sel.toString().getBytes(StandardCharsets.US_ASCII));
+        data.putAll(verifiedBeta);
         StringBuilder languageMask = new StringBuilder("BOTSEL1\t280171\n");
         StringBuilder mask = new StringBuilder("BOTSEL1\t280171\n");
         Set<String> seen = new HashSet<>();
@@ -338,12 +369,11 @@ final class OnDeviceBuilder {
             mask.append(bot.uuid).append('\n');
             languageMask.append(bot.uuid).append('\n');
         }
-        if (!custom.isEmpty())
-            data.put("assets/patcher-selection/v1/custom-slots.tsv", customBuild.slots);
-        data.put(MASK, mask.toString().getBytes(StandardCharsets.US_ASCII));
-        data.put("assets/patcher-selection/v1/retired-ru.tsv",
+        return profile.assembleRegistry(data, customBuild.files,
+                custom.isEmpty() ? null : customBuild.slots,
+                sel.toString().getBytes(StandardCharsets.US_ASCII),
+                mask.toString().getBytes(StandardCharsets.US_ASCII),
                 languageMask.toString().getBytes(StandardCharsets.US_ASCII));
-        return data;
     }
 
     static boolean sameCoachEngine(File split) throws Exception {
@@ -361,40 +391,34 @@ final class OnDeviceBuilder {
         Map<String,byte[]> profiles = MyCoaches.packageFiles(app);
         Map<String,byte[]> bases = MyCoaches.baseFiles(app);
         boolean russian = MyCoaches.russian(app);
-        try (InputStream pack=app.getAssets().open(CoachPreviewBundle.FILE)) {
-            if(version==VERSION) CoachPreviewBundle.apply(pack,source[0],data);
-            else {
-                if(!sameCoachEngine(source[1])) return false;
-                CoachPreviewBundle.applyAdaptive(pack,source[0],data);
+        if (version != VERSION && !sameCoachEngine(source[1])) return false;
+        if (!FeatureOperations.transform(data, true, staged -> {
+            try (InputStream pack = app.getAssets().open(CoachPreviewBundle.FILE)) {
+                if (version == VERSION) CoachPreviewBundle.apply(pack, source[0], staged);
+                else CoachPreviewBundle.applyAdaptive(pack, source[0], staged);
             }
-        } catch(OutOfMemoryError | Exception | LinkageError incompatible) {
-            if(version==VERSION) throw new IOException("coach profile verification failed",incompatible);
-            android.util.Log.w("CoachCompatibility","Skipping unverified coach hooks",incompatible);
+            return true;
+        })) {
+            if (version == VERSION) throw new IOException("coach profile verification failed");
             return false;
         }
-        boolean voices=false;
-        for(String path : profiles.keySet()) if(path.startsWith(MyCoaches.DIRECTORY + "voice/")) voices=true;
-        if(voices) try {
-            CoachAudioTransform.apply(source[0],data);
-        } catch(Exception | LinkageError | OutOfMemoryError mismatch) {
-            throw new IOException("coach audio incompatible",mismatch);
-        }
+        boolean voices = false;
+        for (String path : profiles.keySet())
+            if (path.startsWith(MyCoaches.DIRECTORY + "voice/")) voices = true;
+        if (voices && !FeatureOperations.transform(data, false, staged -> {
+            CoachAudioTransform.apply(source[0], staged);
+            return true;
+        })) throw new IOException("coach audio incompatible");
         boolean customCoach = !MyCoaches.list(app).isEmpty();
-        if(!profiles.isEmpty()) try {
-            if(!CoachSetupTransform.install(source[0],data) && customCoach) omitted.add(Omitted.SETUP);
-        } catch(Exception | LinkageError | OutOfMemoryError mismatch) {
-            if(customCoach) omitted.add(Omitted.SETUP);
-            android.util.Log.w("CoachCompatibility","Keeping the stock setup greeting",mismatch);
+        if (!profiles.isEmpty()) {
+            if (!FeatureOperations.transform(data, false,
+                    staged -> CoachSetupTransform.install(source[0], staged)) && customCoach)
+                omitted.add(Omitted.SETUP);
+            if (!FeatureOperations.transform(data, false,
+                    staged -> CoachGalleryTransform.install(source[0], staged)) && customCoach)
+                omitted.add(Omitted.GALLERY);
         }
-        if(!profiles.isEmpty()) try {
-            if(!CoachGalleryTransform.install(source[0],data) && customCoach) omitted.add(Omitted.GALLERY);
-        } catch(Exception | LinkageError | OutOfMemoryError mismatch) {
-            if(customCoach) omitted.add(Omitted.GALLERY);
-            android.util.Log.w("CoachCompatibility","Keeping the stock gallery",mismatch);
-        }
-        data.putAll(bases);
-        data.putAll(profiles);
-        if(!russian) data.keySet().removeIf(k -> k.startsWith(MyCoaches.DIRECTORY + "stock-ru/"));
+        FeatureOperations.profiles(data, bases, profiles, russian);
         return true;
     }
 
@@ -425,18 +449,34 @@ final class OnDeviceBuilder {
             input = java.nio.file.Files.createTempDirectory(app.getFilesDir().toPath(), "own-build-").toFile();
             File[] files = filesIn(input);
             long version = loadSource(source,input,files);
-            Baseline stock = version == VERSION ? new Baseline(files,false,false) : selectProfile(files,version);
-            Map<String, byte[]> assets = assets(local, translations, stock, tmp);
-            boolean coachesApplied = coaches(files,version,assets);
-            if(!coachesApplied && (MyCoaches.russian(app) || !MyCoaches.list(app).isEmpty())) omitted.add(Omitted.COACHES);
-            if(assets.isEmpty()) throw new IOException("no compatible coach or bot patch");
+            BotPatchProfile candidate = selectProfile(files, version);
+            Map<String, byte[]> verifiedBeta = candidate == BotPatchProfile.STATIC_280179
+                    ? BetaProfile.replacements(app.getAssets().open(BetaProfile.ASSET), files[0],
+                            (stock, size, sha) -> {
+                                try (InputStream helper = app.getAssets().open("beta9-helpers.dex")) {
+                                    return BetaSlot9Recipe.rebuild(stock, read(helper, 2_000_000), size, sha);
+                                }
+                            })
+                    : Collections.emptyMap();
+            BotPatchProfile profile = candidate == BotPatchProfile.STATIC_280179
+                    ? verifyRegistry(verifiedBeta) : candidate;
+            // The default local coach counts as a profile. Omit coach hooks only after
+            // the user has both disabled Russian and removed the last local coach.
+            boolean coachesRequested = MyCoaches.russian(app) || !MyCoaches.list(app).isEmpty();
+            AdaptiveFeatures resultPlan = AdaptiveFeatures.prepare(
+                    () -> assets(local, translations, profile, verifiedBeta, files[0], tmp),
+                    coachesRequested, entries -> coaches(files, version, entries));
+            Map<String, byte[]> assets = resultPlan.entries;
+            boolean coachesApplied = resultPlan.coachesApplied;
+            if (resultPlan.speechOmitted) omitted.add(Omitted.SPEECH);
+            if (!coachesApplied && coachesRequested) omitted.add(Omitted.COACHES);
             int translated = assets.containsKey(SPEECH) ? new String(assets.get(SPEECH), StandardCharsets.US_ASCII).split("\n").length - 1 : 0;
             File[] signed = filesIn(tmp);
             String[] hashes = new String[signed.length];
             for (int i = 0; i < signed.length; i++) {
                 callback.step(i + 2);
                 ApkRepacker.create(
-                        stock.files[i],
+                        files[i],
                         new File(tmp, "unsigned-" + i + ".apk"),
                         signed[i],
                         i == 0 ? assets : Collections.emptyMap(),
@@ -456,7 +496,7 @@ final class OnDeviceBuilder {
                 throw new IOException("archive identity");
             ok = true;
             return new Prepared(tmp, signed, signer, hashes, version, base.versionName,
-                    stock.speechOnly, stock.beta, coachesApplied, translated, EnumSet.copyOf(omitted));
+                    profile, coachesApplied, translated, EnumSet.copyOf(omitted));
         } finally {
             if (input != null) eraseBuild(input);
             if (!ok) eraseBuild(tmp);

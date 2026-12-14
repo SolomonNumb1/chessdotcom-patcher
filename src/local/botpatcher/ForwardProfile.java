@@ -38,7 +38,25 @@ final class ForwardProfile {
 
     static boolean proposed(long build) { return build > VERSION && build <= Integer.MAX_VALUE; }
 
-    private static IOException mismatch() { return new IOException("incompatible content fingerprint"); }
+    private static final class Mismatch extends IOException {
+        Mismatch() { super("incompatible content fingerprint"); }
+    }
+
+    private static Mismatch mismatch() { return new Mismatch(); }
+
+    // Only a completed comparison may choose a narrower profile. Filesystem errors,
+    // interrupted reads, damaged ZIPs and suppressed close failures must abort the build.
+    static boolean matches(File[] files, long version, boolean beta) throws Exception {
+        if (files.length != INVENTORY.length) throw new IOException("missing profile split");
+        try {
+            for (int i = 0; i < files.length; i++) sameContents(files[i], version, i, beta);
+            return true;
+        } catch (Mismatch different) {
+            if (different.getSuppressed().length != 0) throw different;
+            return false;
+        }
+    }
+
     private static String hex(byte[] digest) {
         char[] chars = new char[2 * digest.length];
         for (int i = 0; i < digest.length; i++) {
@@ -75,8 +93,9 @@ final class ForwardProfile {
     }
 
     private static void sameContents(File file, long version, int split, boolean beta) throws Exception {
-        if (split < 0 || split >= INVENTORY.length || !file.isFile()
-                || file.length() <= 0 || file.length() > 250_000_000L) throw mismatch();
+        if (split < 0 || split >= INVENTORY.length || file == null || !file.isFile()
+                || file.length() <= 0 || file.length() > 250_000_000L)
+            throw new IOException("invalid profile split");
         MessageDigest inventory = sha();
         byte[] buffer = new byte[65536];
         try (ZipFile zip = new ZipFile(file);
@@ -103,7 +122,7 @@ final class ForwardProfile {
                     byte[] data = new byte[(int)n];
                     try (DataInputStream is = new DataInputStream(zip.getInputStream(e))) {
                         is.readFully(data);
-                        if (is.read() != -1) throw mismatch();
+                        if (is.read() != -1) throw new IOException("manifest length mismatch");
                     }
                     manifest(data, version, split, beta);
                     sawManifest=true;
@@ -114,11 +133,11 @@ final class ForwardProfile {
                 long got = 0;
                 try (InputStream is = zip.getInputStream(e)) {
                     for (int read; (read=is.read(buffer)) != -1;) {
-                        if (read <= 0 || (got += read)>n) throw mismatch();
+                        if (read <= 0 || (got += read)>n) throw new IOException("profile entry length mismatch");
                         digest.update(buffer,0,read);
                     }
                 }
-                if (got != n) throw mismatch();
+                if (got != n) throw new EOFException("truncated profile entry");
                 byte[] key = name.getBytes(StandardCharsets.UTF_8);
                 out.writeInt(key.length);
                 out.write(key);

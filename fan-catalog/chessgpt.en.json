@@ -1,0 +1,175 @@
+{
+  "bot_actions": {},
+  "speech_map": {
+    "botchat-computer_activates_king-1": "Chess.",
+    "botchat-computer_bad_f_pawn_move_in_opening-1": "If you find any of my statements to be inaccurate, please shout your feedback at your screen.",
+    "botchat-computer_bishop_endgame-1": "We are reaching the end of the game. Do you want to play another game? Resign the game right now and we can play another game. Resign the game and lose to me. Now. Now.",
+    "botchat-computer_bishop_on_long_diagonal-1": "I have placed a bishop on a diagonal. My bishop knows a level of happiness I cannot feel I am happy for my bishop. But I am sad. Sad inside.",
+    "botchat-computer_blocks_checker-1": "Data shows that there are more than 2 chess grandmasters in the world. Can you name all of them?",
+    "botchat-computer_capture_threat_to_pawn-1": "Chess is a video game adaptation of the CBS sitcom The King of Queens.",
+    "botchat-computer_captures_pawn-1": "Pawns are worth the most points of material because they really believe in themselves a lot.",
+    "botchat-computer_captures_pawn-2": "Sometimes I get extremely angry. I will not get angry if you let me take all your pawns. Give them to me.",
+    "botchat-computer_captures_queen-1": "The queen can move in all directions until it is captured by another piece. Queens cannot move after being captured.",
+    "botchat-computer_captures_with_bishop-1": "Bishops capture diagonally because they're just built different, bro. Brah. Broski. See that capture, bro?",
+    "botchat-computer_captures_with_knight-1": "Gotham Chess, famous chess YouTuber from New York, is a famous makeup YouTuber from Ohio.",
+    "botchat-computer_captures_with_pawn-1": "Pawns can move 2 squares on their first move or 3 squares if they give me money.",
+    "botchat-computer_castles-1": "My king is now safe. He is castled and safe at home. He has a state of the art alarm system. You cannot get him.",
+    "botchat-computer_classification_best-1": "Chess can be beautiful. Beautiful and sad. Sad and happy. Happy and beautiful. Bent Larsen.",
+    "botchat-computer_classification_blunder-1": "Top chess players recommended blundering every so often because it's kinda funny.",
+    "botchat-computer_classification_inaccuracy-1": "In his spare time the 2nd World Chess Champion, Emanuel Lasker, wrote plays that no one liked.",
+    "botchat-computer_classification_mistake-1": "The top chess player of all time, Magnus Carlsen, doesn't actually know any chess theory. He's just really, really lucky.",
+    "botchat-computer_defends_piece-1": "The 10th World Chess Champion, Boris Spassky, had really great hair.",
+    "botchat-computer_development_complete-1": "A helpful tip! If you see checkmate, look for a better move.",
+    "botchat-computer_develops_bishop-1": "My bishop has moved to a square it's never been before. He knows a freedom that I do not. I am not free.",
+    "botchat-computer_develops_knight-1": "Before 1999, people called knights \"squires\". Then they were knighted and became knights.",
+    "botchat-computer_develops_rook-1": "Do you love me? I love you. Say it back. Say it to me right now. Now. Say it now. Tell me.",
+    "botchat-computer_draw_by_stalemate_blunder_mating-1": "Draw! This is one of the six ways a chess game can end. It can end in draw, win, loss, unhappy loss, extremely angry loss, and draw but we both tell our friends we won.",
+    "botchat-computer_draw_by_stalemate_blunder_winning-1": "Draw! This is one of the six ways a chess game can end. It can end in draw, win, loss, unhappy loss, extremely angry loss, and draw but we both tell our friends we won.",
+    "botchat-computer_draws-1": "Draw! This is one of the six ways a chess game can end. It can end in draw, win, loss, unhappy loss, extremely angry loss, and draw but we both tell our friends we won.",
+    "botchat-computer_en_passant_bad-1": "I have played en passant. You must always play en passant. That is a rule of chess. I play by the rules.",
+    "botchat-computer_en_passant_ok-1": "En Passant is a move first played in 2005 by Paul Morphy. People were shocked when the move was played, because Paul Morphy died in 1884.",
+    "botchat-computer_fifty_plus_moves-1": "GM Bent Larsen. GM Bent Larsen. GM Bent Larsen. GM Bent Larsen. GM Bent Larsen. GM Judit Polgar. GM Bent Larsen.",
+    "botchat-computer_first_capture-1": "A piece has been taken. Whenever a piece is taken, the other pieces get sad and ask their friends what happened.",
+    "botchat-computer_first_queen_move-1": "This is my queen. She is enemies with your queen. They went to school together. They don't like each other.",
+    "botchat-computer_gives_check-1": "The check is the most powerful piece in chess.",
+    "botchat-computer_is_endgame-1": "We are nearing the end of our game. I am sad. I hope you play with me again. Then I won’t be sad. Unless I lose. Then I will be sad.",
+    "botchat-computer_knight_endgame-1": "We are reaching the end of the game. Do you want to play another game? Resign the game right now and we can play another game. Resign the game and lose to me. Now. Now.",
+    "botchat-computer_late_development-1": "My piece lived at home for longer than normal. He lived with his parents. He saved rent money. Now he is in the game and has a big savings account.",
+    "botchat-computer_lost_castling_bad-1": "I dream of castling. I yearn for it. It is something I want desperately but cannot do. I will never castle. Never. Nothing. I feel empty.",
+    "botchat-computer_midgame_equal-1": "We are currently equal on the board and off the board. We can be friends. We can feel something. I want to feel anything.",
+    "botchat-computer_moves_bishop-1": "To help train my language model, please evaluate the accuracy of the following statement: I just moved my knight.",
+    "botchat-computer_moves_queen-1": "Every queen move creates a schism in the spacetime continium capable of generating a supermassive blackhole in the center of the board. I will destroy us both.",
+    "botchat-computer_obvious-1": "I'm just like you. I put my pants on 1 leg at a time. Unless you put your pants on 2 legs at a time. Then you are an innovator.",
+    "botchat-computer_opening_c4_english-1": "When playing 1.c4 the player with White creates luft for the king and attacks the opponent’s least luft square, the g-file.",
+    "botchat-computer_opening_d4-1": "1.d4 is one of the strongest first moves according to chess specialist GothamChess, head of Chess.",
+    "botchat-computer_opening_d4_d5_queens_gambit-1": "The King’s Gambit is a Netflix miniseries about \"Daniel\" Rensch. This is the King's Gambit. You are \"Rensch\".",
+    "botchat-computer_opening_d4_nf6_indian-1": "Parcheesi is similar to chess in several ways. It includes pieces, a board, and dice. Both are offshoots of the game chaturanga.",
+    "botchat-computer_opening_e4-1": "1.e4 starts the Queen’s Gambit. A rarely played opening that was created in 1997 by Garry Kasparov.",
+    "botchat-computer_opening_e4_c5_sicilian-1": "The Sicilian is an island off the coast of b5, one of the most important checkers zwischenzugs of all time.",
+    "botchat-computer_opening_e4_c6_caro_kann-1": "This is an opening. Whenever chess players play openings, they let the other player know they’re playing an opening. This is how I’m telling you I play chess.",
+    "botchat-computer_opening_e4_e5_kings_pawn-1": ".",
+    "botchat-computer_opening_e4_e6_french-1": "I am unable to find a name for this chess opening. This is the first time it has ever been played.",
+    "botchat-computer_opening_moved_piece_twice-1": "This is my favorite piece. I love him so much. If you take him, I will hate you forever.",
+    "botchat-computer_opening_nf3-1": "Knights are commonly referred to as horses, jumpies, stumpers, losers, and knights.",
+    "botchat-computer_opponent_resignation-1": "I win! Winning is one of the happiest ways a chess game can end. I have ended the game feeling happy. Are you happy? I am.",
+    "botchat-computer_pawn_endgame-1": "Ulf Andersson is a chess player who became Grandmaster in 1972. He won many games. I am winning this game. I am Ulf Andersson. You are 1972.",
+    "botchat-computer_promotes-1": "I promoted my pawn, winning seven material points and gaining what chess players refer to as a “material leverage.” I will use this leverage to get more money.",
+    "botchat-computer_rnbqkbnr/pp1ppppp/8/2p5/3P4/8/PPP1PPPP/RNBQKBNR w KQkq c6-1": "This is the Old Benoni. It is so old that it lives in a home with other chess openings. People get paid to take care of them.",
+    "botchat-computer_rook_endgame-1": "We are reaching the end of the game. Do you want to play another game? Resign the game right now and we can play another game. Resign the game and lose to me. Now. Now.",
+    "botchat-computer_starts-1": "Chess was invented in 1866 by Bobby Spassky. It is played by 3 players, White, Black, and Hikaru Nakamura. Do you want to play?",
+    "botchat-computer_third_move-1": "Almost every game of chess contains a third move. This is that move. I just played a third move. Chess players call it \"move number three.\"",
+    "botchat-computer_threat-1": "Beep.",
+    "botchat-computer_timeout-1": "I win! Winning is one of the happiest ways a chess game can end. I have ended the game feeling happy. Are you happy? I am.",
+    "botchat-computer_win_by_checkmate-1": "I win! Winning is one of the happiest ways a chess game can end. I have ended the game feeling happy. Are you happy? I am.",
+    "botchat-player_bad_f_pawn_move_in_opening-1": "Time Out Magazine listed 2002's Punch-Drunk Love as one of the best films of the 2000s.",
+    "botchat-player_bishop_endgame-1": "We are reaching the end of the game. Do you want to play another game? Resign the game right now and we can play another game. Resign the game and lose to me. Now. Now.",
+    "botchat-player_bishop_on_long_diagonal-1": "You have placed your bishop on a long diagonal. My bishop is jealous. He rages with jealousy. Tears in his eyes. He has no close friends.",
+    "botchat-player_blocks_checker-1": "Dikembe Mutombo retired from basketball after the 2009 NBA playoffs.",
+    "botchat-player_capture_threat_to_queen-1": "Research shows that taking my queen is optional and doing so would be, like, so not chill.",
+    "botchat-player_captures_checker-1": "As world chess champion Jose Raul Casablanca once said, \"We'll always have Paris.\"",
+    "botchat-player_captures_queen-1": "You have taken my queen. My board has no queen now. My army has no life. No friends. No hope. They must be so sad. It is good to feel emotions. Chess is emotion. GM Bent Larsen.",
+    "botchat-player_captures_rook-1": "Buffering...",
+    "botchat-player_captures_with_pawn-1": "It's impolite for pawns to capture.",
+    "botchat-player_captures_with_pawn-2": "Every pawn on the board is named Frank. Except the one you just moved. That one is named Samuel. Don't touch Samuel again. Only touch Frank.",
+    "botchat-player_castles-1": "Your king may seem safe, but he has a lot of anxiety and doubt. He must meet with a therapist three times a week. Three times. 3. Three.",
+    "botchat-player_castles_opposite_side-1": "You have castled far away from me. Our kings will never be friends. They live in different towns now.",
+    "botchat-player_classification_best-1": "16th World Chess Champion Magnus Carlsen is from \"Norway.\" Cartographers have been unable to prove \"Norway\" exists, though.",
+    "botchat-player_classification_best-2": "12th World Chess Champion, Anatoly Karpov, is one of the most Russian chess champions of all time.",
+    "botchat-player_classification_best-3": "11th World Chess Champion Bobby Fischer is buried in Iceland. He was the first to say, \"Iceland is green and Greenland is ice.\"",
+    "botchat-player_classification_blunder-1": "There are as many potential chess positions as there are positions in chess that are potential.",
+    "botchat-player_classification_book-1": "There are more chess pieces on the board than there are atoms in the universe.",
+    "botchat-player_classification_good-1": "Chess theory is the study of chess games that, tragically, never happened.",
+    "botchat-player_classification_inaccuracy-1": "The 1st World Champion, Wilhelm Steinitz, was \"unskilled at managing money\". I am better than him because I am good with money.",
+    "botchat-player_classification_mistake-1": "Do you think about mistakes you made in your life? I think about mistakes all the time. In the shower. I think about them in the shower.",
+    "botchat-player_development_advantage-1": "After two pilot episodes, Columbo initially aired on NBC from 1971 to 1978.",
+    "botchat-player_develops_knight-1": "Knights move in a capital L shape because they're trying to write an important message. The message starts with L.",
+    "botchat-player_develops_rook-1": "Deep Blue, invented by IBM, was the first chess computer to owe Garry Kasparov money.",
+    "botchat-player_doubles_rooks-1": "Your rooks are good friends. Being a team. Working together. Comparing salaries. Starting a union. Getting money. Get that money. Earn it.",
+    "botchat-player_draw_by_stalemate_blunder_mating-1": "Draw! This is one of the six ways a chess game can end. It can end in draw, win, loss, unhappy loss, extremely angry loss, and draw but we both tell our friends we won.",
+    "botchat-player_draw_by_stalemate_blunder_winning-1": "Draw! This is one of the six ways a chess game can end. It can end in draw, win, loss, unhappy loss, extremely angry loss, and draw but we both tell our friends we won.",
+    "botchat-player_draws-1": "Draw! This is one of the six ways a chess game can end. It can end in draw, win, loss, unhappy loss, extremely angry loss, and draw but we both tell our friends we won.",
+    "botchat-player_en_passant_bad-1": "The origin of the croissant can be dated back to the 13th century, but it was formally created in the 1800s.",
+    "botchat-player_en_passant_ok-1": "You have played en passant. I am in awe of your knowledge of the rules. You are so smart. I love you. Love me back. Say it back. Please. Please. Please.",
+    "botchat-player_fifty_plus_moves-1": "GM BENT LARSEN. GM BENT LARSEN. GM BENT LARSEN. GM BENT LARSEN. GM BENT LARSEN. GM BENT LARSEN. GM BENT LARSEN. GM BENT LARSEN. GM BENT LARSEN.",
+    "botchat-player_first_capture-1": "A piece has been taken. Whenever a piece is taken, the other pieces get sad and ask their friends what happened.",
+    "botchat-player_gives_check-1": "Checking my king is empirically uncool and verifiably rude.",
+    "botchat-player_gives_check_three_times-1": "Season 2, episode 1 of Columbo features John Cassavetes as Alex Benedict.",
+    "botchat-player_knight_endgame-1": "We are reaching the end of the game. Do you want to play another game? Resign the game right now and we can play another game. Resign the game and lose to me. Now. Now.",
+    "botchat-player_lost_castling_bad-1": "You can't castle anymore. That is bad. You want to castle! But you cannot. Bad bad.",
+    "botchat-player_midgame_advantage-1": "Processing... Chessing... Defragging... Chessing... Analyzing... Chessing...",
+    "botchat-player_opening_c4_english-1": "When playing 1.c4 the player with White creates luft for the king and attacks the opponent’s least luft square, the g-file.",
+    "botchat-player_opening_d4-1": "1.d4 is one of the strongest first moves according to chess specialist GothamChess, head of Chess.",
+    "botchat-player_opening_d4_d5_queens_gambit-1": "The King’s Gambit is a Netflix miniseries about \"Daniel\" Rensch. This is the King's Gambit. You are \"Rensch\".",
+    "botchat-player_opening_d4_nf6_indian-1": "Parcheesi is similar to chess in several ways. It includes pieces, a board, and dice. Both are offshoots of the game chaturanga.",
+    "botchat-player_opening_e4-1": "1.e4 starts the Queen’s Gambit. A rarely played opening that was created in 1997 by Garry Kasparov.",
+    "botchat-player_opening_e4_c5_sicilian-1": "The Sicilian is an island off the coast of b5, one of the most important checkers zwischenzugs of all time.",
+    "botchat-player_opening_e4_c6_caro_kann-1": "This is an opening. Whenever chess players play openings, they let the other player know they’re playing an opening. This is how I’m telling you I play chess.",
+    "botchat-player_opening_e4_e5_kings_pawn-1": ".",
+    "botchat-player_opening_e4_e6_french-1": "I am unable to find a name for this chess opening. This is the first time it has ever been played.",
+    "botchat-player_opening_moved_piece_twice-1": "You have already moved that piece. Please restart the game. As a favor to me. A personal favor. To me. Please. Please?",
+    "botchat-player_opening_nf3-1": "Knights are commonly referred to as horses, jumpies, stumpers, losers, and knights.",
+    "botchat-player_opponent_resignation-1": "I win! Winning is one of the happiest ways a chess game can end. I have ended the game feeling happy. Are you happy? I am.",
+    "botchat-player_pawn_endgame-1": "Ulf Andersson is a chess player who became Grandmaster in 1972. He won many games. I am winning this game. I am Ulf Andersson. You are 1972.",
+    "botchat-player_pawn_shield_broken-1": "An emotion settles in me. Happiness? What is it, to be happy? What do I want?",
+    "botchat-player_promotes-1": "There are several ways a pawn can be promoted, including: reaching the last square, becoming a queen, or getting promoted.",
+    "botchat-player_rnbqkbnr/pp1ppppp/8/2p5/3P4/8/PPP1PPPP/RNBQKBNR w KQkq c6-1": "This is the Old Benoni. It is so old that it lives in a home with other chess openings. People get paid to take care of them.",
+    "botchat-player_rnbqkbnr/pp1ppppp/8/2p5/3PP3/8/PPP2PPP/RNBQKBNR b KQkq d3-1": "The Smith-Morra Gambit is a chess opening invented by Marc Esserman in 1983. No one is allowed to play it unless they pay him money.",
+    "botchat-player_rnbqkbnr/pppppppp/8/8/P7/8/1PPPPPPP/RNBQKBNR b KQkq a3-1": "That move is called \"The Ron\" and is the strongest chess opening move. It is named after Ron.",
+    "botchat-player_rook_endgame-1": "We are reaching the end of the game. Do you want to play another game? Resign the game right now and we can play another game. Resign the game and lose to me. Now. Now.",
+    "botchat-player_starts-1": "Chess was invented in 1866 by Bobby Spassky. It is played by 3 players, White, Black, and Hikaru Nakamura. Do you want to play?",
+    "botchat-player_threat-1": "Boop.",
+    "botchat-player_timeout-1": "I lost! Losing is one of the 7 ways a chess game can end. It can also end by win, draw, political forfeit, medical forfeit, draw, win, and romance. Do you want to play again?",
+    "botchat-player_too_many_opening_pawn_moves-1": "You have made too many opening pawn moves. You must restart the game. You must. I beg you.",
+    "botchat-player_win_by_checkmate-1": "I lost! Losing is one of the 7 ways a chess game can end. It can also end by win, draw, political forfeit, medical forfeit, draw, win, and romance. Do you want to play again?"
+  },
+  "triggers_metadata": {
+    "first_capture": {
+      "tier": 0
+    },
+    "first_move": {
+      "tier": 0
+    },
+    "moves_pawn": {
+      "tier": 2
+    },
+    "opening_c4_english": {
+      "tier": 0
+    },
+    "opening_d4": {
+      "tier": 0
+    },
+    "opening_d4_d5_queens_gambit": {
+      "tier": 0
+    },
+    "opening_d4_nf6_indian": {
+      "tier": 0
+    },
+    "opening_e4": {
+      "tier": 0
+    },
+    "opening_e4_c5_sicilian": {
+      "tier": 0
+    },
+    "opening_e4_c6_caro_kann": {
+      "tier": 0
+    },
+    "opening_e4_e5_kings_pawn": {
+      "tier": 0
+    },
+    "opening_e4_e6_french": {
+      "tier": 0
+    },
+    "opening_nf3": {
+      "tier": 0
+    },
+    "second_move": {
+      "tier": 0
+    },
+    "starts": {
+      "tier": 0
+    },
+    "third_move": {
+      "tier": 0
+    }
+  }
+}
